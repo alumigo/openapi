@@ -1,0 +1,31 @@
+package response
+
+import (
+	"github.com/aeralia/http_server/response"
+)
+
+type Std[Res any] struct {
+	response.Response[Res]
+	description string
+	//content     map[string]schema.Schema
+}
+
+func NewStd[Res any](
+	description string,
+	response response.Response[Res],
+) *Std[Res] {
+	return &Std[Res]{
+		description: description,
+		Response:    response,
+	}
+}
+
+func (receiver *Std[Res]) SetDescription(description string) {
+
+	receiver.description = description
+}
+
+func (receiver *Std[Res]) Description() string {
+
+	return receiver.description
+}

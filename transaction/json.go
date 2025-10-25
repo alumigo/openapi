@@ -1,0 +1,46 @@
+package transaction
+
+import (
+	"net/http"
+	"net/url"
+
+	"github.com/aeralia/factory/factory"
+	"github.com/aeralia/function/function"
+	"github.com/aeralia/http_server/encoder"
+	"github.com/aeralia/http_server/handler"
+	"github.com/aeralia/http_server/request"
+	"github.com/aeralia/http_server/response"
+	"github.com/aeralia/http_server/transaction"
+	"github.com/aeralia/openapi/openapi"
+	"github.com/elnormous/contenttype"
+)
+
+func Json(path string, https *openapi.Transaction) transaction.Exchange[any, any] {
+
+	return transaction.NewToAny[struct{}, []byte](transaction.NewTransaction(
+		request.NewRequest[struct{}](
+			http.MethodGet,
+			path,
+			factory.NewEmpty(),
+			nil,
+		),
+		response.NewStdParam[[]byte](
+			200,
+			factory.NewStatic[[]byte](function.OrPanic(https.RenderJSON("\t"))),
+			encoder.Encoders[[]byte]{
+				encoder.NewString[[]byte]([]contenttype.MediaType{
+					contenttype.NewMediaType("application/json; charset=utf-8"),
+				}),
+			},
+			[]error{
+				&url.Error{},
+			},
+		),
+		handler.Passthru,
+		//handler.Handlers([]handler.Handler[struct{}, []byte]{
+		//	func(ctx context.Context, req struct{}, res []byte) ([]byte, error) {
+		//		return https.RenderJSON("\t")
+		//	},
+		//}),
+	))
+}

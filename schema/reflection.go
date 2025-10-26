@@ -2,32 +2,31 @@ package schema
 
 import (
 	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/reflection/container"
 	container2 "github.com/aeralia/value/container"
 )
 
 type Reflection struct {
-	container.Assign
+	SchemaValue container2.Schema
 	component.Component
 }
 
 func NewReflection(
-	reflection container.Assign,
+	reflection container2.Schema,
 	Type component.Component,
 
 ) Reflection {
 	return Reflection{
-		Assign:    reflection,
-		Component: Type,
+		SchemaValue: reflection,
+		Component:   Type,
 	}
 }
 
 func (this Reflection) Schema() (result Schema) {
 
-	return this.InnerSchema(this.Assign.Definition())
+	return this.InnerSchema(this.SchemaValue)
 }
 
-func (this Reflection) InnerSchema(definition container2.Definition) (result Schema) {
+func (this Reflection) InnerSchema(definition container2.Schema) (result Schema) {
 
 	ref := definition.Reflection
 

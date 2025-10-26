@@ -6,13 +6,13 @@ import (
 	openapi_decoder "github.com/aeralia/openapi/decoder"
 	openapi_reflection_resolver "github.com/aeralia/openapi/reflection_resolver"
 	openapi_schema "github.com/aeralia/openapi/schema"
-	"github.com/aeralia/reflection/container"
+	container2 "github.com/aeralia/value/container"
 )
 
 type ReflectionEncoder[Target any] interface {
 	encoder.Encoder[Target]
-	Body() container.Assign
-	Header() container.Assign
+	BodySchema() container2.Schema
+	HeaderSchema() container2.Schema
 }
 
 type Struct[Target any] struct {
@@ -30,8 +30,8 @@ func NewStruct[Target any](
 	return Struct[Target]{
 		ReflectionEncoder: ReflectionEncoder,
 		Resolvers:         Resolvers,
-		header:            openapi_schema.NewReflection(ReflectionEncoder.Header(), component.Header),
-		body:              openapi_schema.NewReflection(ReflectionEncoder.Body(), component.Body),
+		header:            openapi_schema.NewReflection(ReflectionEncoder.HeaderSchema(), component.Header),
+		body:              openapi_schema.NewReflection(ReflectionEncoder.BodySchema(), component.Body),
 	}
 }
 

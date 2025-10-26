@@ -5,14 +5,14 @@ import (
 	"github.com/aeralia/http_server/decoder"
 	openapi_reflection_resolver "github.com/aeralia/openapi/reflection_resolver"
 	openapi_schema "github.com/aeralia/openapi/schema"
-	"github.com/aeralia/reflection/container"
+	container2 "github.com/aeralia/value/container"
 )
 
 type OpenApiDecoder = Decoder
 
 type ReflectionDecoder[Target any] interface {
 	decoder.Decoder[Target]
-	Reflection() container.Assign
+	Schema() container2.Schema
 }
 
 type Struct[Target any] struct {
@@ -29,8 +29,8 @@ func NewStruct[Target any](
 	return &Struct[Target]{
 		ReflectionDecoder: Decoder,
 		Resolvers:         Resolvers,
-		//OpenApiDecoder:    schema.NewReflection(Decoder.Reflection(), Decoder.Source()),
-		OpenApiDecoder: openapi_schema.NewReflection(Decoder.Reflection(), component.Body),
+		//OpenApiDecoder:    schema.NewReflection(Decoder.Schema(), Decoder.Source()),
+		OpenApiDecoder: openapi_schema.NewReflection(Decoder.Schema(), component.Body),
 	}
 }
 

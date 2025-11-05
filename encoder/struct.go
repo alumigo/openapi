@@ -6,13 +6,13 @@ import (
 	openapi_decoder "github.com/aeralia/openapi/decoder"
 	openapi_reflection_resolver "github.com/aeralia/openapi/reflection_resolver"
 	openapi_schema "github.com/aeralia/openapi/schema"
-	container2 "github.com/aeralia/value/container"
+	"github.com/aeralia/value/schema"
 )
 
 type ReflectionEncoder[Target any] interface {
 	encoder.Encoder[Target]
-	BodySchema() container2.Schema
-	HeaderSchema() container2.Schema
+	BodySchema() schema.Schema
+	HeaderSchema() schema.Schema
 }
 
 type Struct[Target any] struct {

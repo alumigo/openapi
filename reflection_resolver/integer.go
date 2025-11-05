@@ -1,8 +1,9 @@
 package reflection_resolver
 
 import (
-	"github.com/pb33f/libopenapi/datamodel/high/base"
 	"reflect"
+
+	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
 var integerFormat = map[reflect.Kind]string{

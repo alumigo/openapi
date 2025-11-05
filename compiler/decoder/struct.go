@@ -1,0 +1,94 @@
+package decoder
+
+import (
+	"github.com/aeralia/http_server/component"
+	"github.com/aeralia/http_server/decoder"
+	"github.com/aeralia/openapi/compiler/resolver"
+	"github.com/aeralia/openapi/compiler/schema"
+	schema2 "github.com/aeralia/value/schema"
+	"github.com/aeralia/wrapper/wrapper"
+	"github.com/pb33f/libopenapi/datamodel/high/base"
+	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
+	"github.com/pb33f/libopenapi/orderedmap"
+)
+
+//type ReflectionDecoder[Target any] interface {
+//	decoder.Decoder[Target]
+//	Schema() container2.Schema
+//}
+
+type Struct[Target any] struct {
+	decoder.Decoder[Target]
+	//ReflectionDecoder[Target]
+	//Resolvers []openapi_reflection_resolver.Resolver
+}
+
+func NewStruct[Target any](
+	Decoder decoder.Decoder[Target],
+	// Resolvers []openapi_reflection_resolver.Resolver,
+) *Struct[Target] {
+
+	return &Struct[Target]{
+		Decoder: Decoder,
+		//Resolvers:         Resolvers,
+		//OpenApiDecoder:    schema.NewReflection(Decoder.Schema(), Decoder.Source()),
+		//OpenApiDecoder: openapi_schema.NewReflection(Decoder.Schema(), component.Body),
+	}
+}
+
+func (this *Struct[Target]) Unwrap() any {
+
+	return this.Decoder
+}
+
+func (this *Struct[Target]) ToOpenApi(document *v3.Document, operation *v3.Operation, res resolver.Resolver) {
+
+	source := this.Decoder.Source()
+	if source == component.Body {
+
+		this.toOpenApiBody(document, operation, res)
+	}
+
+}
+
+func (this *Struct[Target]) toOpenApiBody(document *v3.Document, operation *v3.Operation, res resolver.Resolver) {
+
+	content := operation.RequestBody.Content
+	if content == nil {
+		content = orderedmap.New[string, *v3.MediaType]()
+		operation.RequestBody.Content = content
+	}
+
+	shema, ok := wrapper.Unwraps[schema2.SchemaContainer](this.Decoder)
+	//shema, ok := this.Decoder.(schema2.SchemaContainer)
+	if !ok {
+		panic("TODO IMPLEMENT")
+	}
+
+	openApiSchema := schema.NewSchema(shema.Schema())
+	contentTypes := this.Decoder.ContentTypes()
+	for _, decoderContentType := range contentTypes {
+
+		mime := decoderContentType.MIME()
+
+		mediaType, ok := content.Get(mime)
+		if !ok {
+			mediaType = &v3.MediaType{}
+			content.Set(mime, mediaType)
+		}
+
+		name := openApiSchema.Name()
+
+		mediaType.Schema = base.CreateSchemaProxyRef("#/components/schemas/" + name)
+
+		componentSchema, ok := document.Components.Schemas.Get(name)
+		if !ok {
+			componentSchema = base.CreateSchemaProxy(&base.Schema{})
+			document.Components.Schemas.Set(name, componentSchema)
+		}
+		openApiSchema.Schema(componentSchema, res)
+	}
+
+	return
+
+}

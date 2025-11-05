@@ -15,7 +15,7 @@ import (
 	"github.com/elnormous/contenttype"
 )
 
-func Json(path string, https *openapi.Transaction) transaction.Exchange[any, any] {
+func Json(path string, https *openapi.Transaction) transaction.Transaction[any, any] {
 
 	return transaction.NewToAny[struct{}, []byte](transaction.NewTransaction(
 		request.NewRequest[struct{}](

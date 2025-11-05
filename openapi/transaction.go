@@ -46,7 +46,7 @@ func NewTransaction(info *base.Info) *Transaction {
 	}
 }
 
-func (this *Transaction) AddTransaction(transaction transaction.Exchange[any, any]) {
+func (this *Transaction) AddTransaction(transaction transaction.Transaction[any, any]) {
 
 	operation := this.request(transaction.Request())
 
@@ -113,9 +113,9 @@ func (this *Transaction) request(req request2.Request[any]) *v3.Operation {
 
 	for _, contentType := range contentTypes {
 
-		decoders := decoders.MatchRequestMediaTypeMediaType[any](req.Decoders(), contentType)
+		Decoders := decoders.MatchRequestMediaTypeMediaType[any](req.Decoders(), contentType)
 
-		for _, Decoder := range decoders {
+		for _, Decoder := range Decoders {
 
 			if container, ok := wrapper.Unwraps[decoder2.Decoder](Decoder); ok {
 
@@ -181,6 +181,10 @@ func (this *Transaction) decoders(definition openapi_schema.Schema) *base.Schema
 	properties := orderedmap.New[string, *base.SchemaProxy]()
 
 	Schema := resolvers.Resolve(definition.Value)
+
+	if Schema == nil {
+		return nil
+	}
 
 	if definition.Item != nil {
 		SchemaItem := this.decoders(*definition.Item)

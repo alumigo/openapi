@@ -7,3 +7,6 @@ import (
 type Decoder interface {
 	Schema() openapi_schema.Schema
 }
+
+type Compilable interface {
+}

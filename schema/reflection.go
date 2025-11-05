@@ -2,16 +2,16 @@ package schema
 
 import (
 	"github.com/aeralia/http_server/component"
-	container2 "github.com/aeralia/value/container"
+	"github.com/aeralia/value/schema"
 )
 
 type Reflection struct {
-	SchemaValue container2.Schema
+	SchemaValue schema.Schema
 	component.Component
 }
 
 func NewReflection(
-	reflection container2.Schema,
+	reflection schema.Schema,
 	Type component.Component,
 
 ) Reflection {
@@ -26,7 +26,7 @@ func (this Reflection) Schema() (result Schema) {
 	return this.InnerSchema(this.SchemaValue)
 }
 
-func (this Reflection) InnerSchema(definition container2.Schema) (result Schema) {
+func (this Reflection) InnerSchema(definition schema.Schema) (result Schema) {
 
 	ref := definition.Reflection
 
@@ -35,9 +35,9 @@ func (this Reflection) InnerSchema(definition container2.Schema) (result Schema)
 	result.Type = this.Component
 
 	result.Name = ref.PkgPath() + "/" + ref.Name()
-	result.Children = make(map[string]Schema, len(definition.Children))
+	result.Children = make(map[string]Schema, len(definition.Fields))
 
-	for key, children := range definition.Children {
+	for key, children := range definition.Fields {
 		result.Children[key] = this.InnerSchema(children)
 	}
 	//if definition.Item != nil {

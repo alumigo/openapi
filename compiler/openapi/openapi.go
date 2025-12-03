@@ -1,10 +1,15 @@
 package openapi
 
 import (
+	"net/http"
+	"net/http/httptest"
+
 	"github.com/aeralia/http_server/transaction"
 	"github.com/aeralia/openapi/compiler/request"
 	"github.com/aeralia/openapi/compiler/resolver"
 	"github.com/aeralia/openapi/compiler/response"
+	"github.com/aeralia/openapi/compiler/schema"
+	transaction2 "github.com/aeralia/openapi/compiler/transaction"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
@@ -13,12 +18,24 @@ import (
 type Openapi struct {
 	*v3.Document
 	resolver.Resolver
+	ErrorHandler    []transaction.Error[any, any, error]
+	Roots           []string
+	SchemaParameter schema.Parameter
 }
 
-func NewTransaction(info *base.Info, res resolver.Resolver) *Openapi {
+func NewTransaction(
+	info *base.Info,
+	res resolver.Resolver,
+	errorHandler []transaction.Error[any, any, error],
+	roots []string,
+	schemaParameter schema.Parameter,
+) *Openapi {
 
 	return &Openapi{
-		Resolver: res,
+		SchemaParameter: schemaParameter,
+		ErrorHandler:    errorHandler,
+		Roots:           roots,
+		Resolver:        res,
 		Document: &v3.Document{
 			Version: "3.0.0",
 			Info:    info,
@@ -37,11 +54,34 @@ func (this *Openapi) Openapi() *v3.Document {
 	return this.Document
 }
 
-func (this *Openapi) AddTransaction(transaction transaction.Transaction[any, any]) {
+func (this *Openapi) AddTransaction(trx transaction.Transaction[any, any]) error {
 
-	req := request.NewCompiler(transaction.Request())
+	req := request.NewCompiler(trx.Request(), this.Roots, this.SchemaParameter)
 	operation := req.ToOpenApi(this.Document, this.Resolver)
 
-	res := response.NewStd(transaction.Response())
+	res := response.NewStd(trx.Response(), this.Roots, this.SchemaParameter)
 	res.ToOpenApi(this.Document, operation, this.Resolver)
+
+	withError, ok := trx.(transaction2.ExpectedErrors)
+	if ok {
+		rs := httptest.NewRecorder()
+
+		rq, err := http.NewRequest(http.MethodGet, "/", nil)
+		if err != nil {
+			return err
+		}
+
+		for _, expectedErr := range withError.Errors() {
+
+			for _, handler := range this.ErrorHandler {
+				resultErr := handler.Handle(rq, rs, expectedErr)
+				if resultErr == nil {
+					eRes := response.NewStd(handler.Response(), this.Roots, this.SchemaParameter)
+					eRes.ToOpenApi(this.Document, operation, this.Resolver)
+				}
+			}
+		}
+	}
+
+	return nil
 }

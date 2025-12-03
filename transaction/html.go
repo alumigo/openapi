@@ -8,7 +8,6 @@ import (
 
 	"github.com/aeralia/factory/factory"
 	"github.com/aeralia/http_server/encoder"
-	"github.com/aeralia/http_server/handler"
 	"github.com/aeralia/http_server/request"
 	"github.com/aeralia/http_server/response"
 	"github.com/aeralia/http_server/transaction"
@@ -46,9 +45,10 @@ func HtmlOpt(opt HtmlOptions) (transaction.Transaction[any, any], error) {
 			factory.NewStatic(buffer.Bytes()),
 			encoder.Encoders[[]byte]{
 				encoder.NewString[[]byte]([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),
-			},
-			nil),
-		handler.Passthru,
+			}, /*,
+			nil*/),
+		nil,
+		//handler.Passthru,
 	)), nil
 }
 

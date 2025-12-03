@@ -1,19 +1,46 @@
 package resolver
 
 import (
+	"fmt"
 	"reflect"
-
-	"github.com/pb33f/libopenapi/datamodel/high/base"
-	"github.com/samber/lo"
 )
 
-func Array(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
+//func Array(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
+//
+//	return KindFn(p, sp, []reflect.Kind{reflect.Array}, func(schema *base.Schema) {
+//
+//		schema.Type = []string{"array"}
+//		schema.MaxItems = lo.ToPtr(int64(p.Len()))
+//
+//	})
+//
+//}
 
-	return KindFn(p, sp, []reflect.Kind{reflect.Array}, func(schema *base.Schema) {
+type Array struct {
+	Kind
+}
 
-		schema.Type = []string{"array"}
-		schema.MaxItems = lo.ToPtr(int64(p.Len()))
+func NewArray() *Array {
 
-	})
+	return &Array{
+		Kind: NewKind(reflect.Bool),
+	}
+}
 
+func (this *Array) Name(param NameParam) string {
+
+	return fmt.Sprintf("arrayOf.%s.%d",
+		param.Resolver.Name(param),
+		param.Reflection.Len(),
+	)
+}
+
+func (this *Array) ApplySchema(param ApplySchemaParam) {
+
+	schema := param.Schema.Schema()
+	if schema == nil {
+		return
+	}
+
+	schema.Type = []string{this.Name(param.NameParam)}
 }

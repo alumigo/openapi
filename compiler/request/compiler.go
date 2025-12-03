@@ -4,6 +4,7 @@ import (
 	"github.com/aeralia/http_server/request"
 	"github.com/aeralia/openapi/compiler/decoder"
 	"github.com/aeralia/openapi/compiler/resolver"
+	"github.com/aeralia/openapi/compiler/schema"
 	"github.com/aeralia/wrapper/wrapper"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
@@ -11,13 +12,19 @@ import (
 
 type Compiler[Req any] struct {
 	request.Request[Req]
+	Parameter schema.Parameter
+	Roots     []string
 }
 
 func NewCompiler[Req any](
 	request request.Request[Req],
+	Roots []string,
+	Parameter schema.Parameter,
 ) *Compiler[Req] {
 	return &Compiler[Req]{
-		Request: request,
+		Request:   request,
+		Roots:     Roots,
+		Parameter: Parameter,
 	}
 }
 
@@ -75,7 +82,7 @@ func (receiver *Compiler[Req]) ToOpenApi(document *v3.Document, res resolver.Res
 
 	for _, d := range receiver.Request.Decoders() {
 
-		dec := decoder.NewStruct(d)
+		dec := decoder.NewStruct(d, receiver.Roots, receiver.Parameter)
 		dec.ToOpenApi(document, operation, res)
 
 	}

@@ -2,8 +2,6 @@ package resolver
 
 import (
 	"reflect"
-
-	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
 var integerFormat = map[reflect.Kind]string{
@@ -19,22 +17,52 @@ var integerFormat = map[reflect.Kind]string{
 	reflect.Uint64: "uint64",
 }
 
-func Integer(r reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
+//func Integer(r reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
+//
+//	format, ok := integerFormat[r.Kind()]
+//	if !ok {
+//		return nil, false
+//	}
+//
+//	schema := sp.Schema()
+//	if schema == nil {
+//
+//		return nil, false
+//	}
+//
+//	schema.Type = []string{"integer"}
+//	schema.Format = format
+//
+//	return sp, true
+//
+//}
 
-	format, ok := integerFormat[r.Kind()]
-	if !ok {
-		return nil, false
-	}
+type Integer struct {
+}
 
-	schema := sp.Schema()
+func NewInteger() *Integer {
+
+	return &Integer{}
+}
+
+func (this *Integer) Supports(rt reflect.Type) (ok bool) {
+
+	_, ok = integerFormat[rt.Kind()]
+	return
+}
+
+func (this *Integer) Name(param NameParam) string {
+
+	return integerFormat[param.Reflection.Kind()]
+}
+
+func (this *Integer) ApplySchema(param ApplySchemaParam) {
+
+	schema := param.Schema.Schema()
 	if schema == nil {
-
-		return nil, false
+		return
 	}
 
 	schema.Type = []string{"integer"}
-	schema.Format = format
-
-	return sp, true
-
+	schema.Format = integerFormat[param.Reflection.Kind()]
 }

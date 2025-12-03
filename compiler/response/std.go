@@ -6,12 +6,15 @@ import (
 	"github.com/aeralia/http_server/response"
 	"github.com/aeralia/openapi/compiler/encoder"
 	"github.com/aeralia/openapi/compiler/resolver"
+	"github.com/aeralia/openapi/compiler/schema"
 	"github.com/aeralia/wrapper/wrapper"
 	"github.com/pb33f/libopenapi/datamodel/high/v3"
 )
 
 type Std[Res any] struct {
 	response.Response[Res]
+	Roots     []string
+	Parameter schema.Parameter
 	//description string
 	//content     map[string]schema.Schema
 }
@@ -19,10 +22,14 @@ type Std[Res any] struct {
 func NewStd[Res any](
 	//description string,
 	response response.Response[Res],
+	Roots []string,
+	Parameter schema.Parameter,
 ) *Std[Res] {
 	return &Std[Res]{
 		//description: description,
-		Response: response,
+		Response:  response,
+		Roots:     Roots,
+		Parameter: Parameter,
 	}
 }
 
@@ -36,23 +43,23 @@ func NewStd[Res any](
 //	return receiver.description
 //}
 
-func (receiver *Std[Res]) ToOpenApi(document *v3.Document, opt *v3.Operation, resolver resolver.Resolver) {
+func (this *Std[Res]) ToOpenApi(document *v3.Document, opt *v3.Operation, resolver resolver.Resolver) {
 
-	status := strconv.Itoa(receiver.Status())
+	status := strconv.Itoa(this.Status())
 	res, ok := opt.Responses.Codes.Get(status)
 	if !ok {
 		res = &v3.Response{}
 		opt.Responses.Codes.Set(status, res)
 	}
 
-	openRes, ok := wrapper.Unwraps[Response](receiver.Response)
+	openRes, ok := wrapper.Unwraps[Response](this.Response)
 	if ok {
 		res.Description = openRes.Description()
 	}
 
-	for _, value := range receiver.Encoders() {
+	for _, value := range this.Encoders() {
 
-		enc := encoder.NewStruct[Res](value)
+		enc := encoder.NewStruct[Res](value, this.Roots, this.Parameter)
 		enc.ToOpenApi(document, res, resolver)
 	}
 }

@@ -7,24 +7,39 @@ import (
 	"github.com/pb33f/libopenapi/orderedmap"
 )
 
+type Parameter struct {
+	Description string
+}
+
 type Schema struct {
 	SchemaValue schema2.Schema
+	Resolver    resolver.Resolver
+	Roots       []string
+	Parameter   Parameter
 }
 
 func NewSchema(
 	reflection schema2.Schema,
-
+	resolver resolver.Resolver,
+	roots []string,
+	parameter Parameter,
 ) Schema {
 
 	return Schema{
 		SchemaValue: reflection,
+		Resolver:    resolver,
+		Roots:       roots,
+		Parameter:   parameter,
 	}
 }
 
 func (this Schema) Name() string {
 
-	ref := this.SchemaValue.Reflection
-	return ref.PkgPath() + "." + ref.Name()
+	return this.Resolver.Name(resolver.NameParam{
+		Reflection: this.SchemaValue.Reflection,
+		Resolver:   this.Resolver,
+		Root:       this.Roots,
+	})
 }
 
 //func (this Schema) Schema() (result Schema) {
@@ -32,9 +47,9 @@ func (this Schema) Name() string {
 //	return this.InnerSchema(this.SchemaValue)
 //}
 
-func (this Schema) Schema(sc *base.SchemaProxy /*propMap *orderedmap.Map[string, *base.SchemaProxy],*/, res resolver.Resolver) {
+func (this Schema) Schema(sc *base.SchemaProxy /*propMap *orderedmap.Map[string, *base.SchemaProxy],*/ /*, res Resolver.Resolver*/) {
 
-	ref := this.SchemaValue.Reflection
+	//ref := this.SchemaValue.Reflection
 
 	//name := this.Name()
 	//sc, ok := propMap.Get(name)
@@ -43,7 +58,17 @@ func (this Schema) Schema(sc *base.SchemaProxy /*propMap *orderedmap.Map[string,
 	//	propMap.Set(name, sc)
 	//}
 
-	res(ref, sc)
+	//a, ok := res(ref, sc)
+	//a.Schema().
+
+	this.Resolver.ApplySchema(resolver.ApplySchemaParam{
+		NameParam: resolver.NameParam{
+			Reflection: this.SchemaValue.Reflection,
+			Resolver:   this.Resolver,
+			Root:       this.Roots,
+		},
+		Schema: sc,
+	})
 
 	if this.SchemaValue.Fields != nil {
 
@@ -53,7 +78,7 @@ func (this Schema) Schema(sc *base.SchemaProxy /*propMap *orderedmap.Map[string,
 			sc.Schema().Properties = props
 		}
 
-		this.Properties(props, res, this.SchemaValue.Fields)
+		this.Properties(props, this.Resolver, this.SchemaValue.Fields)
 	}
 
 	//propMap.Set("name", base.CreateSchemaProxy(&base.Schema{
@@ -94,6 +119,23 @@ func (this Schema) Properties(om *orderedmap.Map[string, *base.SchemaProxy], res
 			om.Set(key, prop)
 		}
 
-		res(schema.Reflection, prop)
+		res.ApplySchema(resolver.ApplySchemaParam{
+			NameParam: resolver.NameParam{
+				Reflection: schema.Reflection,
+				Resolver:   this.Resolver,
+				Root:       this.Roots,
+			},
+			Schema: prop,
+		})
+
+		apiSchema := prop.Schema()
+
+		if apiSchema == nil {
+			continue
+		}
+
+		if description, Ok := schema.Metadata[this.Parameter.Description]; Ok {
+			apiSchema.Description = description
+		}
 	}
 }

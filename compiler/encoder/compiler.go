@@ -1,6 +1,8 @@
 package encoder
 
 import (
+	"fmt"
+
 	"github.com/aeralia/http_server/encoder"
 	"github.com/aeralia/openapi/compiler/resolver"
 	"github.com/aeralia/openapi/compiler/schema"
@@ -12,17 +14,20 @@ import (
 
 type Struct[Target any] struct {
 	encoder.Encoder[Target]
+	Roots     []string
+	Parameter schema.Parameter
 }
 
 func NewStruct[Target any](
 	Encoder encoder.Encoder[Target],
+	Roots []string,
+	Parameter schema.Parameter,
 ) *Struct[Target] {
 
 	return &Struct[Target]{
-		Encoder: Encoder,
-		//Resolvers:         Resolvers,
-		//OpenApiEncoder:    schema.NewReflection(Encoder.Schema(), Encoder.Source()),
-		//OpenApiEncoder: openapi_schema.NewReflection(Encoder.Schema(), component.Body),
+		Encoder:   Encoder,
+		Roots:     Roots,
+		Parameter: Parameter,
 	}
 }
 
@@ -40,11 +45,13 @@ func (this *Struct[Target]) ToOpenApi(document *v3.Document, response *v3.Respon
 
 		schemas, ok := wrapper.Unwraps[encoder.Schema](this.Encoder)
 		if !ok {
-			panic("content type is not an Encoder Schema[Target]")
+			//panic("content type is not an Encoder Schema[Target]")
+			fmt.Println("TODO IMPLEMENT")
+			return
 		}
 		for _, Schema := range schemas.Schema() {
 
-			sc := schema.NewSchema(Schema)
+			sc := schema.NewSchema(Schema, res, this.Roots, this.Parameter)
 
 			if response.Content == nil {
 				response.Content = orderedmap.New[string, *v3.MediaType]()
@@ -64,7 +71,7 @@ func (this *Struct[Target]) ToOpenApi(document *v3.Document, response *v3.Respon
 				document.Components.Schemas.Set(name, schemaProxy)
 			}
 
-			sc.Schema(schemaProxy, res)
+			sc.Schema(schemaProxy)
 			mediaType.Schema = base.CreateSchemaProxyRef("#/components/schemas/" + name)
 		}
 

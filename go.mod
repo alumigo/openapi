@@ -30,7 +30,6 @@ require (
 	github.com/pb33f/libopenapi v0.23.0
 	github.com/samber/lo v1.51.0
 	github.com/stretchr/testify v1.10.0
-	gopkg.in/yaml.v3 v3.0.1
 )
 
 require (
@@ -39,12 +38,14 @@ require (
 	github.com/aeralia/errors v1.0.0 // indirect
 	github.com/aeralia/i18n v1.0.0 // indirect
 	github.com/aeralia/number v1.0.0 // indirect
+	github.com/aeralia/validator v1.0.0 // indirect
 	github.com/bahlo/generic-list-go v0.2.0 // indirect
 	github.com/buger/jsonparser v1.1.1 // indirect
 	github.com/bytedance/sonic v1.14.0 // indirect
 	github.com/bytedance/sonic/loader v0.3.0 // indirect
 	github.com/cloudwego/base64x v0.1.5 // indirect
 	github.com/davecgh/go-spew v1.1.1 // indirect
+	github.com/fatih/structtag v1.2.0 // indirect
 	github.com/goccy/go-json v0.10.5 // indirect
 	github.com/gookit/goutil v0.7.1 // indirect
 	github.com/klauspost/cpuid/v2 v2.0.9 // indirect
@@ -58,4 +59,5 @@ require (
 	github.com/wk8/go-ordered-map/v2 v2.1.9-0.20240815153524-6ea36470d1bd // indirect
 	golang.org/x/arch v0.0.0-20210923205945-b76863e36670 // indirect
 	golang.org/x/text v0.28.0 // indirect
+	gopkg.in/yaml.v3 v3.0.1 // indirect
 )

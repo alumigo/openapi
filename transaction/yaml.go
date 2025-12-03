@@ -1,21 +1,18 @@
 package transaction
 
 import (
-	"net/http"
-	"net/url"
-
 	"github.com/aeralia/factory/factory"
 	"github.com/aeralia/function/function"
 	"github.com/aeralia/http_server/encoder"
-	"github.com/aeralia/http_server/handler"
 	"github.com/aeralia/http_server/request"
 	"github.com/aeralia/http_server/response"
 	"github.com/aeralia/http_server/transaction"
-	"github.com/aeralia/openapi/openapi"
+	"github.com/aeralia/openapi/compiler/openapi"
 	"github.com/elnormous/contenttype"
+	"net/http"
 )
 
-func Yaml(path string, https *openapi.Transaction) transaction.Transaction[any, any] {
+func Yaml(path string, https *openapi.Openapi) transaction.Transaction[any, any] {
 
 	return transaction.NewToAny[struct{}, []byte](transaction.NewTransaction(
 		request.NewRequest[struct{}](
@@ -32,11 +29,12 @@ func Yaml(path string, https *openapi.Transaction) transaction.Transaction[any, 
 					contenttype.NewMediaType("application/yaml; charset=utf-8"),
 				}),
 			},
-			[]error{
-				&url.Error{},
-			},
+			//[]error{
+			//	&url.Error{},
+			//},
 		),
-		handler.Passthru,
+		nil,
+		//handler.Passthru,
 		//handler.Handlers([]handler.Handler[struct{}, []byte]{
 		//	func(ctx context.Context, req struct{}, res []byte) ([]byte, error) {
 		//		return https.Render()

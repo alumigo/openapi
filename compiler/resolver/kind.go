@@ -2,44 +2,58 @@ package resolver
 
 import (
 	"reflect"
-
-	"github.com/pb33f/libopenapi/datamodel/high/base"
-	"github.com/samber/lo"
 )
 
-func Kind(
-	p reflect.Type,
-	sp *base.SchemaProxy,
-	Type string,
-	kinds ...reflect.Kind,
-) (*base.SchemaProxy, bool) {
+//
+//func Kind(
+//	p reflect.Type,
+//	sp *base.SchemaProxy,
+//	Type string,
+//	kinds ...reflect.Kind,
+//) (*base.SchemaProxy, bool) {
+//
+//	return KindFn(p, sp, kinds, func(schema *base.Schema) {
+//
+//		schema.Type = []string{Type}
+//		//schema.Example = &yaml.Node{
+//		//	Value: "1",
+//		//}
+//	})
+//
+//}
+//
+//func KindFn(
+//	p reflect.Type,
+//	sp *base.SchemaProxy,
+//	kinds []reflect.Kind,
+//	schemaFn func(*base.Schema),
+//) (*base.SchemaProxy, bool) {
+//
+//	if !lo.Contains(kinds, p.Kind()) {
+//		return nil, false
+//	}
+//
+//	schema := sp.Schema()
+//	if schema == nil {
+//
+//		return nil, false
+//	}
+//
+//	schemaFn(schema)
+//
+//	return sp, true
+//
+//}
 
-	return KindFn(p, sp, kinds, func(schema *base.Schema) {
-
-		schema.Type = []string{Type}
-	})
-
+type Kind struct {
+	Kind reflect.Kind
 }
 
-func KindFn(
-	p reflect.Type,
-	sp *base.SchemaProxy,
-	kinds []reflect.Kind,
-	schemaFn func(*base.Schema),
-) (*base.SchemaProxy, bool) {
+func NewKind(kind reflect.Kind) Kind {
 
-	if !lo.Contains(kinds, p.Kind()) {
-		return nil, false
-	}
+	return Kind{Kind: kind}
+}
 
-	schema := sp.Schema()
-	if schema == nil {
-
-		return nil, false
-	}
-
-	schemaFn(schema)
-
-	return sp, true
-
+func (b Kind) Supports(rt reflect.Type) bool {
+	return rt.Kind() == b.Kind
 }

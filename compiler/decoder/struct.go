@@ -1,6 +1,8 @@
 package decoder
 
 import (
+	"fmt"
+
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/http_server/decoder"
 	"github.com/aeralia/openapi/compiler/resolver"
@@ -19,17 +21,23 @@ import (
 
 type Struct[Target any] struct {
 	decoder.Decoder[Target]
+	Roots     []string
+	Parameter schema.Parameter
 	//ReflectionDecoder[Target]
 	//Resolvers []openapi_reflection_resolver.Resolver
 }
 
 func NewStruct[Target any](
 	Decoder decoder.Decoder[Target],
+	Roots []string,
+	Parameter schema.Parameter,
 	// Resolvers []openapi_reflection_resolver.Resolver,
 ) *Struct[Target] {
 
 	return &Struct[Target]{
-		Decoder: Decoder,
+		Decoder:   Decoder,
+		Roots:     Roots,
+		Parameter: Parameter,
 		//Resolvers:         Resolvers,
 		//OpenApiDecoder:    schema.NewReflection(Decoder.Schema(), Decoder.Source()),
 		//OpenApiDecoder: openapi_schema.NewReflection(Decoder.Schema(), component.Body),
@@ -62,10 +70,11 @@ func (this *Struct[Target]) toOpenApiBody(document *v3.Document, operation *v3.O
 	shema, ok := wrapper.Unwraps[schema2.SchemaContainer](this.Decoder)
 	//shema, ok := this.Decoder.(schema2.SchemaContainer)
 	if !ok {
-		panic("TODO IMPLEMENT")
+		fmt.Println("TODO IMPLEMENT")
+		return
 	}
 
-	openApiSchema := schema.NewSchema(shema.Schema())
+	openApiSchema := schema.NewSchema(shema.Schema(), res, this.Roots, this.Parameter)
 	contentTypes := this.Decoder.ContentTypes()
 	for _, decoderContentType := range contentTypes {
 
@@ -86,7 +95,7 @@ func (this *Struct[Target]) toOpenApiBody(document *v3.Document, operation *v3.O
 			componentSchema = base.CreateSchemaProxy(&base.Schema{})
 			document.Components.Schemas.Set(name, componentSchema)
 		}
-		openApiSchema.Schema(componentSchema, res)
+		openApiSchema.Schema(componentSchema)
 	}
 
 	return

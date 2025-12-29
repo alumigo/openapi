@@ -130,8 +130,8 @@ package openapi
 //				default:
 //
 //					for _, value := range this.sortedSchema(container.Schema().Children) {
-//						parameters.Set(value.Key, &v3.Parameter{
-//							Name:   value.Key,
+//						parameters.Set(value.GetKey, &v3.Parameter{
+//							Name:   value.GetKey,
 //							In:     Type.String(),
 //							Schema: this.decoders(value.Value),
 //						})
@@ -164,12 +164,12 @@ package openapi
 //
 //	schemas := lo.MapToSlice(maps, func(key string, value openapi_schema.Schema) lo.Entry[string, openapi_schema.Schema] {
 //		return lo.Entry[string, openapi_schema.Schema]{
-//			Key:   key,
+//			GetKey:   key,
 //			Value: value,
 //		}
 //	})
 //	slices.SortFunc(schemas, func(a, b lo.Entry[string, openapi_schema.Schema]) int {
-//		return strings.Compare(a.Key, b.Key)
+//		return strings.Compare(a.GetKey, b.GetKey)
 //	})
 //
 //	return schemas
@@ -187,8 +187,8 @@ package openapi
 //		return nil
 //	}
 //
-//	if definition.Item != nil {
-//		SchemaItem := this.decoders(*definition.Item)
+//	if definition.item != nil {
+//		SchemaItem := this.decoders(*definition.item)
 //		Schema.Items = &base.DynamicValue[*base.SchemaProxy, bool]{
 //			A: SchemaItem,
 //		}
@@ -200,7 +200,7 @@ package openapi
 //
 //			childrenSchema := this.decoders(pair.Value)
 //			if childrenSchema != nil {
-//				properties.Set(pair.Key, childrenSchema)
+//				properties.Set(pair.GetKey, childrenSchema)
 //			}
 //
 //		}
@@ -245,7 +245,7 @@ package openapi
 //
 //				for _, value := range this.sortedSchema(container.Header().Children) {
 //
-//					okResponseContentMap.Set(value.Key, &v3.Header{
+//					okResponseContentMap.Set(value.GetKey, &v3.Header{
 //						Schema: this.decoders(value.Value),
 //					})
 //

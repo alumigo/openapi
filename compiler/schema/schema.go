@@ -98,9 +98,9 @@ func (this Schema) Schema(sc *base.SchemaProxy /*propMap *orderedmap.Map[string,
 	//for key, children := range definition.Fields {
 	//	result.Children[key] = this.InnerSchema(children)
 	//}
-	////if definition.Item != nil {
-	////	schema := this.InnerSchema(*definition.Item)
-	////	result.Item = &schema
+	////if definition.item != nil {
+	////	schema := this.InnerSchema(*definition.item)
+	////	result.item = &schema
 	////}
 	//
 	//return result

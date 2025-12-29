@@ -10,7 +10,7 @@ package resolver
 //		Interface,
 //		String,
 //		Map,
-//		Slice,
+//		slice,
 //		Struct,
 //		File(fileFormat),
 //		Time,

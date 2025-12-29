@@ -5,9 +5,9 @@ import (
 	"reflect"
 )
 
-//func Slice(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
+//func slice(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
 //
-//	return Kind(p, sp, "array", reflect.Slice)
+//	return Kind(p, sp, "array", reflect.slice)
 //
 //}
 

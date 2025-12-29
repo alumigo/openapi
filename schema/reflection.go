@@ -40,9 +40,9 @@ func (this Reflection) InnerSchema(definition schema.Schema) (result Schema) {
 	for key, children := range definition.Fields {
 		result.Children[key] = this.InnerSchema(children)
 	}
-	//if definition.Item != nil {
-	//	schema := this.InnerSchema(*definition.Item)
-	//	result.Item = &schema
+	//if definition.item != nil {
+	//	schema := this.InnerSchema(*definition.item)
+	//	result.item = &schema
 	//}
 
 	return result

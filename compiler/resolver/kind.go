@@ -12,7 +12,7 @@ import (
 //	kinds ...reflect.Kind,
 //) (*base.SchemaProxy, bool) {
 //
-//	return KindFn(p, sp, kinds, func(schema *base.Schema) {
+//	return KindFn(p, sp, kinds, func(schema *base.Bindable) {
 //
 //		schema.Type = []string{Type}
 //		//schema.Example = &yaml.Node{
@@ -26,14 +26,14 @@ import (
 //	p reflect.Type,
 //	sp *base.SchemaProxy,
 //	kinds []reflect.Kind,
-//	schemaFn func(*base.Schema),
+//	schemaFn func(*base.Bindable),
 //) (*base.SchemaProxy, bool) {
 //
 //	if !lo.Contains(kinds, p.Kind()) {
 //		return nil, false
 //	}
 //
-//	schema := sp.Schema()
+//	schema := sp.Bindable()
 //	if schema == nil {
 //
 //		return nil, false

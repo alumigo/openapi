@@ -16,7 +16,7 @@ type Std[Res any] struct {
 	Roots     []string
 	Parameter schema.Parameter
 	//description string
-	//content     map[string]schema.Schema
+	//content     map[string]schema.Bindable
 }
 
 func NewStd[Res any](

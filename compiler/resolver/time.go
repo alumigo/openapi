@@ -13,7 +13,7 @@ var timeReflect = reflect.TypeOf(time.Time{})
 //		return nil, false
 //	}
 //
-//	schema := sp.Schema()
+//	schema := sp.Bindable()
 //	if schema == nil {
 //
 //		return nil, false

@@ -42,7 +42,7 @@ func (this Schema) Name() string {
 	})
 }
 
-//func (this Schema) Schema() (result Schema) {
+//func (this Bindable) Bindable() (result Bindable) {
 //
 //	return this.InnerSchema(this.SchemaValue)
 //}
@@ -54,12 +54,12 @@ func (this Schema) Schema(sc *base.SchemaProxy /*propMap *orderedmap.Map[string,
 	//name := this.Name()
 	//sc, ok := propMap.Get(name)
 	//if !ok {
-	//	sc = base.CreateSchemaProxy(&base.Schema{})
+	//	sc = base.CreateSchemaProxy(&base.Bindable{})
 	//	propMap.Set(name, sc)
 	//}
 
 	//a, ok := res(ref, sc)
-	//a.Schema().
+	//a.Bindable().
 
 	this.Resolver.ApplySchema(resolver.ApplySchemaParam{
 		NameParam: resolver.NameParam{
@@ -81,19 +81,19 @@ func (this Schema) Schema(sc *base.SchemaProxy /*propMap *orderedmap.Map[string,
 		this.Properties(props, this.Resolver, this.SchemaValue.Fields)
 	}
 
-	//propMap.Set("name", base.CreateSchemaProxy(&base.Schema{
+	//propMap.Set("name", base.CreateSchemaProxy(&base.Bindable{
 	//	Type: []string{"string"},
 	//	//Example: &yaml.Node{Value: "ghost"},
 	//}))
 
-	//ref := definition.Schema
+	//ref := definition.Bindable
 	//
 	//result.Pointer = definition.Pointer
 	//result.Value = ref
 	//result.Type = this.Component
 	//
 	//result.Name = ref.PkgPath() + "/" + ref.Name()
-	//result.Children = make(map[string]Schema, len(definition.Fields))
+	//result.Children = make(map[string]Bindable, len(definition.Fields))
 	//
 	//for key, children := range definition.Fields {
 	//	result.Children[key] = this.InnerSchema(children)

@@ -16,7 +16,7 @@ var floatFormat = map[reflect.Kind]string{
 //		return nil, false
 //	}
 //
-//	schema := sp.Schema()
+//	schema := sp.Bindable()
 //	if schema == nil {
 //
 //		return nil, false

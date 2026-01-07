@@ -31,7 +31,7 @@ var fileTypes = map[reflect.Type]struct{}{
 //			return nil, false
 //		}
 //
-//		schema := sp.Schema()
+//		schema := sp.Bindable()
 //		if schema == nil {
 //
 //			return nil, false

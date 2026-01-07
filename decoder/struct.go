@@ -29,7 +29,7 @@ func NewStruct[Target any](
 	return &Struct[Target]{
 		ReflectionDecoder: Decoder,
 		Resolvers:         Resolvers,
-		//OpenApiDecoder:    schema.NewReflection(Decoder.Schema(), Decoder.Source()),
+		//OpenApiDecoder:    schema.NewReflection(Decoder.Bindable(), Decoder.Source()),
 		OpenApiDecoder: openapi_schema.NewReflection(Decoder.Schema(), component.Body),
 	}
 }

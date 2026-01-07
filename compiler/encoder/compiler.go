@@ -45,7 +45,7 @@ func (this *Struct[Target]) ToOpenApi(document *v3.Document, response *v3.Respon
 
 		schemas, ok := wrapper.Unwraps[encoder.Schema](this.Encoder)
 		if !ok {
-			//panic("content type is not an Encoder Schema[Target]")
+			//panic("content type is not an Encoder Bindable[Target]")
 			fmt.Println("TODO IMPLEMENT")
 			return
 		}

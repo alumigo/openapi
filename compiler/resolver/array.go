@@ -7,7 +7,7 @@ import (
 
 //func Array(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
 //
-//	return KindFn(p, sp, []reflect.Kind{reflect.Array}, func(schema *base.Schema) {
+//	return KindFn(p, sp, []reflect.Kind{reflect.Array}, func(schema *base.Bindable) {
 //
 //		schema.Type = []string{"array"}
 //		schema.MaxItems = lo.ToPtr(int64(p.Len()))

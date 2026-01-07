@@ -9,12 +9,12 @@ import (
 
 //func Map(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
 //
-//	return KindFn(p, sp, []reflect.Kind{reflect.Map}, func(schema *base.Schema) {
+//	return KindFn(p, sp, []reflect.Kind{reflect.Map}, func(schema *base.Bindable) {
 //
 //		schema.Type = []string{"object"}
 //
 //		schema.AdditionalProperties = &base.DynamicValue[*base.SchemaProxy, bool]{
-//			A: base.CreateSchemaProxy(&base.Schema{
+//			A: base.CreateSchemaProxy(&base.Bindable{
 //				// TODO FIX ITEM TYPE
 //				Type: []string{"string"},
 //			}),
@@ -65,7 +65,7 @@ func (this *Map) ApplySchema(param ApplySchemaParam) {
 			// TODO FIX ITEM TYPE
 			Type: []string{param.Resolver.Name(value.NameParam)},
 		}),
-		//B: base.CreateSchemaProxy(&base.Schema{
+		//B: base.CreateSchemaProxy(&base.Bindable{
 		//	// TODO FIX ITEM TYPE
 		//	Type: []string{"string"},
 		//}),

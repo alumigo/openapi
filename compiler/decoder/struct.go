@@ -16,7 +16,7 @@ import (
 
 //type ReflectionDecoder[Target any] interface {
 //	decoder.Decoder[Target]
-//	Schema() container2.Schema
+//	Bindable() container2.Bindable
 //}
 
 type Struct[Target any] struct {
@@ -39,8 +39,8 @@ func NewStruct[Target any](
 		Roots:     Roots,
 		Parameter: Parameter,
 		//Resolvers:         Resolvers,
-		//OpenApiDecoder:    schema.NewReflection(Decoder.Schema(), Decoder.Source()),
-		//OpenApiDecoder: openapi_schema.NewReflection(Decoder.Schema(), component.Body),
+		//OpenApiDecoder:    schema.NewReflection(Decoder.Bindable(), Decoder.Source()),
+		//OpenApiDecoder: openapi_schema.NewReflection(Decoder.Bindable(), component.Body),
 	}
 }
 

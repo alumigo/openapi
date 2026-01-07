@@ -123,17 +123,17 @@ package openapi
 //				Type := Decoder.Source()
 //				switch Type {
 //				case component.Body:
-//					Schema := this.decoders(container.Schema())
+//					Bindable := this.decoders(container.Bindable())
 //					operation.RequestBody.Content.Set(contentType.MIME(), &v3.MediaType{
-//						Schema: Schema,
+//						Bindable: Bindable,
 //					})
 //				default:
 //
-//					for _, value := range this.sortedSchema(container.Schema().Children) {
+//					for _, value := range this.sortedSchema(container.Bindable().Children) {
 //						parameters.Set(value.GetKey, &v3.Parameter{
 //							Name:   value.GetKey,
 //							In:     Type.String(),
-//							Schema: this.decoders(value.Value),
+//							Bindable: this.decoders(value.Value),
 //						})
 //
 //					}
@@ -160,36 +160,36 @@ package openapi
 //	return lo.PascalCase(name)
 //}
 //
-//func (this *Transaction) sortedSchema(maps map[string]openapi_schema.Schema) []lo.Entry[string, openapi_schema.Schema] {
+//func (this *Transaction) sortedSchema(maps map[string]openapi_schema.Bindable) []lo.Entry[string, openapi_schema.Bindable] {
 //
-//	schemas := lo.MapToSlice(maps, func(key string, value openapi_schema.Schema) lo.Entry[string, openapi_schema.Schema] {
-//		return lo.Entry[string, openapi_schema.Schema]{
+//	schemas := lo.MapToSlice(maps, func(key string, value openapi_schema.Bindable) lo.Entry[string, openapi_schema.Bindable] {
+//		return lo.Entry[string, openapi_schema.Bindable]{
 //			GetKey:   key,
 //			Value: value,
 //		}
 //	})
-//	slices.SortFunc(schemas, func(a, b lo.Entry[string, openapi_schema.Schema]) int {
+//	slices.SortFunc(schemas, func(a, b lo.Entry[string, openapi_schema.Bindable]) int {
 //		return strings.Compare(a.GetKey, b.GetKey)
 //	})
 //
 //	return schemas
 //}
 //
-//func (this *Transaction) decoders(definition openapi_schema.Schema) *base.SchemaProxy {
+//func (this *Transaction) decoders(definition openapi_schema.Bindable) *base.SchemaProxy {
 //
 //	resolvers := openapi_reflection_resolver.Default("byte")
 //
 //	properties := orderedmap.New[string, *base.SchemaProxy]()
 //
-//	Schema := resolvers.Resolve(definition.Value)
+//	Bindable := resolvers.Resolve(definition.Value)
 //
-//	if Schema == nil {
+//	if Bindable == nil {
 //		return nil
 //	}
 //
 //	if definition.item != nil {
 //		SchemaItem := this.decoders(*definition.item)
-//		Schema.Items = &base.DynamicValue[*base.SchemaProxy, bool]{
+//		Bindable.Items = &base.DynamicValue[*base.SchemaProxy, bool]{
 //			A: SchemaItem,
 //		}
 //	}
@@ -206,12 +206,12 @@ package openapi
 //		}
 //
 //		name := lo.PascalCase(definition.Name)
-//		Schema.Properties = properties
-//		this.Document.Components.Schemas.Set(name, base.CreateSchemaProxy(Schema))
+//		Bindable.Properties = properties
+//		this.Document.Components.Schemas.Set(name, base.CreateSchemaProxy(Bindable))
 //		return base.CreateSchemaProxyRef(this.ref(name))
 //	}
 //
-//	return base.CreateSchemaProxy(Schema)
+//	return base.CreateSchemaProxy(Bindable)
 //
 //}
 //
@@ -239,14 +239,14 @@ package openapi
 //				if body := this.decoders(container.Body()); body != nil {
 //
 //					apiResponse.Content.Set(contentType.MIME(), &v3.MediaType{
-//						Schema: body,
+//						Bindable: body,
 //					})
 //				}
 //
 //				for _, value := range this.sortedSchema(container.Header().Children) {
 //
 //					okResponseContentMap.Set(value.GetKey, &v3.Header{
-//						Schema: this.decoders(value.Value),
+//						Bindable: this.decoders(value.Value),
 //					})
 //
 //				}

@@ -29,10 +29,11 @@ require (
 	github.com/elnormous/contenttype v1.0.4
 	github.com/pb33f/libopenapi v0.23.0
 	github.com/samber/lo v1.51.0
-	github.com/stretchr/testify v1.10.0
+	github.com/stretchr/testify v1.11.1
 )
 
 require (
+	github.com/IBM/fp-go v1.1.84 // indirect
 	github.com/aeralia/content_type v1.0.0 // indirect
 	github.com/aeralia/conversion v1.0.0 // indirect
 	github.com/aeralia/errors v1.0.0 // indirect

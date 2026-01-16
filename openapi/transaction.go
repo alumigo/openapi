@@ -27,13 +27,13 @@ package openapi
 //	"gopkg.in/yaml.v3"
 //)
 //
-//type Transaction struct {
+//type TransactionT struct {
 //	*v3.Document
 //}
 //
-//func NewTransaction(info *base.Info) *Transaction {
+//func NewTransaction(info *base.Info) *TransactionT {
 //
-//	return &Transaction{
+//	return &TransactionT{
 //		Document: &v3.Document{
 //			Version: "3.0.0",
 //			Info:    info,
@@ -47,14 +47,14 @@ package openapi
 //	}
 //}
 //
-//func (this *Transaction) AddTransaction(transaction transaction.Transaction[any, any]) {
+//func (this *TransactionT) AddTransaction(transaction transaction.TransactionT[any, any]) {
 //
-//	operation := this.request(transaction.Request())
+//	operation := this.request(transaction.RequestT())
 //
-//	this.response(transaction.Response(), operation)
+//	this.response(transaction.ResponseT(), operation)
 //}
 //
-//func (this *Transaction) request(req request2.Request[any]) *v3.Operation {
+//func (this *TransactionT) request(req request2.RequestT[any]) *v3.Operation {
 //
 //	path := req.Path()
 //
@@ -69,7 +69,7 @@ package openapi
 //			Content: orderedmap.New[string, *v3.MediaType](),
 //		},
 //		Responses: &v3.Responses{
-//			Codes:      orderedmap.New[string, *v3.Response](),
+//			Codes:      orderedmap.New[string, *v3.ResponseT](),
 //			Extensions: orderedmap.New[string, *yaml.Node](),
 //		},
 //	}
@@ -95,7 +95,7 @@ package openapi
 //		item.Get = operation
 //	}
 //
-//	if container, ok := wrapper.Unwraps[openapi_request.Request](req); ok {
+//	if container, ok := wrapper.Unwraps[openapi_request.RequestT](req); ok {
 //		operation.Summary = container.Summary()
 //		operation.Description = container.Description()
 //		operation.Tags = container.Tags()
@@ -103,8 +103,8 @@ package openapi
 //
 //	contentTypes := map[string]contenttype.MediaType{}
 //	{
-//		for _, Decoder := range req.Decoders() {
-//			for _, contentType := range Decoder.ContentTypes() {
+//		for _, DecoderT := range req.DecodersT() {
+//			for _, contentType := range DecoderT.ContentTypes() {
 //				contentTypes[contentType.MIME()] = contentType
 //			}
 //		}
@@ -114,15 +114,15 @@ package openapi
 //
 //	for _, contentType := range contentTypes {
 //
-//		Decoders := decoders.MatchRequestMediaTypeMediaType[any](req.Decoders(), contentType)
+//		DecodersT := decoders.MatchRequestMediaTypeMediaType[any](req.DecodersT(), contentType)
 //
-//		for _, Decoder := range Decoders {
+//		for _, DecoderT := range DecodersT {
 //
-//			if container, ok := wrapper.Unwraps[decoder2.Decoder](Decoder); ok {
+//			if container, ok := wrapper.Unwraps[decoder2.DecoderT](DecoderT); ok {
 //
-//				Type := Decoder.Source()
+//				Type := DecoderT.Source()
 //				switch Type {
-//				case component.Body:
+//				case component.BodyT:
 //					Bindable := this.decoders(container.Bindable())
 //					operation.RequestBody.Content.Set(contentType.MIME(), &v3.MediaType{
 //						Bindable: Bindable,
@@ -150,17 +150,17 @@ package openapi
 //	return operation
 //}
 //
-//func (this *Transaction) ref(name string) string {
+//func (this *TransactionT) ref(name string) string {
 //
 //	return fmt.Sprintf("#/components/schemas/%s", name)
 //}
 //
-//func (this *Transaction) componentName(name string) string {
+//func (this *TransactionT) componentName(name string) string {
 //
 //	return lo.PascalCase(name)
 //}
 //
-//func (this *Transaction) sortedSchema(maps map[string]openapi_schema.Bindable) []lo.Entry[string, openapi_schema.Bindable] {
+//func (this *TransactionT) sortedSchema(maps map[string]openapi_schema.Bindable) []lo.Entry[string, openapi_schema.Bindable] {
 //
 //	schemas := lo.MapToSlice(maps, func(key string, value openapi_schema.Bindable) lo.Entry[string, openapi_schema.Bindable] {
 //		return lo.Entry[string, openapi_schema.Bindable]{
@@ -175,7 +175,7 @@ package openapi
 //	return schemas
 //}
 //
-//func (this *Transaction) decoders(definition openapi_schema.Bindable) *base.SchemaProxy {
+//func (this *TransactionT) decoders(definition openapi_schema.Bindable) *base.SchemaProxy {
 //
 //	resolvers := openapi_reflection_resolver.Default("byte")
 //
@@ -215,7 +215,7 @@ package openapi
 //
 //}
 //
-//func (this *Transaction) response(res response.Response[any], operation *v3.Operation) {
+//func (this *TransactionT) response(res response.ResponseT[any], operation *v3.Operation) {
 //
 //	Map := operation.Responses.Codes
 //
@@ -223,20 +223,20 @@ package openapi
 //
 //	apiResponse, ok := Map.Get(status)
 //	if !ok {
-//		apiResponse = &v3.Response{
+//		apiResponse = &v3.ResponseT{
 //			Content: orderedmap.New[string, *v3.MediaType](),
 //		}
 //		Map.Set(status, apiResponse)
 //	}
 //
 //	okResponseContentMap := orderedmap.New[string, *v3.Header]()
-//	for _, enc := range res.Encoders() {
+//	for _, enc := range res.EncodersT() {
 //
-//		if container, ok := wrapper.Unwraps[openapi_encoder.Encoder](enc); ok {
+//		if container, ok := wrapper.Unwraps[openapi_encoder.EncoderT](enc); ok {
 //
 //			for _, contentType := range enc.ContentTypes() {
 //
-//				if body := this.decoders(container.Body()); body != nil {
+//				if body := this.decoders(container.BodyT()); body != nil {
 //
 //					apiResponse.Content.Set(contentType.MIME(), &v3.MediaType{
 //						Bindable: body,
@@ -255,7 +255,7 @@ package openapi
 //		}
 //	}
 //
-//	if container, ok := wrapper.Unwraps[response2.Response](res); ok {
+//	if container, ok := wrapper.Unwraps[response2.ResponseT](res); ok {
 //		apiResponse.Description = container.Description()
 //		apiResponse.Headers = okResponseContentMap
 //	}

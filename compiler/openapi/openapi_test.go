@@ -56,11 +56,11 @@ func TestAnyConstruct(t *testing.T) {
 
 		transaction.NewError[struct{}, map[string]any, error](
 			//0,
-			request.NewRequest[struct{}]("", "", factory2.NewStatic(struct{}{}), []decoder3.Decoder[struct{}]{}),
+			request.NewRequest[struct{}]("", "", factory2.NewStatic(struct{}{}), []decoder3.DecoderT[struct{}]{}),
 			response.NewStdParam[map[string]any](
 				400,
 				factory2.NewMap[string, any](),
-				encoder.Encoders[map[string]any]{
+				encoder.EncodersT[map[string]any]{
 					encoder3.JsonDefault[map[string]any](),
 				},
 				//nil,
@@ -73,7 +73,7 @@ func TestAnyConstruct(t *testing.T) {
 				}
 				return h, h.Error
 			},
-			//gen.Handle,
+			//gen.HandleT,
 		),
 	)
 
@@ -82,18 +82,18 @@ func TestAnyConstruct(t *testing.T) {
 	//
 	//	transaction_error.NewStdErrorExchange[error, map[string]any](
 	//		1,
-	//		request.NewStdErrorParam([]decoder.Decoder[error]{}),
+	//		request.NewStdErrorParam([]decoder.DecoderT[error]{}),
 	//		response.NewStdParam[map[string]any](
 	//			422,
 	//			factory.NewCallback[map[string]any](func() map[string]any {
 	//				return make(map[string]any, 8)
 	//			}),
-	//			encoder.Encoders[map[string]any]{
+	//			encoder.EncodersT[map[string]any]{
 	//				encoder.NewWrapOutput[map[string]any](encoder.NewJson[io.Output[map[string]any], map[string]any]()),
 	//			},
 	//			nil,
 	//		),
-	//		val.Handle,
+	//		val.HandleT,
 	//	),
 	//)
 
@@ -101,12 +101,12 @@ func TestAnyConstruct(t *testing.T) {
 
 		transaction.NewError[struct{}, *ErrResponse2, error](
 			//1,
-			request.NewRequest[struct{}]("", "", factory2.NewStatic(struct{}{}), []decoder3.Decoder[struct{}]{}),
-			//request.NewStdErrorParam([]decoder.Decoder[error]{}),
+			request.NewRequest[struct{}]("", "", factory2.NewStatic(struct{}{}), []decoder3.DecoderT[struct{}]{}),
+			//request.NewStdErrorParam([]decoder.DecoderT[error]{}),
 			response.NewStdParam[*ErrResponse2](
 				422,
 				factory.NewGenericX[*ErrResponse2](),
-				encoder.Encoders[*ErrResponse2]{
+				encoder.EncodersT[*ErrResponse2]{
 					encoder3.JsonDefault[*ErrResponse2](),
 				},
 				//nil,
@@ -119,19 +119,19 @@ func TestAnyConstruct(t *testing.T) {
 				}
 				return h, h.Error
 			},
-			//val.Handle,
+			//val.HandleT,
 		),
 	)
 
 	testCases := []struct {
 		name         string
 		error        error
-		transactions []transaction.Transaction[any, any]
+		transactions []transaction.TransactionT[any, any]
 		result       string
 	}{
 		{
 			name: "request 1",
-			transactions: []transaction.Transaction[any, any]{
+			transactions: []transaction.TransactionT[any, any]{
 				transaction.NewTransactionAny(
 					request2.NewOpenapi(
 						[]string{"tag1", "tag2"},
@@ -149,7 +149,7 @@ func TestAnyConstruct(t *testing.T) {
 						response.NewStdParam[*Response1](
 							201,
 							factory.NewGenericX[*Response1](),
-							encoder.Encoders[*Response1]{
+							encoder.EncodersT[*Response1]{
 								encoder3.JsonDefault[*Response1](),
 							},
 							//nil,
@@ -209,7 +209,7 @@ components:
 		},
 		{
 			name: "with error 1",
-			transactions: []transaction.Transaction[any, any]{
+			transactions: []transaction.TransactionT[any, any]{
 				transaction2.NewStdExpectedErrors(
 					transaction.NewTransactionAny(
 						request2.NewOpenapi(
@@ -228,7 +228,7 @@ components:
 							response.NewStdParam[*Response1](
 								201,
 								factory.NewGenericX[*Response1](),
-								encoder.Encoders[*Response1]{
+								encoder.EncodersT[*Response1]{
 									encoder3.JsonDefault[*Response1](),
 								},
 								//nil,
@@ -325,7 +325,7 @@ components:
 						TermsOfService: "TermsOfService",
 					},
 					resolver.Default2("byte"),
-					[]transaction.Error[any, any, error]{ErrorHandler2, ErrorHandler1},
+					[]transaction.ErrorT[any, any, error]{ErrorHandler2, ErrorHandler1},
 					[]string{"github.com/aeralia/openapi/compiler"},
 					schema.Parameter{
 						Description: "apiDescription",

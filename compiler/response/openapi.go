@@ -7,25 +7,25 @@ type OpenapiField struct {
 }
 type Openapi[Req any] struct {
 	Field OpenapiField
-	response.Response[Req]
+	response.ResponseT[Req]
 }
 
 func NewOpenapi[Req any](
 	description string,
-	response response.Response[Req],
+	response response.ResponseT[Req],
 ) *Openapi[Req] {
 
 	return &Openapi[Req]{
 		Field: OpenapiField{
 			Description: description,
 		},
-		Response: response,
+		ResponseT: response,
 	}
 }
 
 func (this *Openapi[Req]) Unwrap() any {
 
-	return this.Response
+	return this.ResponseT
 }
 
 func (this *Openapi[Req]) Description() string {
@@ -41,7 +41,7 @@ func (this *Openapi[Req]) Description() string {
 //)
 //
 //type Std[Req any] struct {
-//	response.Response[Req]
+//	response.ResponseT[Req]
 //	tags        []string
 //	summary     string
 //	description string
@@ -51,10 +51,10 @@ func (this *Openapi[Req]) Description() string {
 //	summary string,
 //	description string,
 //	tags []string,
-//	response response.Response[Req],
+//	response response.ResponseT[Req],
 //) *Std[Req] {
 //	return &Std[Req]{
-//		Response:     response,
+//		ResponseT:     response,
 //		tags:        tags,
 //		summary:     summary,
 //		description: description,
@@ -63,7 +63,7 @@ func (this *Openapi[Req]) Description() string {
 //
 //func (receiver *Std[Req]) Unwrap() any {
 //
-//	return receiver.Response
+//	return receiver.ResponseT
 //}
 //
 //func (receiver *Std[Req]) Tags() []string {
@@ -99,7 +99,7 @@ func (this *Openapi[Req]) Description() string {
 //			Content: orderedmap.New[string, *v3.MediaType](),
 //		},
 //		Responses: &v3.Responses{
-//			Codes: orderedmap.New[string, *v3.Response](),
+//			Codes: orderedmap.New[string, *v3.ResponseT](),
 //		},
 //	}
 //

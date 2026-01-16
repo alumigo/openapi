@@ -5,18 +5,18 @@ import (
 )
 
 type Std[Res any] struct {
-	response.Response[Res]
+	response.ResponseT[Res]
 	description string
 	//content     map[string]schema.Bindable
 }
 
 func NewStd[Res any](
 	description string,
-	response response.Response[Res],
+	response response.ResponseT[Res],
 ) *Std[Res] {
 	return &Std[Res]{
 		description: description,
-		Response:    response,
+		ResponseT:   response,
 	}
 }
 

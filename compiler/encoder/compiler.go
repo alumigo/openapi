@@ -13,18 +13,19 @@ import (
 )
 
 type Struct[Target any] struct {
-	encoder.Encoder[Target]
-	Roots     []string
-	Parameter schema.Parameter
+	encoder.Encoder /*T[Target]*/
+	Roots           []string
+	Parameter       schema.Parameter
 }
 
 func NewStruct[Target any](
-	Encoder encoder.Encoder[Target],
+	Encoder encoder.Encoder, /*T[Target]*/
 	Roots []string,
 	Parameter schema.Parameter,
 ) *Struct[Target] {
 
 	return &Struct[Target]{
+		//EncoderT:  Encoder,
 		Encoder:   Encoder,
 		Roots:     Roots,
 		Parameter: Parameter,
@@ -32,7 +33,6 @@ func NewStruct[Target any](
 }
 
 func (this *Struct[Target]) Unwrap() any {
-
 	return this.Encoder
 }
 
@@ -45,7 +45,7 @@ func (this *Struct[Target]) ToOpenApi(document *v3.Document, response *v3.Respon
 
 		schemas, ok := wrapper.Unwraps[encoder.Schema](this.Encoder)
 		if !ok {
-			//panic("content type is not an Encoder Bindable[Target]")
+			//panic("content type is not an EncoderT Bindable[Target]")
 			fmt.Println("TODO IMPLEMENT")
 			return
 		}

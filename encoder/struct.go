@@ -10,7 +10,7 @@ import (
 )
 
 type ReflectionEncoder[Target any] interface {
-	encoder.Encoder[Target]
+	encoder.EncoderT[Target]
 	BodySchema() schema.Schema
 	HeaderSchema() schema.Schema
 }

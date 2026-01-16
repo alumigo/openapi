@@ -15,12 +15,12 @@ import (
 )
 
 //type ReflectionDecoder[Target any] interface {
-//	decoder.Decoder[Target]
+//	decoder.DecoderT[Target]
 //	Bindable() container2.Bindable
 //}
 
 type Struct[Target any] struct {
-	decoder.Decoder[Target]
+	decoder.DecoderT[Target]
 	Roots     []string
 	Parameter schema.Parameter
 	//ReflectionDecoder[Target]
@@ -28,30 +28,30 @@ type Struct[Target any] struct {
 }
 
 func NewStruct[Target any](
-	Decoder decoder.Decoder[Target],
+	Decoder decoder.DecoderT[Target],
 	Roots []string,
 	Parameter schema.Parameter,
 	// Resolvers []openapi_reflection_resolver.Resolver,
 ) *Struct[Target] {
 
 	return &Struct[Target]{
-		Decoder:   Decoder,
+		DecoderT:  Decoder,
 		Roots:     Roots,
 		Parameter: Parameter,
 		//Resolvers:         Resolvers,
-		//OpenApiDecoder:    schema.NewReflection(Decoder.Bindable(), Decoder.Source()),
-		//OpenApiDecoder: openapi_schema.NewReflection(Decoder.Bindable(), component.Body),
+		//OpenApiDecoder:    schema.NewReflection(DecoderT.Bindable(), DecoderT.Source()),
+		//OpenApiDecoder: openapi_schema.NewReflection(DecoderT.Bindable(), component.BodyT),
 	}
 }
 
 func (this *Struct[Target]) Unwrap() any {
 
-	return this.Decoder
+	return this.DecoderT
 }
 
 func (this *Struct[Target]) ToOpenApi(document *v3.Document, operation *v3.Operation, res resolver.Resolver) {
 
-	source := this.Decoder.Source()
+	source := this.DecoderT.Source()
 	if source == component.Body {
 
 		this.toOpenApiBody(document, operation, res)
@@ -67,15 +67,15 @@ func (this *Struct[Target]) toOpenApiBody(document *v3.Document, operation *v3.O
 		operation.RequestBody.Content = content
 	}
 
-	shema, ok := wrapper.Unwraps[schema2.SchemaContainer](this.Decoder)
-	//shema, ok := this.Decoder.(schema2.SchemaContainer)
+	shema, ok := wrapper.Unwraps[schema2.SchemaContainer](this.DecoderT)
+	//shema, ok := this.DecoderT.(schema2.SchemaContainer)
 	if !ok {
 		fmt.Println("TODO IMPLEMENT")
 		return
 	}
 
 	openApiSchema := schema.NewSchema(shema.Schema(), res, this.Roots, this.Parameter)
-	contentTypes := this.Decoder.ContentTypes()
+	contentTypes := this.DecoderT.ContentTypes()
 	for _, decoderContentType := range contentTypes {
 
 		mime := decoderContentType.MIME()

@@ -9,7 +9,7 @@ package openapi
 //	"github.com/pb33f/libopenapi/orderedmap"
 //)
 //
-//func OpenApi(transactions []transaction.Transaction[any, any]) *v3.Document {
+//func OpenApi(transactions []transaction.TransactionT[any, any]) *v3.Document {
 //
 //	pathItemMap := orderedmap.New[string, *v3.PathItem]()
 //
@@ -18,7 +18,7 @@ package openapi
 //	}
 //
 //	for _, val := range transactions {
-//		openapi_compiler.Transaction(val, pathItemMap, components)
+//		openapi_compiler.TransactionT(val, pathItemMap, components)
 //	}
 //
 //	doc := &v3.Document{

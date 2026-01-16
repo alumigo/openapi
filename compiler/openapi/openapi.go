@@ -5,6 +5,7 @@ import (
 	"net/http/httptest"
 
 	"github.com/aeralia/http_server/transaction"
+	"github.com/aeralia/http_server/transaction_error"
 	"github.com/aeralia/openapi/compiler/request"
 	"github.com/aeralia/openapi/compiler/resolver"
 	"github.com/aeralia/openapi/compiler/response"
@@ -18,7 +19,7 @@ import (
 type Openapi struct {
 	*v3.Document
 	resolver.Resolver
-	ErrorHandler    []transaction.Error[any, any, error]
+	ErrorHandler    []transaction_error.Error
 	Roots           []string
 	SchemaParameter schema.Parameter
 }
@@ -26,7 +27,7 @@ type Openapi struct {
 func NewTransaction(
 	info *base.Info,
 	res resolver.Resolver,
-	errorHandler []transaction.Error[any, any, error],
+	errorHandler []transaction_error.Error,
 	roots []string,
 	schemaParameter schema.Parameter,
 ) *Openapi {
@@ -54,12 +55,12 @@ func (this *Openapi) Openapi() *v3.Document {
 	return this.Document
 }
 
-func (this *Openapi) AddTransaction(trx transaction.Transaction[any, any]) error {
+func (this *Openapi) AddTransaction(trx transaction.TransactionT[any, any]) error {
 
-	req := request.NewCompiler(trx.Request(), this.Roots, this.SchemaParameter)
+	req := request.NewCompiler(trx.RequestT(), this.Roots, this.SchemaParameter)
 	operation := req.ToOpenApi(this.Document, this.Resolver)
 
-	res := response.NewStd(trx.Response(), this.Roots, this.SchemaParameter)
+	res := response.NewStd[any](trx.ResponseT(), this.Roots, this.SchemaParameter)
 	res.ToOpenApi(this.Document, operation, this.Resolver)
 
 	withError, ok := trx.(transaction2.ExpectedErrors)
@@ -76,7 +77,7 @@ func (this *Openapi) AddTransaction(trx transaction.Transaction[any, any]) error
 			for _, handler := range this.ErrorHandler {
 				resultErr := handler.Handle(rq, rs, expectedErr)
 				if resultErr == nil {
-					eRes := response.NewStd(handler.Response(), this.Roots, this.SchemaParameter)
+					eRes := response.NewStd[any](handler.Response(), this.Roots, this.SchemaParameter)
 					eRes.ToOpenApi(this.Document, operation, this.Resolver)
 				}
 			}

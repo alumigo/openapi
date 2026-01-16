@@ -27,6 +27,6 @@ func NewTransaction2(info *base.Info) *Transaction2 {
 	}
 }
 
-func (this *Transaction2) AddTransaction2(transaction transaction.Transaction[any, any]) {
+func (this *Transaction2) AddTransaction2(transaction transaction.TransactionT[any, any]) {
 
 }

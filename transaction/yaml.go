@@ -1,6 +1,8 @@
 package transaction
 
 import (
+	"net/http"
+
 	"github.com/aeralia/factory/factory"
 	"github.com/aeralia/function/function"
 	"github.com/aeralia/http_server/encoder"
@@ -9,12 +11,11 @@ import (
 	"github.com/aeralia/http_server/transaction"
 	"github.com/aeralia/openapi/compiler/openapi"
 	"github.com/elnormous/contenttype"
-	"net/http"
 )
 
-func Yaml(path string, https *openapi.Openapi) transaction.Transaction[any, any] {
+func Yaml(path string, https *openapi.Openapi) transaction.Transaction {
 
-	return transaction.NewToAny[struct{}, []byte](transaction.NewTransaction(
+	return /*transaction.NewToAny[struct{}, []byte](*/ transaction.NewTransaction[struct{}, []byte](
 		request.NewRequest[struct{}](
 			http.MethodGet,
 			path,
@@ -24,21 +25,21 @@ func Yaml(path string, https *openapi.Openapi) transaction.Transaction[any, any]
 		response.NewStdParam[[]byte](
 			200,
 			factory.NewStatic[[]byte](function.OrPanic(https.Render())),
-			encoder.Encoders[[]byte]{
+			encoder.EncodersT[[]byte]{
 				encoder.NewString[[]byte]([]contenttype.MediaType{
 					contenttype.NewMediaType("application/yaml; charset=utf-8"),
 				}),
 			},
 			//[]error{
-			//	&url.Error{},
+			//	&url.ErrorT{},
 			//},
 		),
 		nil,
 		//handler.Passthru,
-		//handler.Handlers([]handler.Handler[struct{}, []byte]{
+		//handler.Handlers([]handler.HandlerT[struct{}, []byte]{
 		//	func(ctx context.Context, req struct{}, res []byte) ([]byte, error) {
 		//		return https.Render()
 		//	},
 		//}),
-	))
+	) /*)*/
 }

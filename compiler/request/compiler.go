@@ -11,18 +11,18 @@ import (
 )
 
 type Compiler[Req any] struct {
-	request.Request[Req]
+	request.RequestT[Req]
 	Parameter schema.Parameter
 	Roots     []string
 }
 
 func NewCompiler[Req any](
-	request request.Request[Req],
+	request request.RequestT[Req],
 	Roots []string,
 	Parameter schema.Parameter,
 ) *Compiler[Req] {
 	return &Compiler[Req]{
-		Request:   request,
+		RequestT:  request,
 		Roots:     Roots,
 		Parameter: Parameter,
 	}
@@ -30,7 +30,7 @@ func NewCompiler[Req any](
 
 func (receiver *Compiler[Req]) Unwrap() any {
 
-	return receiver.Request
+	return receiver.RequestT
 }
 
 func (receiver *Compiler[Req]) ToOpenApi(document *v3.Document, res resolver.Resolver) *v3.Operation {
@@ -52,7 +52,7 @@ func (receiver *Compiler[Req]) ToOpenApi(document *v3.Document, res resolver.Res
 		},
 	}
 
-	description, ok := wrapper.Unwraps[Request](receiver.Request)
+	description, ok := wrapper.Unwraps[Request](receiver.RequestT)
 	if ok {
 		operation.Tags = description.Tags()
 		operation.Summary = description.Summary()
@@ -80,7 +80,7 @@ func (receiver *Compiler[Req]) ToOpenApi(document *v3.Document, res resolver.Res
 		pathItem.Get = operation
 	}
 
-	for _, d := range receiver.Request.Decoders() {
+	for _, d := range receiver.RequestT.DecodersT() {
 
 		dec := decoder.NewStruct(d, receiver.Roots, receiver.Parameter)
 		dec.ToOpenApi(document, operation, res)

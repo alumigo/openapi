@@ -5,7 +5,7 @@ import (
 )
 
 type Std[Req any] struct {
-	request.Request[Req]
+	request.RequestT[Req]
 	tags        []string
 	summary     string
 	description string
@@ -15,10 +15,10 @@ func NewStd[Req any](
 	summary string,
 	description string,
 	tags []string,
-	request request.Request[Req],
+	request request.RequestT[Req],
 ) *Std[Req] {
 	return &Std[Req]{
-		Request:     request,
+		RequestT:    request,
 		tags:        tags,
 		summary:     summary,
 		description: description,
@@ -27,7 +27,7 @@ func NewStd[Req any](
 
 func (receiver *Std[Req]) Unwrap() any {
 
-	return receiver.Request
+	return receiver.RequestT
 }
 
 func (receiver *Std[Req]) Tags() []string {

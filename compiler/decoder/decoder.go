@@ -1,7 +1,7 @@
 package decoder
 
-//type Decoder[Target any] interface {
-//	decoder.Decoder[Target]
+//type DecoderT[Target any] interface {
+//	decoder.DecoderT[Target]
 //	Bindable() container.Bindable
 //}
 

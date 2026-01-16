@@ -27,7 +27,7 @@ type HtmlOptions struct {
 	Template string
 }
 
-func HtmlOpt(opt HtmlOptions) (transaction.Transaction[any, any], error) {
+func HtmlOpt(opt HtmlOptions) (transaction.Transaction, error) {
 
 	parsed, err := template.New("template").Parse(opt.Template)
 	if err != nil {
@@ -39,20 +39,20 @@ func HtmlOpt(opt HtmlOptions) (transaction.Transaction[any, any], error) {
 		return nil, err
 	}
 
-	return transaction.NewToAny[struct{}, []byte](transaction.NewTransaction(
+	return /*transaction.NewToAny[struct{}, []byte](*/ transaction.NewTransaction[struct{}, []byte](
 		request.NewRequest(http.MethodGet, opt.PathApi, factory.NewEmpty(), nil),
 		response.NewStdParam(200,
 			factory.NewStatic(buffer.Bytes()),
-			encoder.Encoders[[]byte]{
+			encoder.EncodersT[[]byte]{
 				encoder.NewString[[]byte]([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),
 			}, /*,
 			nil*/),
 		nil,
 		//handler.Passthru,
-	)), nil
+	), /*)*/ nil
 }
 
-func Html(title string, pathApi string, path string, template string) (transaction.Transaction[any, any], error) {
+func Html(title string, pathApi string, path string, template string) (transaction.Transaction, error) {
 
 	return HtmlOpt(HtmlOptions{
 		Title:    title,

@@ -3,24 +3,25 @@ package transaction
 import transaction2 "github.com/aeralia/http_server/transaction"
 
 type StdExpectedErrors[Req any, Res any] struct {
-	transaction2.Transaction[Req, Res]
+	transaction2.TransactionT[Req, Res]
 	Error []error
 }
 
 func NewStdExpectedErrors[Req any, Res any](
-	transaction transaction2.Transaction[Req, Res],
+	transaction transaction2.TransactionT[Req, Res],
 	errors []error,
 ) *StdExpectedErrors[Req, Res] {
 	return &StdExpectedErrors[Req, Res]{
-		Transaction: transaction,
-		Error:       errors,
+		TransactionT: transaction,
+		Error:        errors,
 	}
 }
 
 func (this *StdExpectedErrors[Req, Res]) Unwrap() any {
 
-	return this.Transaction
+	return this.TransactionT
 }
+
 func (this *StdExpectedErrors[Req, Res]) Errors() []error {
 
 	return this.Error

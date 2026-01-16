@@ -11,7 +11,7 @@ import (
 type OpenApiDecoder = Decoder
 
 type ReflectionDecoder[Target any] interface {
-	decoder.Decoder[Target]
+	decoder.DecoderT[Target]
 	Schema() schema.Schema
 }
 
@@ -29,7 +29,7 @@ func NewStruct[Target any](
 	return &Struct[Target]{
 		ReflectionDecoder: Decoder,
 		Resolvers:         Resolvers,
-		//OpenApiDecoder:    schema.NewReflection(Decoder.Bindable(), Decoder.Source()),
+		//OpenApiDecoder:    schema.NewReflection(DecoderT.Bindable(), DecoderT.Source()),
 		OpenApiDecoder: openapi_schema.NewReflection(Decoder.Schema(), component.Body),
 	}
 }

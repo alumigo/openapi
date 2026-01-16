@@ -12,21 +12,22 @@ import (
 )
 
 type Std[Res any] struct {
-	response.Response[Res]
-	Roots     []string
-	Parameter schema.Parameter
+	response.Response /*T[Res]*/
+	Roots             []string
+	Parameter         schema.Parameter
 	//description string
 	//content     map[string]schema.Bindable
 }
 
 func NewStd[Res any](
 	//description string,
-	response response.Response[Res],
+	response response.Response, /*T[Res]*/
 	Roots []string,
 	Parameter schema.Parameter,
 ) *Std[Res] {
 	return &Std[Res]{
 		//description: description,
+		//ResponseT: response,
 		Response:  response,
 		Roots:     Roots,
 		Parameter: Parameter,
@@ -59,7 +60,7 @@ func (this *Std[Res]) ToOpenApi(document *v3.Document, opt *v3.Operation, resolv
 
 	for _, value := range this.Encoders() {
 
-		enc := encoder.NewStruct[Res](value, this.Roots, this.Parameter)
+		enc := encoder.NewStruct[any](value, this.Roots, this.Parameter)
 		enc.ToOpenApi(document, res, resolver)
 	}
 }

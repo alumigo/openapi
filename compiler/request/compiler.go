@@ -10,30 +10,30 @@ import (
 	"github.com/pb33f/libopenapi/orderedmap"
 )
 
-type Compiler[Req any] struct {
-	request.RequestT[Req]
+type Compiler struct {
+	request.Request
 	Parameter schema.Parameter
 	Roots     []string
 }
 
-func NewCompiler[Req any](
-	request request.RequestT[Req],
+func NewCompiler(
+	request request.Request,
 	Roots []string,
 	Parameter schema.Parameter,
-) *Compiler[Req] {
-	return &Compiler[Req]{
-		RequestT:  request,
+) *Compiler {
+	return &Compiler{
+		Request:   request,
 		Roots:     Roots,
 		Parameter: Parameter,
 	}
 }
 
-func (receiver *Compiler[Req]) Unwrap() any {
+func (receiver *Compiler) Unwrap() any {
 
-	return receiver.RequestT
+	return receiver.Request
 }
 
-func (receiver *Compiler[Req]) ToOpenApi(document *v3.Document, res resolver.Resolver) *v3.Operation {
+func (receiver *Compiler) ToOpenApi(document *v3.Document, res resolver.Resolver) *v3.Operation {
 
 	path := receiver.Path()
 
@@ -52,7 +52,7 @@ func (receiver *Compiler[Req]) ToOpenApi(document *v3.Document, res resolver.Res
 		},
 	}
 
-	description, ok := wrapper.Unwraps[Request](receiver.RequestT)
+	description, ok := wrapper.Unwraps[Request](receiver.Request)
 	if ok {
 		operation.Tags = description.Tags()
 		operation.Summary = description.Summary()
@@ -80,7 +80,7 @@ func (receiver *Compiler[Req]) ToOpenApi(document *v3.Document, res resolver.Res
 		pathItem.Get = operation
 	}
 
-	for _, d := range receiver.RequestT.DecodersT() {
+	for _, d := range receiver.Request.Decoders() {
 
 		dec := decoder.NewStruct(d, receiver.Roots, receiver.Parameter)
 		dec.ToOpenApi(document, operation, res)

@@ -19,22 +19,22 @@ import (
 //	Bindable() container2.Bindable
 //}
 
-type Struct[Target any] struct {
-	decoder.DecoderT[Target]
+type Struct struct {
+	DecoderT  decoder.Decoder
 	Roots     []string
 	Parameter schema.Parameter
 	//ReflectionDecoder[Target]
 	//Resolvers []openapi_reflection_resolver.Resolver
 }
 
-func NewStruct[Target any](
-	Decoder decoder.DecoderT[Target],
+func NewStruct(
+	Decoder decoder.Decoder,
 	Roots []string,
 	Parameter schema.Parameter,
 	// Resolvers []openapi_reflection_resolver.Resolver,
-) *Struct[Target] {
+) *Struct {
 
-	return &Struct[Target]{
+	return &Struct{
 		DecoderT:  Decoder,
 		Roots:     Roots,
 		Parameter: Parameter,
@@ -44,12 +44,12 @@ func NewStruct[Target any](
 	}
 }
 
-func (this *Struct[Target]) Unwrap() any {
+func (this *Struct) Unwrap() any {
 
 	return this.DecoderT
 }
 
-func (this *Struct[Target]) ToOpenApi(document *v3.Document, operation *v3.Operation, res resolver.Resolver) {
+func (this *Struct) ToOpenApi(document *v3.Document, operation *v3.Operation, res resolver.Resolver) {
 
 	source := this.DecoderT.Source()
 	if source == component.Body {
@@ -59,7 +59,7 @@ func (this *Struct[Target]) ToOpenApi(document *v3.Document, operation *v3.Opera
 
 }
 
-func (this *Struct[Target]) toOpenApiBody(document *v3.Document, operation *v3.Operation, res resolver.Resolver) {
+func (this *Struct) toOpenApiBody(document *v3.Document, operation *v3.Operation, res resolver.Resolver) {
 
 	content := operation.RequestBody.Content
 	if content == nil {

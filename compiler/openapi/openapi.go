@@ -55,12 +55,12 @@ func (this *Openapi) Openapi() *v3.Document {
 	return this.Document
 }
 
-func (this *Openapi) AddTransaction(trx transaction.TransactionT[any, any]) error {
+func (this *Openapi) AddTransaction(trx transaction.Transaction) error {
 
-	req := request.NewCompiler(trx.RequestT(), this.Roots, this.SchemaParameter)
+	req := request.NewCompiler(trx.Request(), this.Roots, this.SchemaParameter)
 	operation := req.ToOpenApi(this.Document, this.Resolver)
 
-	res := response.NewStd[any](trx.ResponseT(), this.Roots, this.SchemaParameter)
+	res := response.NewStd[any](trx.Response(), this.Roots, this.SchemaParameter)
 	res.ToOpenApi(this.Document, operation, this.Resolver)
 
 	withError, ok := trx.(transaction2.ExpectedErrors)

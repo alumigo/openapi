@@ -37,7 +37,6 @@ require (
 	github.com/aeralia/content_type v1.0.0 // indirect
 	github.com/aeralia/conversion v1.0.0 // indirect
 	github.com/aeralia/errors v1.0.0 // indirect
-	github.com/aeralia/i18n v1.0.0 // indirect
 	github.com/aeralia/number v1.0.0 // indirect
 	github.com/aeralia/validator v1.0.0 // indirect
 	github.com/bahlo/generic-list-go v0.2.0 // indirect

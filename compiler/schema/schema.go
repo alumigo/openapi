@@ -4,6 +4,7 @@ import (
 	"github.com/aeralia/openapi/compiler/resolver"
 	schema2 "github.com/aeralia/value/schema"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
+	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
 )
 
@@ -16,6 +17,7 @@ type Schema struct {
 	Resolver    resolver.Resolver
 	Roots       []string
 	Parameter   Parameter
+	document    *v3.Document
 }
 
 func NewSchema(
@@ -23,6 +25,8 @@ func NewSchema(
 	resolver resolver.Resolver,
 	roots []string,
 	parameter Parameter,
+	document *v3.Document,
+
 ) Schema {
 
 	return Schema{
@@ -30,6 +34,7 @@ func NewSchema(
 		Resolver:    resolver,
 		Roots:       roots,
 		Parameter:   parameter,
+		document:    document,
 	}
 }
 
@@ -42,12 +47,18 @@ func (this Schema) Name() string {
 	})
 }
 
+func (this Schema) SchemaProxy() *base.SchemaProxy {
+
+	return base.CreateSchemaProxyRef("#/components/schemas/" + this.Name())
+
+}
+
 //func (this Bindable) Bindable() (result Bindable) {
 //
 //	return this.InnerSchema(this.SchemaValue)
 //}
 
-func (this Schema) Schema(sc *base.SchemaProxy /*propMap *orderedmap.Map[string, *base.SchemaProxy],*/ /*, res Resolver.Resolver*/) {
+func (this Schema) Schema( /*sc *base.SchemaProxy */ /*propMap *orderedmap.Map[string, *base.SchemaProxy],*/ /*, res Resolver.Resolver*/) *base.SchemaProxy {
 
 	//ref := this.SchemaValue.Reflection
 
@@ -61,25 +72,36 @@ func (this Schema) Schema(sc *base.SchemaProxy /*propMap *orderedmap.Map[string,
 	//a, ok := res(ref, sc)
 	//a.Bindable().
 
+	name := this.Name()
+	schemaProxy, ok := this.document.Components.Schemas.Get(name)
+	if !ok {
+		schemaProxy = base.CreateSchemaProxy(&base.Schema{})
+		this.document.Components.Schemas.Set(name, schemaProxy)
+	}
+
+	if len(this.SchemaValue.Fields) > 0 {
+
+		props := schemaProxy.Schema().Properties
+		if props == nil {
+			props = orderedmap.New[string, *base.SchemaProxy]()
+			schemaProxy.Schema().Properties = props
+		}
+
+		this.Properties(props, this.Resolver, this.SchemaValue.Fields)
+	}
+
 	this.Resolver.ApplySchema(resolver.ApplySchemaParam{
 		NameParam: resolver.NameParam{
 			Reflection: this.SchemaValue.Reflection,
 			Resolver:   this.Resolver,
 			Root:       this.Roots,
 		},
-		Schema: sc,
+		Schema: schemaProxy,
 	})
 
-	if this.SchemaValue.Fields != nil {
+	return this.SchemaProxy()
 
-		props := sc.Schema().Properties
-		if props == nil {
-			props = orderedmap.New[string, *base.SchemaProxy]()
-			sc.Schema().Properties = props
-		}
-
-		this.Properties(props, this.Resolver, this.SchemaValue.Fields)
-	}
+	//sc.Schema(schemaProxy)
 
 	//propMap.Set("name", base.CreateSchemaProxy(&base.Bindable{
 	//	Type: []string{"string"},
@@ -113,29 +135,43 @@ func (this Schema) Properties(om *orderedmap.Map[string, *base.SchemaProxy], res
 
 	for key, schema := range fields {
 
-		prop, ok := om.Get(key)
-		if !ok {
-			prop = base.CreateSchemaProxy(&base.Schema{})
-			om.Set(key, prop)
-		}
+		if len(schema.Fields) > 0 {
 
-		res.ApplySchema(resolver.ApplySchemaParam{
-			NameParam: resolver.NameParam{
-				Reflection: schema.Reflection,
-				Resolver:   this.Resolver,
-				Root:       this.Roots,
-			},
-			Schema: prop,
-		})
+			//prop, ok := om.Get(key)
+			//if !ok {
+			//	prop = base.CreateSchemaProxy(&base.Schema{})
+			//	om.Set(key, prop)
+			//}
+			s := NewSchema(schema, res, this.Roots, this.Parameter, this.document)
+			sp := s.Schema()
+			om.Set(key, sp)
 
-		apiSchema := prop.Schema()
+		} else {
 
-		if apiSchema == nil {
-			continue
-		}
+			prop, ok := om.Get(key)
+			if !ok {
+				prop = base.CreateSchemaProxy(&base.Schema{})
+				om.Set(key, prop)
+			}
 
-		if description, Ok := schema.Metadata[this.Parameter.Description]; Ok {
-			apiSchema.Description = description
+			res.ApplySchema(resolver.ApplySchemaParam{
+				NameParam: resolver.NameParam{
+					Reflection: schema.Reflection,
+					Resolver:   this.Resolver,
+					Root:       this.Roots,
+				},
+				Schema: prop,
+			})
+
+			apiSchema := prop.Schema()
+
+			if apiSchema == nil {
+				continue
+			}
+
+			if description, Ok := schema.Metadata[this.Parameter.Description]; Ok {
+				apiSchema.Description = description
+			}
 		}
 	}
 }

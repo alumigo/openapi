@@ -8,7 +8,6 @@ import (
 	"github.com/aeralia/openapi/compiler/schema"
 	schema2 "github.com/aeralia/value/schema"
 	"github.com/aeralia/wrapper/wrapper"
-	"github.com/pb33f/libopenapi/datamodel/high/base"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
 )
@@ -52,7 +51,7 @@ func (this *Struct[Target]) ToOpenApi(document *v3.Document, response *v3.Respon
 		}
 		//for _, Schema := range schemas.Schema() {
 
-		sc := schema.NewSchema(Schema, res, this.Roots, this.Parameter)
+		sc := schema.NewSchema(Schema, res, this.Roots, this.Parameter, document)
 
 		if response.Content == nil {
 			response.Content = orderedmap.New[string, *v3.MediaType]()
@@ -65,15 +64,16 @@ func (this *Struct[Target]) ToOpenApi(document *v3.Document, response *v3.Respon
 			response.Content.Set(mime, mediaType)
 		}
 
-		name := sc.Name()
-		schemaProxy, ok := document.Components.Schemas.Get(name)
-		if !ok {
-			schemaProxy = base.CreateSchemaProxy(&base.Schema{})
-			document.Components.Schemas.Set(name, schemaProxy)
-		}
-
-		sc.Schema(schemaProxy)
-		mediaType.Schema = base.CreateSchemaProxyRef("#/components/schemas/" + name)
+		//name := sc.Name()
+		//schemaProxy, ok := document.Components.Schemas.Get(name)
+		//if !ok {
+		//	schemaProxy = base.CreateSchemaProxy(&base.Schema{})
+		//	document.Components.Schemas.Set(name, schemaProxy)
+		//}
+		//
+		//sc.Schema(schemaProxy)
+		mediaType.Schema = sc.Schema()
+		//mediaType.Schema = sc.SchemaProxy()
 		//}
 
 	}

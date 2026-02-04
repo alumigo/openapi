@@ -9,7 +9,6 @@ import (
 	"github.com/aeralia/openapi/compiler/schema"
 	schema2 "github.com/aeralia/value/schema"
 	"github.com/aeralia/wrapper/wrapper"
-	"github.com/pb33f/libopenapi/datamodel/high/base"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
 )
@@ -74,7 +73,7 @@ func (this *Struct) toOpenApiBody(document *v3.Document, operation *v3.Operation
 		return
 	}
 
-	openApiSchema := schema.NewSchema(shema.Schema(), res, this.Roots, this.Parameter)
+	openApiSchema := schema.NewSchema(shema.Schema(), res, this.Roots, this.Parameter, document)
 	contentTypes := this.DecoderT.ContentTypes()
 	for _, decoderContentType := range contentTypes {
 
@@ -86,16 +85,28 @@ func (this *Struct) toOpenApiBody(document *v3.Document, operation *v3.Operation
 			content.Set(mime, mediaType)
 		}
 
-		name := openApiSchema.Name()
+		//name := openApiSchema.Name()
 
-		mediaType.Schema = base.CreateSchemaProxyRef("#/components/schemas/" + name)
+		mediaType.Schema = openApiSchema.Schema()
 
-		componentSchema, ok := document.Components.Schemas.Get(name)
-		if !ok {
-			componentSchema = base.CreateSchemaProxy(&base.Schema{})
-			document.Components.Schemas.Set(name, componentSchema)
-		}
-		openApiSchema.Schema(componentSchema)
+		//componentSchema, ok := document.Components.Schemas.Get(name)
+		//if !ok {
+		//	componentSchema = base.CreateSchemaProxy(&base.Schema{})
+		//	document.Components.Schemas.Set(name, componentSchema)
+		//}
+		//openApiSchema.Schema(componentSchema)
+
+		//
+		//name := openApiSchema.Name()
+		//
+		//mediaType.Schema = openApiSchema.SchemaProxy()
+		//
+		//componentSchema, ok := document.Components.Schemas.Get(name)
+		//if !ok {
+		//	componentSchema = base.CreateSchemaProxy(&base.Schema{})
+		//	document.Components.Schemas.Set(name, componentSchema)
+		//}
+		//openApiSchema.Schema(componentSchema)
 	}
 
 	return

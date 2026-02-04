@@ -1,0 +1,90 @@
+package resolver_ori
+
+import (
+	"mime/multipart"
+	"reflect"
+)
+
+var fileTypes = map[reflect.Type]struct{}{
+	reflect.TypeOf(multipart.FileHeader{}):        {},
+	reflect.TypeOf(&multipart.FileHeader{}):       {},
+	reflect.TypeOf((*multipart.File)(nil)).Elem(): {},
+}
+
+//
+//// FileBinary https://swagger.io/docs/specification/v3_0/data-models/data-types/#files
+//func FileBinary() Resolver3 {
+//	return File("binary")
+//}
+//
+//// FileByte https://swagger.io/docs/specification/v3_0/data-models/data-types/#files
+//func FileByte() Resolver3 {
+//	return File("byte")
+//}
+//
+//func File(format string) Resolver3 {
+//
+//	return func(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
+//
+//		_, ok := fileTypes[p]
+//		if !ok {
+//			return nil, false
+//		}
+//
+//		schema := sp.Bindable()
+//		if schema == nil {
+//
+//			return nil, false
+//		}
+//
+//		schema.Type = []string{"string"}
+//		schema.Format = format
+//
+//		return sp, true
+//	}
+//
+//}
+
+type File struct {
+	Format string
+}
+
+func NewFile(format string) *File {
+
+	return &File{
+		Format: format,
+	}
+}
+
+func NewFileBinary() *File {
+
+	return NewFile("binary")
+}
+
+func NewFileByte() *File {
+
+	return NewFile("byte")
+}
+
+func (this *File) Supports(rt reflect.Type) (ok bool) {
+
+	_, ok = fileTypes[rt]
+
+	return
+}
+
+func (this *File) Name(_ NameParam) string {
+
+	return "file"
+}
+
+func (this *File) ApplySchema(rt ApplySchemaParam) {
+
+	schema := rt.Schema.Schema()
+	if schema == nil {
+		return
+	}
+
+	schema.Type = []string{"string"}
+	schema.Format = this.Format
+}

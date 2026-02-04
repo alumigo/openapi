@@ -3,6 +3,8 @@ package resolver
 import (
 	"mime/multipart"
 	"reflect"
+
+	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
 var fileTypes = map[reflect.Type]struct{}{
@@ -87,4 +89,13 @@ func (this *File) ApplySchema(rt ApplySchemaParam) {
 
 	schema.Type = []string{"string"}
 	schema.Format = this.Format
+}
+
+func (this *File) Schema(param NameParam) *base.SchemaProxy {
+
+	result := base.CreateSchemaProxy(&base.Schema{})
+
+	result.Schema().Type = []string{"string"}
+	result.Schema().Format = this.Format
+	return result
 }

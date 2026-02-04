@@ -4,6 +4,7 @@ import (
 	"reflect"
 	"strings"
 
+	"github.com/pb33f/libopenapi/datamodel/high/base"
 	"github.com/samber/lo"
 )
 
@@ -26,21 +27,13 @@ func NewStruct2() *Struct2 {
 
 func (this *Struct2) Name(param NameParam) string {
 
-	name := param.Reflection.PkgPath() + "/" + param.Reflection.Name()
+	name := param.Schema.Reflection.PkgPath() + "/" + param.Schema.Reflection.Name()
 	for _, value := range param.Root {
 		name = strings.TrimPrefix(name, value)
 	}
 
-	rawNames := strings.Split(name, "/")
-	rawNames = lo.Filter(rawNames, func(item string, index int) bool {
-		return len(item) > 0
-	})
-	rawNames = lo.Map(rawNames, func(item string, index int) string {
-		return strings.ToUpper(string(item[0])) + item[1:]
-	})
-	return strings.Join(rawNames, "")
+	return lo.PascalCase(name)
 
-	//return "object"
 }
 
 func (this *Struct2) ApplySchema(param ApplySchemaParam) {
@@ -51,4 +44,15 @@ func (this *Struct2) ApplySchema(param ApplySchemaParam) {
 	}
 
 	schema.Type = []string{"object"}
+}
+
+func (this *Struct2) Schema(param NameParam) *base.SchemaProxy {
+
+	s := NewSchema(Parameter{})
+	return s.Schema(param)
+
+	//result := base.CreateSchemaProxy(&base.Schema{})
+	//
+	//result.Schema().Type = []string{"object"}
+	//return result
 }

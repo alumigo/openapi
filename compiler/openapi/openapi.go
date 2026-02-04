@@ -9,7 +9,6 @@ import (
 	"github.com/aeralia/openapi/compiler/request"
 	"github.com/aeralia/openapi/compiler/resolver"
 	"github.com/aeralia/openapi/compiler/response"
-	"github.com/aeralia/openapi/compiler/schema"
 	transaction2 "github.com/aeralia/openapi/compiler/transaction"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
@@ -21,7 +20,7 @@ type Openapi struct {
 	resolver.Resolver
 	ErrorHandler    []transaction_error.Error
 	Roots           []string
-	SchemaParameter schema.Parameter
+	SchemaParameter resolver.Parameter
 }
 
 func NewTransaction(
@@ -29,7 +28,7 @@ func NewTransaction(
 	res resolver.Resolver,
 	errorHandler []transaction_error.Error,
 	roots []string,
-	schemaParameter schema.Parameter,
+	schemaParameter resolver.Parameter,
 ) *Openapi {
 
 	return &Openapi{

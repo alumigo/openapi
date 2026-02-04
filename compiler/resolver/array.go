@@ -3,6 +3,8 @@ package resolver
 import (
 	"fmt"
 	"reflect"
+
+	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
 //func Array(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
@@ -31,7 +33,7 @@ func (this *Array) Name(param NameParam) string {
 
 	return fmt.Sprintf("arrayOf.%s.%d",
 		param.Resolver.Name(param),
-		param.Reflection.Len(),
+		param.Schema.Reflection.Len(),
 	)
 }
 
@@ -43,4 +45,12 @@ func (this *Array) ApplySchema(param ApplySchemaParam) {
 	}
 
 	schema.Type = []string{this.Name(param.NameParam)}
+}
+
+func (this *Array) Schema(param NameParam) *base.SchemaProxy {
+
+	result := base.CreateSchemaProxy(&base.Schema{})
+
+	result.Schema().Type = []string{this.Name(param)}
+	return result
 }

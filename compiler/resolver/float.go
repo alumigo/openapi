@@ -2,6 +2,8 @@ package resolver
 
 import (
 	"reflect"
+
+	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
 var floatFormat = map[reflect.Kind]string{
@@ -45,7 +47,7 @@ func (this *Float) Supports(rt reflect.Type) (ok bool) {
 
 func (this *Float) Name(param NameParam) string {
 
-	return param.Reflection.Kind().String()
+	return param.Schema.Reflection.Kind().String()
 }
 
 func (this *Float) ApplySchema(param ApplySchemaParam) {
@@ -56,5 +58,16 @@ func (this *Float) ApplySchema(param ApplySchemaParam) {
 	}
 
 	schema.Type = []string{"number"}
-	schema.Format = floatFormat[param.Reflection.Kind()]
+	schema.Format = floatFormat[param.NameParam.Schema.Reflection.Kind()]
+}
+
+func (this *Float) Schema(param NameParam) *base.SchemaProxy {
+
+	result := base.CreateSchemaProxy(&base.Schema{})
+	schema := result.Schema()
+
+	schema.Type = []string{"number"}
+	schema.Format = floatFormat[param.Schema.Reflection.Kind()]
+
+	return result
 }

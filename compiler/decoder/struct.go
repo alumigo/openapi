@@ -6,7 +6,6 @@ import (
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/http_server/decoder"
 	"github.com/aeralia/openapi/compiler/resolver"
-	"github.com/aeralia/openapi/compiler/schema"
 	schema2 "github.com/aeralia/value/schema"
 	"github.com/aeralia/wrapper/wrapper"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
@@ -21,7 +20,7 @@ import (
 type Struct struct {
 	DecoderT  decoder.Decoder
 	Roots     []string
-	Parameter schema.Parameter
+	Parameter resolver.Parameter
 	//ReflectionDecoder[Target]
 	//Resolvers []openapi_reflection_resolver.Resolver
 }
@@ -29,7 +28,7 @@ type Struct struct {
 func NewStruct(
 	Decoder decoder.Decoder,
 	Roots []string,
-	Parameter schema.Parameter,
+	Parameter resolver.Parameter,
 	// Resolvers []openapi_reflection_resolver.Resolver,
 ) *Struct {
 
@@ -73,7 +72,7 @@ func (this *Struct) toOpenApiBody(document *v3.Document, operation *v3.Operation
 		return
 	}
 
-	openApiSchema := schema.NewSchema(shema.Schema(), res, this.Roots, this.Parameter, document)
+	openApiSchema := resolver.NewSchema( /*shema.Schema(), res, this.Roots, */ this.Parameter /*, document*/)
 	contentTypes := this.DecoderT.ContentTypes()
 	for _, decoderContentType := range contentTypes {
 
@@ -87,7 +86,12 @@ func (this *Struct) toOpenApiBody(document *v3.Document, operation *v3.Operation
 
 		//name := openApiSchema.Name()
 
-		mediaType.Schema = openApiSchema.Schema()
+		mediaType.Schema = openApiSchema.Schema(resolver.NameParam{
+			Schema:   shema.Schema(),
+			Document: document,
+			Root:     this.Roots,
+			Resolver: res,
+		})
 
 		//componentSchema, ok := document.Components.Schemas.Get(name)
 		//if !ok {

@@ -2,6 +2,8 @@ package resolver
 
 import (
 	"reflect"
+
+	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
 //func Interface(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
@@ -34,4 +36,14 @@ func (this *Interface) ApplySchema(param ApplySchemaParam) {
 	}
 
 	schema.Type = []string{this.Name(param.NameParam)}
+}
+
+func (this *Interface) Schema(param NameParam) *base.SchemaProxy {
+
+	result := base.CreateSchemaProxy(&base.Schema{})
+	schema := result.Schema()
+
+	schema.Type = []string{this.Name(param)}
+
+	return result
 }

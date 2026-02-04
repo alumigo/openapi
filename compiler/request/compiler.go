@@ -4,7 +4,6 @@ import (
 	"github.com/aeralia/http_server/request"
 	"github.com/aeralia/openapi/compiler/decoder"
 	"github.com/aeralia/openapi/compiler/resolver"
-	"github.com/aeralia/openapi/compiler/schema"
 	"github.com/aeralia/wrapper/wrapper"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
@@ -12,14 +11,14 @@ import (
 
 type Compiler struct {
 	request.Request
-	Parameter schema.Parameter
+	Parameter resolver.Parameter
 	Roots     []string
 }
 
 func NewCompiler(
 	request request.Request,
 	Roots []string,
-	Parameter schema.Parameter,
+	Parameter resolver.Parameter,
 ) *Compiler {
 	return &Compiler{
 		Request:   request,

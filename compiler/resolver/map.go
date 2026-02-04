@@ -37,10 +37,10 @@ func NewMap() *Map {
 func (this *Map) Name(param NameParam) string {
 
 	key := param
-	key.Reflection = param.Reflection.Key()
+	key.Schema.Reflection = param.Schema.Reflection.Key()
 
 	value := param
-	value.Reflection = param.Reflection.Elem()
+	value.Schema.Reflection = param.Schema.Reflection.Elem()
 
 	return fmt.Sprintf("mapOf.%s.%s",
 		param.Resolver.Name(key),
@@ -58,7 +58,7 @@ func (this *Map) ApplySchema(param ApplySchemaParam) {
 	schema.Type = []string{"object"}
 
 	value := param
-	value.Reflection = param.Reflection.Elem()
+	value.NameParam.Schema.Reflection = param.NameParam.Schema.Reflection.Elem()
 
 	schema.AdditionalProperties = &base.DynamicValue[*base.SchemaProxy, bool]{
 		A: base.CreateSchemaProxy(&base.Schema{
@@ -70,4 +70,28 @@ func (this *Map) ApplySchema(param ApplySchemaParam) {
 		//	Type: []string{"string"},
 		//}),
 	}
+}
+
+func (this *Map) Schema(param NameParam) *base.SchemaProxy {
+
+	result := base.CreateSchemaProxy(&base.Schema{})
+	schema := result.Schema()
+
+	schema.Type = []string{"object"}
+
+	value := param
+	value.Schema.Reflection = param.Schema.Reflection.Elem()
+
+	schema.AdditionalProperties = &base.DynamicValue[*base.SchemaProxy, bool]{
+		A: base.CreateSchemaProxy(&base.Schema{
+			// TODO FIX ITEM TYPE
+			Type: []string{param.Resolver.Name(param)},
+		}),
+		//B: base.CreateSchemaProxy(&base.Bindable{
+		//	// TODO FIX ITEM TYPE
+		//	Type: []string{"string"},
+		//}),
+	}
+
+	return result
 }

@@ -3,6 +3,8 @@ package resolver
 import (
 	"reflect"
 	"time"
+
+	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
 var timeReflect = reflect.TypeOf(time.Time{})
@@ -41,7 +43,7 @@ func (this *Time2) Supports(rt reflect.Type) (ok bool) {
 
 func (this *Time2) Name(param NameParam) string {
 
-	return param.Reflection.Kind().String()
+	return param.Schema.Reflection.Kind().String()
 }
 
 func (this *Time2) ApplySchema(param ApplySchemaParam) {
@@ -52,5 +54,16 @@ func (this *Time2) ApplySchema(param ApplySchemaParam) {
 	}
 
 	schema.Type = []string{"number"}
-	schema.Format = floatFormat[param.Reflection.Kind()]
+	schema.Format = floatFormat[param.NameParam.Schema.Reflection.Kind()]
+}
+
+func (this *Time2) Schema(param NameParam) *base.SchemaProxy {
+
+	result := base.CreateSchemaProxy(&base.Schema{})
+	schema := result.Schema()
+
+	schema.Type = []string{"string"}
+	schema.Format = "date-time"
+
+	return result
 }

@@ -6,7 +6,6 @@ import (
 	"github.com/aeralia/http_server/response"
 	"github.com/aeralia/openapi/compiler/encoder"
 	"github.com/aeralia/openapi/compiler/resolver"
-	"github.com/aeralia/openapi/compiler/schema"
 	"github.com/aeralia/wrapper/wrapper"
 	"github.com/pb33f/libopenapi/datamodel/high/v3"
 )
@@ -14,7 +13,7 @@ import (
 type Std[Res any] struct {
 	response.Response /*T[Res]*/
 	Roots             []string
-	Parameter         schema.Parameter
+	Parameter         resolver.Parameter
 	//description string
 	//content     map[string]schema.Bindable
 }
@@ -23,7 +22,7 @@ func NewStd[Res any](
 	//description string,
 	response response.Response, /*T[Res]*/
 	Roots []string,
-	Parameter schema.Parameter,
+	Parameter resolver.Parameter,
 ) *Std[Res] {
 	return &Std[Res]{
 		//description: description,

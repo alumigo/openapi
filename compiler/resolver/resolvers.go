@@ -2,6 +2,8 @@ package resolver
 
 import (
 	"reflect"
+
+	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
 //type Resolvers3 []Resolver3
@@ -38,7 +40,7 @@ func (receiver Resolvers2) Name(param NameParam) string {
 
 	for _, fn := range receiver {
 
-		if fn.Supports(param.Reflection) {
+		if fn.Supports(param.Schema.Reflection) {
 
 			return fn.Name(param)
 		}
@@ -47,16 +49,29 @@ func (receiver Resolvers2) Name(param NameParam) string {
 	return ""
 }
 
-func (receiver Resolvers2) ApplySchema(param ApplySchemaParam) {
+//func (receiver Resolvers2) ApplySchema(param ApplySchemaParam) {
+//
+//	for _, fn := range receiver {
+//
+//		if fn.Supports(param.NameParam.Schema.Reflection) {
+//
+//			fn.ApplySchema(param)
+//		}
+//	}
+//
+//}
+
+func (receiver Resolvers2) Schema(param NameParam) *base.SchemaProxy {
 
 	for _, fn := range receiver {
 
-		if fn.Supports(param.Reflection) {
+		if fn.Supports(param.Schema.Reflection) {
 
-			fn.ApplySchema(param)
+			return fn.Schema(param)
 		}
 	}
 
+	return nil
 }
 
 //func (receiver Resolvers2) Resolve(t reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {

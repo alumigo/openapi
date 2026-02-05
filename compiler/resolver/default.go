@@ -28,8 +28,8 @@ func Default2(fileFormat string) Resolver {
 		NewString2(),
 		NewMap(),
 		NewSlice2(),
+		NewTime2(),
 		NewStruct2(),
 		NewFile(fileFormat),
-		NewTime2(),
 	}
 }

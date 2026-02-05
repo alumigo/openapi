@@ -41,7 +41,8 @@ func (this *String2) ApplySchema(param ApplySchemaParam) {
 func (this *String2) Schema(param NameParam) *base.SchemaProxy {
 
 	result := base.CreateSchemaProxy(&base.Schema{})
+	schema := result.Schema()
+	schema.Type = []string{this.Name(param)}
 
-	result.Schema().Type = []string{this.Name(param)}
 	return result
 }

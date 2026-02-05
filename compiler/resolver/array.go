@@ -25,14 +25,17 @@ type Array struct {
 func NewArray() *Array {
 
 	return &Array{
-		Kind: NewKind(reflect.Bool),
+		Kind: NewKind(reflect.Array),
 	}
 }
 
 func (this *Array) Name(param NameParam) string {
 
+	value := param
+	value.Schema = *param.Schema.Element
+
 	return fmt.Sprintf("arrayOf.%s.%d",
-		param.Resolver.Name(param),
+		param.Resolver.Name(value),
 		param.Schema.Reflection.Len(),
 	)
 }

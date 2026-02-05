@@ -5,9 +5,11 @@ import (
 
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/http_server/decoder"
+	"github.com/aeralia/openapi/compiler/meta"
 	"github.com/aeralia/openapi/compiler/resolver"
 	schema2 "github.com/aeralia/value/schema"
 	"github.com/aeralia/wrapper/wrapper"
+	"github.com/pb33f/libopenapi/datamodel/high/base"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
 )
@@ -50,11 +52,58 @@ func (this *Struct) Unwrap() any {
 func (this *Struct) ToOpenApi(document *v3.Document, operation *v3.Operation, res resolver.Resolver) {
 
 	source := this.DecoderT.Source()
-	if source == component.Body {
-
+	switch source {
+	case component.Body:
 		this.toOpenApiBody(document, operation, res)
+	case component.Query:
+	case component.Header:
+		this.toOpenApiParam(source, document, operation, res)
 	}
 
+}
+
+func (this *Struct) toOpenApiParam(Type component.Component, document *v3.Document, operation *v3.Operation, res resolver.Resolver) {
+
+	shema, ok := wrapper.Unwraps[schema2.SchemaContainer](this.DecoderT)
+	//shema, ok := this.DecoderT.(schema2.SchemaContainer)
+	if !ok {
+		fmt.Println("TODO IMPLEMENT")
+		return
+	}
+
+	openApiSchema := resolver.NewSchema( /*shema.Schema(), res, this.Roots, */ this.Parameter /*, document*/)
+
+	om := orderedmap.New[string, *base.SchemaProxy]()
+
+	SC := shema.Schema()
+	field := SC.Fields
+
+	if len(field) > 0 {
+
+		openApiSchema.Properties(om, res, resolver.NameParam{
+			Schema:   shema.Schema(),
+			Document: document,
+			Root:     this.Roots,
+			Resolver: res,
+		}, field)
+
+		for k, value := range om.FromNewest() {
+
+			param := &v3.Parameter{
+				Name: k,
+				In:   Type.String(),
+				//Description: "the priority of the status",
+				Schema: value,
+				//Extensions:  extMap,
+			}
+
+			meta.NewMetasFromAny(field[k].Metadata).Call(param)
+
+			operation.Parameters = append(operation.Parameters, param)
+		}
+	}
+
+	//operation.Parameters
 }
 
 func (this *Struct) toOpenApiBody(document *v3.Document, operation *v3.Operation, res resolver.Resolver) {
@@ -85,9 +134,9 @@ func (this *Struct) toOpenApiBody(document *v3.Document, operation *v3.Operation
 		}
 
 		//name := openApiSchema.Name()
-
+		SC := shema.Schema()
 		mediaType.Schema = openApiSchema.Schema(resolver.NameParam{
-			Schema:   shema.Schema(),
+			Schema:   SC,
 			Document: document,
 			Root:     this.Roots,
 			Resolver: res,

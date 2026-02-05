@@ -3,6 +3,7 @@ package resolver
 import (
 	"reflect"
 
+	"github.com/aeralia/openapi/compiler/meta"
 	schema2 "github.com/aeralia/value/schema"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	"github.com/pb33f/libopenapi/orderedmap"
@@ -145,11 +146,11 @@ func (thiss Schema) Schema(param NameParam) *base.SchemaProxy {
 
 	name := thiss.Name(param)
 	schemaProxy, ok := param.Document.Components.Schemas.Get(name)
-	if ok {
-		return thiss.SchemaProxy(param)
+	if !ok {
+		schemaProxy = base.CreateSchemaProxy(&base.Schema{})
+		param.Document.Components.Schemas.Set(name, schemaProxy)
 	}
-	schemaProxy = base.CreateSchemaProxy(&base.Schema{})
-	param.Document.Components.Schemas.Set(name, schemaProxy)
+	//param.Document.Components.Schemas.Set(name, schemaProxy)
 
 	if len(param.Schema.Fields) > 0 {
 
@@ -250,6 +251,7 @@ func (this Schema) Properties(
 		})
 
 		if SSchema != nil {
+			meta.NewMetasFromAny(schema.Metadata).Call(SSchema.Schema())
 			om.Set(key, SSchema)
 		}
 

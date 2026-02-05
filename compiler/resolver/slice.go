@@ -1,7 +1,6 @@
 package resolver
 
 import (
-	"fmt"
 	"reflect"
 
 	"github.com/pb33f/libopenapi/datamodel/high/base"
@@ -20,7 +19,7 @@ type Slice2 struct {
 func NewSlice2() *Slice2 {
 
 	return &Slice2{
-		Kind: NewKind(reflect.Bool),
+		Kind: NewKind(reflect.Slice),
 	}
 }
 
@@ -29,9 +28,10 @@ func (this *Slice2) Name(param NameParam) string {
 	value := param
 	value.Schema = *param.Schema.Element
 
-	return fmt.Sprintf("arrayOf.%s",
-		param.Resolver.Name(value),
-	)
+	return "array"
+	//return fmt.Sprintf("arrayOf.%s",
+	//	param.Resolver.Name(value),
+	//)
 }
 
 func (this *Slice2) ApplySchema(param ApplySchemaParam) {
@@ -50,6 +50,15 @@ func (this *Slice2) Schema(param NameParam) *base.SchemaProxy {
 	schema := result.Schema()
 
 	schema.Type = []string{this.Name(param)}
+
+	param2 := param
+	param2.Schema = *param2.Schema.Element
+	s := NewSchema(Parameter{})
+	S := s.Schema(param2)
+
+	schema.Items = &base.DynamicValue[*base.SchemaProxy, bool]{
+		A: S,
+	}
 
 	return result
 }

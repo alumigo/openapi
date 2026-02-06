@@ -22,11 +22,11 @@ type Schema struct {
 }
 
 func NewSchema(
-//reflection schema2.Schema,
-//resolver resolver.Resolver,
-//roots []string,
+	//reflection schema2.Schema,
+	//resolver resolver.Resolver,
+	//roots []string,
 	parameter Parameter,
-//document *v3.Document,
+	//document *v3.Document,
 
 ) Schema {
 
@@ -261,7 +261,7 @@ func (this Schema) Properties(
 		//	continue
 		//}
 		//
-		//if description, Ok := schema.Metadata[this.Parameter.Description]; Ok {
+		//if description, Ok := schema.ComposeMetadata[this.Parameter.Description]; Ok {
 		//	apiSchema.Description = description
 		//}
 		//}
@@ -307,7 +307,7 @@ func (this Schema) Properties(
 //				continue
 //			}
 //
-//			if description, Ok := schema.Metadata[this.Parameter.Description]; Ok {
+//			if description, Ok := schema.ComposeMetadata[this.Parameter.Description]; Ok {
 //				apiSchema.Description = description
 //			}
 //		}

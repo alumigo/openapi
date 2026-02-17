@@ -3,6 +3,7 @@ package resolver
 import (
 	"reflect"
 
+	"github.com/aeralia/reflection/node"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
@@ -26,7 +27,7 @@ func NewSlice2() *Slice2 {
 func (this *Slice2) Name(param NameParam) string {
 
 	value := param
-	value.Schema = *param.Schema.Element
+	value.Schema = param.Schema.(*node.Slice).Element()
 
 	return "array"
 	//return fmt.Sprintf("arrayOf.%s",
@@ -47,16 +48,16 @@ func (this *Slice2) ApplySchema(param ApplySchemaParam) {
 func (this *Slice2) Schema(param NameParam) *base.SchemaProxy {
 
 	result := base.CreateSchemaProxy(&base.Schema{})
-	schema := result.Schema()
+	Ss := result.Schema()
 
-	schema.Type = []string{this.Name(param)}
+	Ss.Type = []string{this.Name(param)}
 
 	param2 := param
-	param2.Schema = *param2.Schema.Element
+	param2.Schema = param2.Schema.(*node.Slice).Element()
 	s := NewSchema(Parameter{})
 	S := s.Schema(param2)
 
-	schema.Items = &base.DynamicValue[*base.SchemaProxy, bool]{
+	Ss.Items = &base.DynamicValue[*base.SchemaProxy, bool]{
 		A: S,
 	}
 

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"reflect"
 
+	"github.com/aeralia/reflection/node"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
@@ -37,10 +38,10 @@ func NewMap() *Map {
 func (this *Map) Name(param NameParam) string {
 
 	key := param
-	key.Schema.Reflection = param.Schema.Reflection.Key()
+	key.Schema = param.Schema.(*node.Map).Key()
 
 	value := param
-	value.Schema.Reflection = param.Schema.Reflection.Elem()
+	value.Schema = param.Schema.(*node.Map).Element()
 
 	return fmt.Sprintf("mapOf.%s.%s",
 		param.Resolver.Name(key),
@@ -58,7 +59,7 @@ func (this *Map) ApplySchema(param ApplySchemaParam) {
 	schema.Type = []string{"object"}
 
 	value := param
-	value.NameParam.Schema.Reflection = param.NameParam.Schema.Reflection.Elem()
+	value.NameParam.Schema = param.NameParam.Schema.(*node.Map).Element()
 
 	schema.AdditionalProperties = &base.DynamicValue[*base.SchemaProxy, bool]{
 		A: base.CreateSchemaProxy(&base.Schema{
@@ -80,7 +81,7 @@ func (this *Map) Schema(param NameParam) *base.SchemaProxy {
 	schema.Type = []string{"object"}
 
 	value := param
-	value.Schema.Reflection = param.Schema.Reflection.Elem()
+	value.Schema = param.Schema.(*node.Map).Element()
 
 	schema.AdditionalProperties = &base.DynamicValue[*base.SchemaProxy, bool]{
 		A: base.CreateSchemaProxy(&base.Schema{

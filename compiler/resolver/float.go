@@ -39,15 +39,15 @@ func NewFloat() *Float {
 	return &Float{}
 }
 
-func (this *Float) Supports(rt reflect.Type) (ok bool) {
+func (this *Float) Supports(rt NameParam) (ok bool) {
 
-	_, ok = floatFormat[rt.Kind()]
+	_, ok = floatFormat[rt.Schema.Type().Kind()]
 	return
 }
 
 func (this *Float) Name(param NameParam) string {
 
-	return param.Schema.Reflection.Kind().String()
+	return param.Schema.Type().Kind().String()
 }
 
 func (this *Float) ApplySchema(param ApplySchemaParam) {
@@ -58,7 +58,7 @@ func (this *Float) ApplySchema(param ApplySchemaParam) {
 	}
 
 	schema.Type = []string{"number"}
-	schema.Format = floatFormat[param.NameParam.Schema.Reflection.Kind()]
+	schema.Format = floatFormat[param.NameParam.Schema.Type().Kind()]
 }
 
 func (this *Float) Schema(param NameParam) *base.SchemaProxy {
@@ -67,7 +67,7 @@ func (this *Float) Schema(param NameParam) *base.SchemaProxy {
 	schema := result.Schema()
 
 	schema.Type = []string{"number"}
-	schema.Format = floatFormat[param.Schema.Reflection.Kind()]
+	schema.Format = floatFormat[param.Schema.Type().Kind()]
 
 	return result
 }

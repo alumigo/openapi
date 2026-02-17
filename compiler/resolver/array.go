@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"reflect"
 
+	"github.com/aeralia/reflection/node"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
@@ -32,11 +33,11 @@ func NewArray() *Array {
 func (this *Array) Name(param NameParam) string {
 
 	value := param
-	value.Schema = *param.Schema.Element
+	value.Schema = param.Schema.(*node.Array).Element()
 
 	return fmt.Sprintf("arrayOf.%s.%d",
 		param.Resolver.Name(value),
-		param.Schema.Reflection.Len(),
+		param.Schema.(*node.Array).Type().Len(),
 	)
 }
 

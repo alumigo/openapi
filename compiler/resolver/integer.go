@@ -47,15 +47,15 @@ func NewInteger() *Integer {
 	return &Integer{}
 }
 
-func (this *Integer) Supports(rt reflect.Type) (ok bool) {
+func (this *Integer) Supports(rt NameParam) (ok bool) {
 
-	_, ok = integerFormat[rt.Kind()]
+	_, ok = integerFormat[rt.Schema.Type().Kind()]
 	return
 }
 
 func (this *Integer) Name(param NameParam) string {
 
-	return integerFormat[param.Schema.Reflection.Kind()]
+	return integerFormat[param.Schema.Type().Kind()]
 }
 
 func (this *Integer) ApplySchema(param ApplySchemaParam) {
@@ -66,7 +66,7 @@ func (this *Integer) ApplySchema(param ApplySchemaParam) {
 	}
 
 	schema.Type = []string{"integer"}
-	schema.Format = integerFormat[param.NameParam.Schema.Reflection.Kind()]
+	schema.Format = integerFormat[param.NameParam.Schema.Type().Kind()]
 }
 
 func (this *Integer) Schema(param NameParam) *base.SchemaProxy {
@@ -75,7 +75,7 @@ func (this *Integer) Schema(param NameParam) *base.SchemaProxy {
 	schema := result.Schema()
 
 	schema.Type = []string{"integer"}
-	schema.Format = integerFormat[param.Schema.Reflection.Kind()]
+	schema.Format = integerFormat[param.Schema.Type().Kind()]
 
 	return result
 }

@@ -6,8 +6,8 @@ import (
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/http_server/encoder"
 	"github.com/aeralia/openapi/compiler/resolver"
+	"github.com/aeralia/reflection/node"
 
-	schema2 "github.com/aeralia/value/schema"
 	"github.com/aeralia/wrapper/wrapper"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
@@ -39,7 +39,7 @@ func (this *Struct) ToOpenApi(param Parameter) {
 
 	for _, contentType := range contentTypes {
 
-		Schema, ok := wrapper.Unwraps[schema2.SchemaContainer](param.Encoder)
+		Schema, ok := wrapper.Unwraps[node.SchemaContainer](param.Encoder)
 		if !ok {
 			fmt.Println("TODO IMPLEMENT")
 			return
@@ -59,7 +59,7 @@ func (this *Struct) ToOpenApi(param Parameter) {
 		}
 
 		mediaType.Schema = sc.Schema(resolver.NameParam{
-			Schema:   Schema.Schema(),
+			Schema:   Schema.Schema(), /*.ConcreteNode()*/
 			Document: param.Document,
 			Root:     param.Roots,
 			Resolver: param.Resolver,

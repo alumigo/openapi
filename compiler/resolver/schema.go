@@ -1,10 +1,7 @@
 package resolver
 
 import (
-	"reflect"
-
-	"github.com/aeralia/openapi/compiler/meta"
-	schema2 "github.com/aeralia/value/schema"
+	"github.com/aeralia/reflection/node"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	"github.com/pb33f/libopenapi/orderedmap"
 )
@@ -45,6 +42,7 @@ func (this Schema) Name(param NameParam) string {
 		Schema:   param.Schema,
 		Resolver: param.Resolver,
 		Root:     param.Root,
+		Document: param.Document,
 		//Root:       param.Roots,
 	})
 }
@@ -133,7 +131,7 @@ func (this Schema) SchemaProxy(param NameParam) *base.SchemaProxy {
 //
 //}
 
-func (thiss Schema) Supports(reflect.Type) bool {
+func (thiss Schema) Supports(NameParam) bool {
 
 	return true
 }
@@ -145,23 +143,39 @@ func (thiss Schema) ApplySchema(ApplySchemaParam) {
 func (thiss Schema) Schema(param NameParam) *base.SchemaProxy {
 
 	name := thiss.Name(param)
+	//return thiss.SchemaProxy(param)
 	schemaProxy, ok := param.Document.Components.Schemas.Get(name)
 	if !ok {
 		schemaProxy = base.CreateSchemaProxy(&base.Schema{})
 		param.Document.Components.Schemas.Set(name, schemaProxy)
 	}
+	//return thiss.SchemaProxy(param)
 	//param.Document.Components.Schemas.Set(name, schemaProxy)
-
-	if len(param.Schema.Fields) > 0 {
-
+	Str, ok := param.Schema.(node.StructNode)
+	if ok {
+		_ = Str
+		//for _, exported := range Str.FieldsAndAssignedKey(false) {
+		//
+		//}
 		props := schemaProxy.Schema().Properties
 		if props == nil {
 			props = orderedmap.New[string, *base.SchemaProxy]()
 			schemaProxy.Schema().Properties = props
 		}
 
-		thiss.Properties(props, param.Resolver, param, param.Schema.Fields)
+		thiss.Properties(props, param.Resolver, param, Str /*,Str.FieldsAndAssignedKey(false).ToNode()*/)
+
 	}
+	//if len(param.Schema.Fields) > 0 {
+	//
+	//	props := schemaProxy.Schema().Properties
+	//	if props == nil {
+	//		props = orderedmap.New[string, *base.SchemaProxy]()
+	//		schemaProxy.Schema().Properties = props
+	//	}
+	//
+	//	thiss.Properties(props, param.Resolver, param, param.Schema.Fields)
+	//}
 
 	//param.Resolver.Schema(NameParam{
 	//	//Reflection: param.Schema.Reflection,
@@ -220,10 +234,10 @@ func (this Schema) Properties(
 	om *orderedmap.Map[string, *base.SchemaProxy],
 	res Resolver,
 	param NameParam,
-	fields map[string]schema2.Schema,
+	Str node.StructNode,
 ) {
 
-	for key, schema := range fields {
+	for _, schema := range Str.Fields(true) {
 
 		//if len(schema.Fields) > 0 {
 		//
@@ -244,15 +258,17 @@ func (this Schema) Properties(
 		//}
 
 		SSchema := res.Schema(NameParam{
-			Schema:   schema,
+			Schema:   schema.Element(),
 			Resolver: param.Resolver,
 			Root:     param.Root,
 			Document: param.Document,
 		})
 
 		if SSchema != nil {
-			meta.NewMetasFromAny(schema.Metadata).Call(SSchema.Schema())
-			om.Set(key, SSchema)
+			//meta.NewMetasFromAny(schema.Metadata()).Call(SSchema.Schema())
+			for _, key := range schema.Names() {
+				om.Set(key, SSchema)
+			}
 		}
 
 		//apiSchema := prop.Schema()
@@ -266,6 +282,8 @@ func (this Schema) Properties(
 		//}
 		//}
 	}
+
+	return
 }
 
 //

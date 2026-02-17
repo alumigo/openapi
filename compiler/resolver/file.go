@@ -68,9 +68,9 @@ func NewFileByte() *File {
 	return NewFile("byte")
 }
 
-func (this *File) Supports(rt reflect.Type) (ok bool) {
+func (this *File) Supports(rt NameParam) (ok bool) {
 
-	_, ok = fileTypes[rt]
+	_, ok = fileTypes[rt.Schema.Type()]
 
 	return
 }

@@ -69,4 +69,5 @@ func (this *Std[Res]) ToOpenApi(document *v3.Document, opt *v3.Operation, resolv
 			Roots:    this.Roots,
 		})
 	}
+
 }

@@ -31,7 +31,7 @@ func NewTransaction(
 	schemaParameter resolver.Parameter,
 ) *Openapi {
 
-	return &Openapi{
+	result := &Openapi{
 		SchemaParameter: schemaParameter,
 		ErrorHandler:    errorHandler,
 		Roots:           roots,
@@ -47,6 +47,73 @@ func NewTransaction(
 			},
 		},
 	}
+
+	//result.Document.Components.Schemas.Set("Nothing.A", func() *base.SchemaProxy {
+	//
+	//	nothingSchema := base.CreateSchemaProxy(&base.Schema{
+	//		Type: []string{"object"},
+	//		Properties: func() *orderedmap.Map[string, *base.SchemaProxy] {
+	//			propMap := orderedmap.New[string, *base.SchemaProxy]()
+	//			propMap.Set("name", base.CreateSchemaProxy(&base.Schema{
+	//				Type: []string{"string"},
+	//				//Example: &yaml.Node{Value: "ghost"},
+	//			}))
+	//			propMap.Set("age", base.CreateSchemaProxy(&base.Schema{
+	//				Type: []string{"integer"},
+	//				//Example: &yaml.Node{Value: "1"},
+	//			}))
+	//			propMap.Set("mapOf", base.CreateSchemaProxy(&base.Schema{
+	//				Type: []string{"object"},
+	//				AdditionalProperties: &base.DynamicValue[*base.SchemaProxy, bool]{
+	//					A: base.CreateSchemaProxy(&base.Schema{
+	//						Type: []string{"string"},
+	//						//Example: &yaml.Node{Value: "ghost"},
+	//					}),
+	//				},
+	//				//Example: &yaml.Node{Value: "1"},
+	//			}))
+	//			propMap.Set("listof", base.CreateSchemaProxy(&base.Schema{
+	//				Type: []string{"array"},
+	//				Items: func() *base.DynamicValue[*base.SchemaProxy, bool] {
+	//
+	//					return &base.DynamicValue[*base.SchemaProxy, bool]{
+	//						A: base.CreateSchemaProxy(&base.Schema{
+	//							Type: []string{"string"},
+	//							//Example: &yaml.Node{Value: "ghost"},
+	//						}),
+	//					}
+	//
+	//				}(),
+	//				//Example: &yaml.Node{Value: "1"},
+	//			}))
+	//
+	//			propMap.Set("sub", base.CreateSchemaProxy(&base.Schema{
+	//				Type: []string{"object"},
+	//				Properties: func() *orderedmap.Map[string, *base.SchemaProxy] {
+	//
+	//					subpropMap := orderedmap.New[string, *base.SchemaProxy]()
+	//					subpropMap.Set("name", base.CreateSchemaProxy(&base.Schema{
+	//						Type: []string{"string"},
+	//						//Example: &yaml.Node{Value: "ghost"},
+	//					}))
+	//					subpropMap.Set("age", base.CreateSchemaProxy(&base.Schema{
+	//						Type: []string{"integer"},
+	//						//Example: &yaml.Node{Value: "1"},
+	//					}))
+	//
+	//					return subpropMap
+	//				}(),
+	//				//Example: &yaml.Node{Value: "1"},
+	//			}))
+	//
+	//			return propMap
+	//		}(),
+	//	})
+	//
+	//	return nothingSchema
+	//}())
+
+	return result
 }
 
 func (this *Openapi) Openapi() *v3.Document {
@@ -56,9 +123,11 @@ func (this *Openapi) Openapi() *v3.Document {
 
 func (this *Openapi) AddTransaction(trx transaction.Transaction) error {
 
-	req := request.NewCompiler(trx.Request(), this.Roots, this.SchemaParameter)
-	operation := req.ToOpenApi(this.Document, this.Resolver)
+	//return nil
 
+	req := request.NewCompiler(trx.Request(), this.Roots, this.SchemaParameter)
+
+	operation := req.ToOpenApi(this.Document, this.Resolver)
 	res := response.NewStd[any](trx.Response(), this.Roots, this.SchemaParameter)
 	res.ToOpenApi(this.Document, operation, this.Resolver)
 

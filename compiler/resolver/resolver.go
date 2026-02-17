@@ -1,9 +1,7 @@
 package resolver
 
 import (
-	"reflect"
-
-	schema2 "github.com/aeralia/value/schema"
+	"github.com/aeralia/reflection/node"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )
@@ -11,7 +9,7 @@ import (
 //type Resolver3 func(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool)
 
 type Resolver interface {
-	Supports(reflect.Type) bool
+	Supports(NameParam) bool
 	Name(NameParam) string
 	//ApplySchema(ApplySchemaParam)
 	Schema(NameParam) *base.SchemaProxy
@@ -22,7 +20,7 @@ type NameParam struct {
 	Resolver Resolver
 	Root     []string
 
-	Schema   schema2.Schema
+	Schema   node.Node
 	Document *v3.Document
 }
 

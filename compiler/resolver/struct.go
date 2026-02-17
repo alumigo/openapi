@@ -27,7 +27,7 @@ func NewStruct2() *Struct2 {
 
 func (this *Struct2) Name(param NameParam) string {
 
-	name := param.Schema.Reflection.PkgPath() + "/" + param.Schema.Reflection.Name()
+	name := param.Schema.Type().PkgPath() + "/" + param.Schema.Type().Name()
 	for _, value := range param.Root {
 		name = strings.TrimPrefix(name, value)
 	}

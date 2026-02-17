@@ -5,9 +5,8 @@ import (
 
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/http_server/decoder"
-	"github.com/aeralia/openapi/compiler/meta"
 	"github.com/aeralia/openapi/compiler/resolver"
-	schema2 "github.com/aeralia/value/schema"
+	"github.com/aeralia/reflection/node"
 	"github.com/aeralia/wrapper/wrapper"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
@@ -64,7 +63,7 @@ func (this *Struct) ToOpenApi(document *v3.Document, operation *v3.Operation, re
 
 func (this *Struct) toOpenApiParam(Type component.Component, document *v3.Document, operation *v3.Operation, res resolver.Resolver) {
 
-	shema, ok := wrapper.Unwraps[schema2.SchemaContainer](this.DecoderT)
+	shema, ok := wrapper.Unwraps[node.SchemaContainer](this.DecoderT)
 	//shema, ok := this.DecoderT.(schema2.SchemaContainer)
 	if !ok {
 		fmt.Println("TODO IMPLEMENT")
@@ -75,17 +74,21 @@ func (this *Struct) toOpenApiParam(Type component.Component, document *v3.Docume
 
 	om := orderedmap.New[string, *base.SchemaProxy]()
 
-	SC := shema.Schema()
-	field := SC.Fields
+	SC := shema.Schema().ConcreteNode()
+	//field := SC.ConcreteNode().(node.StructNode).FieldsAndAssignedKey(true)
+	//field := []any{}
+	//_ = SC
 
-	if len(field) > 0 {
+	Str, ok := SC.(node.StructNode)
+
+	if ok {
 
 		openApiSchema.Properties(om, res, resolver.NameParam{
 			Schema:   shema.Schema(),
 			Document: document,
 			Root:     this.Roots,
 			Resolver: res,
-		}, field)
+		}, Str /*field.ToNode()*/)
 
 		for k, value := range om.FromNewest() {
 
@@ -97,7 +100,7 @@ func (this *Struct) toOpenApiParam(Type component.Component, document *v3.Docume
 				//Extensions:  extMap,
 			}
 
-			meta.NewMetasFromAny(field[k].Metadata).Call(param)
+			//meta.NewMetasFromAny(field[k].Metadata()).Call(param)
 
 			operation.Parameters = append(operation.Parameters, param)
 		}
@@ -114,7 +117,7 @@ func (this *Struct) toOpenApiBody(document *v3.Document, operation *v3.Operation
 		operation.RequestBody.Content = content
 	}
 
-	shema, ok := wrapper.Unwraps[schema2.SchemaContainer](this.DecoderT)
+	shema, ok := wrapper.Unwraps[node.SchemaContainer](this.DecoderT)
 	//shema, ok := this.DecoderT.(schema2.SchemaContainer)
 	if !ok {
 		fmt.Println("TODO IMPLEMENT")
@@ -122,7 +125,9 @@ func (this *Struct) toOpenApiBody(document *v3.Document, operation *v3.Operation
 	}
 
 	openApiSchema := resolver.NewSchema( /*shema.Schema(), res, this.Roots, */ this.Parameter /*, document*/)
+	_ = openApiSchema
 	contentTypes := this.DecoderT.ContentTypes()
+
 	for _, decoderContentType := range contentTypes {
 
 		mime := decoderContentType.MIME()
@@ -134,7 +139,9 @@ func (this *Struct) toOpenApiBody(document *v3.Document, operation *v3.Operation
 		}
 
 		//name := openApiSchema.Name()
-		SC := shema.Schema()
+		SC := shema.Schema().ConcreteNode()
+		_ = SC
+
 		mediaType.Schema = openApiSchema.Schema(resolver.NameParam{
 			Schema:   SC,
 			Document: document,

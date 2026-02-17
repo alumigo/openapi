@@ -36,14 +36,14 @@ func NewTime2() *Time2 {
 	return &Time2{}
 }
 
-func (this *Time2) Supports(rt reflect.Type) (ok bool) {
+func (this *Time2) Supports(rt NameParam) (ok bool) {
 
-	return rt == timeReflect
+	return rt.Schema.Type() == timeReflect
 }
 
 func (this *Time2) Name(param NameParam) string {
 
-	return param.Schema.Reflection.Kind().String()
+	return param.Schema.Type().Kind().String()
 }
 
 func (this *Time2) ApplySchema(param ApplySchemaParam) {
@@ -54,7 +54,7 @@ func (this *Time2) ApplySchema(param ApplySchemaParam) {
 	}
 
 	schema.Type = []string{"number"}
-	schema.Format = floatFormat[param.NameParam.Schema.Reflection.Kind()]
+	schema.Format = floatFormat[param.NameParam.Schema.Type().Kind()]
 }
 
 func (this *Time2) Schema(param NameParam) *base.SchemaProxy {

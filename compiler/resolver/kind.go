@@ -54,6 +54,7 @@ func NewKind(kind reflect.Kind) Kind {
 	return Kind{Kind: kind}
 }
 
-func (b Kind) Supports(rt reflect.Type) bool {
-	return rt.Kind() == b.Kind
+func (b Kind) Supports(rt NameParam) bool {
+
+	return rt.Schema.Type().Kind() == b.Kind
 }

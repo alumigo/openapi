@@ -59,6 +59,7 @@ func (this *Std[Res]) ToOpenApi(document *v3.Document, opt *v3.Operation, resolv
 
 	for _, value := range this.Encoders() {
 
+		//continue
 		//enc := encoder.NewBody[any](value, this.Roots, this.Parameter)
 		enc := encoder.NewBody()
 		enc.ToOpenApi(encoder.Parameter{

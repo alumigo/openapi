@@ -1,9 +1,13 @@
 package resolver
 
 import (
+	"reflect"
+	"strings"
+
 	"github.com/aeralia/reflection/node"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	"github.com/pb33f/libopenapi/orderedmap"
+	"github.com/samber/lo"
 )
 
 type Parameter struct {
@@ -14,42 +18,64 @@ type Schema struct {
 	//SchemaValue schema2.Schema
 	//Resolver    resolver.Resolver
 	//Roots       []string
-	Parameter Parameter
+	//Parameter Parameter
 	//document    *v3.Document
+	Kind
 }
 
 func NewSchema(
-	//reflection schema2.Schema,
-	//resolver resolver.Resolver,
-	//roots []string,
-	parameter Parameter,
-	//document *v3.Document,
+//reflection schema2.Schema,
+//resolver resolver.Resolver,
+//roots []string,
+//parameter Parameter,
+//document *v3.Document,
 
 ) Schema {
 
 	return Schema{
+		Kind: NewKind(reflect.Struct),
 		//SchemaValue: reflection,
 		//Resolver:    resolver,
 		//Roots:       roots,
-		Parameter: parameter,
+		//Parameter: parameter,
 		//document:    document,
 	}
 }
 
-func (this Schema) Name(param NameParam) string {
+func (this Schema) Name(param NameParam) (string, bool) {
 
-	return param.Resolver.Name(NameParam{
-		Schema:   param.Schema,
-		Resolver: param.Resolver,
-		Root:     param.Root,
-		Document: param.Document,
-		//Root:       param.Roots,
-	})
+	if !this.Supports(param) {
+		return "", false
+	}
+
+	if !this.Supports(param) {
+		return "", false
+	}
+
+	name := param.Schema.Type().PkgPath() + "/" + param.Schema.Type().Name()
+	for _, value := range param.Root {
+		name = strings.TrimPrefix(name, value)
+	}
+
+	return lo.PascalCase(name), true
+
+	//return param.Resolver.Name(NameParam{
+	//	Schema:   param.Schema,
+	//	Resolver: param.Resolver,
+	//	Root:     param.Root,
+	//	Document: param.Document,
+	//	//Root:       param.Roots,
+	//})
 }
 
-func (this Schema) SchemaProxy(param NameParam) *base.SchemaProxy {
+func (this Schema) SchemaProxy(param NameParam) (*base.SchemaProxy, bool) {
 
-	return base.CreateSchemaProxyRef("#/components/schemas/" + this.Name(param))
+	name, ok := this.Name(param)
+	if !ok {
+		return nil, false
+	}
+
+	return base.CreateSchemaProxyRef("#/components/schemas/" + name), true
 
 }
 
@@ -131,18 +157,25 @@ func (this Schema) SchemaProxy(param NameParam) *base.SchemaProxy {
 //
 //}
 
-func (thiss Schema) Supports(NameParam) bool {
+//func (thiss Schema) Supports(NameParam) bool {
+//
+//	return true
+//}
 
-	return true
-}
+//func (thiss Schema) ApplySchema(ApplySchemaParam) {
+//
+//}
 
-func (thiss Schema) ApplySchema(ApplySchemaParam) {
+func (thiss Schema) Schema(param NameParam) (*base.SchemaProxy, bool) {
 
-}
+	if !thiss.Supports(param) {
+		return nil, false
+	}
 
-func (thiss Schema) Schema(param NameParam) *base.SchemaProxy {
-
-	name := thiss.Name(param)
+	name, ok := thiss.Name(param)
+	if !ok {
+		return nil, false
+	}
 	//return thiss.SchemaProxy(param)
 	schemaProxy, ok := param.Document.Components.Schemas.Get(name)
 	if !ok {
@@ -163,7 +196,8 @@ func (thiss Schema) Schema(param NameParam) *base.SchemaProxy {
 			schemaProxy.Schema().Properties = props
 		}
 
-		thiss.Properties(props, param.Resolver, param, Str /*,Str.FieldsAndAssignedKey(false).ToNode()*/)
+		Properties(Str, param, props)
+		//thiss.Properties(props, param.Resolver, param, Str /*,Str.FieldsAndAssignedKey(false).ToNode()*/)
 
 	}
 	//if len(param.Schema.Fields) > 0 {
@@ -257,13 +291,15 @@ func (this Schema) Properties(
 		//	om.Set(key, prop)
 		//}
 
-		SSchema := res.Schema(NameParam{
+		SSchema, ok := res.Schema(NameParam{
 			Schema:   schema.Element(),
 			Resolver: param.Resolver,
 			Root:     param.Root,
 			Document: param.Document,
 		})
-
+		if !ok {
+			return
+		}
 		if SSchema != nil {
 			//meta.NewMetasFromAny(schema.Metadata()).Call(SSchema.Schema())
 			for _, key := range schema.Names() {

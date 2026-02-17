@@ -75,27 +75,34 @@ func (this *File) Supports(rt NameParam) (ok bool) {
 	return
 }
 
-func (this *File) Name(_ NameParam) string {
+func (this *File) Name(param NameParam) (string, bool) {
 
-	return "file"
+	_, ok := fileTypes[param.Schema.Type()]
+	return "file", ok
 }
 
-func (this *File) ApplySchema(rt ApplySchemaParam) {
+//func (this *File) ApplySchema(rt ApplySchemaParam) {
+//
+//	schema := rt.Schema.Schema()
+//	if schema == nil {
+//		return
+//	}
+//
+//	schema.Type = []string{"string"}
+//	schema.Format = this.Format
+//}
 
-	schema := rt.Schema.Schema()
-	if schema == nil {
-		return
+func (this *File) Schema(param NameParam) (*base.SchemaProxy, bool) {
+
+	_, ok := this.Name(param)
+	if !ok {
+		return nil, false
 	}
+
+	result := base.CreateSchemaProxy(&base.Schema{})
+	schema := result.Schema()
 
 	schema.Type = []string{"string"}
 	schema.Format = this.Format
-}
-
-func (this *File) Schema(param NameParam) *base.SchemaProxy {
-
-	result := base.CreateSchemaProxy(&base.Schema{})
-
-	result.Schema().Type = []string{"string"}
-	result.Schema().Format = this.Format
-	return result
+	return result, true
 }

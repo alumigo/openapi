@@ -14,41 +14,49 @@ import (
 //
 //}
 
-type Struct2 struct {
+type Struct struct {
 	Kind
 }
 
-func NewStruct2() *Struct2 {
+func NewStruct() *Struct {
 
-	return &Struct2{
+	return &Struct{
 		Kind: NewKind(reflect.Struct),
 	}
 }
 
-func (this *Struct2) Name(param NameParam) string {
+func (this *Struct) Name(param NameParam) (string, bool) {
+
+	if !this.Supports(param) {
+		return "", false
+	}
 
 	name := param.Schema.Type().PkgPath() + "/" + param.Schema.Type().Name()
 	for _, value := range param.Root {
 		name = strings.TrimPrefix(name, value)
 	}
 
-	return lo.PascalCase(name)
+	return lo.PascalCase(name), true
 
 }
 
-func (this *Struct2) ApplySchema(param ApplySchemaParam) {
+//func (this *Struct) ApplySchema(param ApplySchemaParam) {
+//
+//	schema := param.Schema.Schema()
+//	if schema == nil {
+//		return
+//	}
+//
+//	schema.Type = []string{"object"}
+//}
 
-	schema := param.Schema.Schema()
-	if schema == nil {
-		return
+func (this *Struct) Schema(param NameParam) (*base.SchemaProxy, bool) {
+
+	if !this.Supports(param) {
+		return nil, false
 	}
 
-	schema.Type = []string{"object"}
-}
-
-func (this *Struct2) Schema(param NameParam) *base.SchemaProxy {
-
-	s := NewSchema(Parameter{})
+	s := NewSchema( /*Parameter{}*/)
 	return s.Schema(param)
 
 	//result := base.CreateSchemaProxy(&base.Schema{})

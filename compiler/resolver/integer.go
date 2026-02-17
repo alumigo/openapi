@@ -47,35 +47,41 @@ func NewInteger() *Integer {
 	return &Integer{}
 }
 
-func (this *Integer) Supports(rt NameParam) (ok bool) {
+//func (this *Integer) Supports(rt NameParam) (ok bool) {
+//
+//	_, ok = integerFormat[rt.Schema.Type().Kind()]
+//	return
+//}
 
-	_, ok = integerFormat[rt.Schema.Type().Kind()]
-	return
+func (this *Integer) Name(param NameParam) (string, bool) {
+
+	name, ok := integerFormat[param.Schema.Type().Kind()]
+	return name, ok
 }
 
-func (this *Integer) Name(param NameParam) string {
+//func (this *Integer) ApplySchema(param ApplySchemaParam) {
+//
+//	schema := param.Schema.Schema()
+//	if schema == nil {
+//		return
+//	}
+//
+//	schema.Type = []string{"integer"}
+//	schema.Format = integerFormat[param.NameParam.Schema.Type().Kind()]
+//}
 
-	return integerFormat[param.Schema.Type().Kind()]
-}
+func (this *Integer) Schema(param NameParam) (*base.SchemaProxy, bool) {
 
-func (this *Integer) ApplySchema(param ApplySchemaParam) {
-
-	schema := param.Schema.Schema()
-	if schema == nil {
-		return
+	name, ok := this.Name(param)
+	if !ok {
+		return nil, false
 	}
-
-	schema.Type = []string{"integer"}
-	schema.Format = integerFormat[param.NameParam.Schema.Type().Kind()]
-}
-
-func (this *Integer) Schema(param NameParam) *base.SchemaProxy {
 
 	result := base.CreateSchemaProxy(&base.Schema{})
 	schema := result.Schema()
 
 	schema.Type = []string{"integer"}
-	schema.Format = integerFormat[param.Schema.Type().Kind()]
+	schema.Format = name
 
-	return result
+	return result, true
 }

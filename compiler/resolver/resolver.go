@@ -9,10 +9,10 @@ import (
 //type Resolver3 func(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool)
 
 type Resolver interface {
-	Supports(NameParam) bool
-	Name(NameParam) string
+	//Supports(NameParam) bool
+	Name(NameParam) (string, bool)
 	//ApplySchema(ApplySchemaParam)
-	Schema(NameParam) *base.SchemaProxy
+	Schema(NameParam) (*base.SchemaProxy, bool)
 }
 
 type NameParam struct {

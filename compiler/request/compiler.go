@@ -81,7 +81,7 @@ func (receiver *Compiler) ToOpenApi(document *v3.Document, res resolver.Resolver
 
 	for _, d := range receiver.Request.Decoders() {
 
-		dec := decoder.NewStruct(d, receiver.Roots, receiver.Parameter)
+		dec := decoder.NewStruct(d, receiver.Roots /*, receiver.Parameter*/)
 		dec.ToOpenApi(document, operation, res)
 
 	}

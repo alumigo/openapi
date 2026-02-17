@@ -46,15 +46,17 @@ import (
 //}
 
 type Kind struct {
-	Kind reflect.Kind
+	kind reflect.Kind
 }
 
 func NewKind(kind reflect.Kind) Kind {
 
-	return Kind{Kind: kind}
+	return Kind{
+		kind: kind,
+	}
 }
 
 func (b Kind) Supports(rt NameParam) bool {
 
-	return rt.Schema.Type().Kind() == b.Kind
+	return rt.Schema.Type().Kind() == b.kind
 }

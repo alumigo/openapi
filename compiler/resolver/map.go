@@ -35,45 +35,61 @@ func NewMap() *Map {
 	}
 }
 
-func (this *Map) Name(param NameParam) string {
+func (this *Map) Name(param NameParam) (string, bool) {
+
+	ok := this.Supports(param)
+	if !ok {
+		return "", false
+	}
 
 	key := param
-	key.Schema = param.Schema.(*node.Map).Key()
+	key.Schema = param.Schema.(node.MapNode).Key()
 
 	value := param
-	value.Schema = param.Schema.(*node.Map).Element()
+	value.Schema = param.Schema.(node.MapNode).Element()
 
-	return fmt.Sprintf("mapOf.%s.%s",
-		param.Resolver.Name(key),
-		param.Resolver.Name(value),
-	)
-}
-
-func (this *Map) ApplySchema(param ApplySchemaParam) {
-
-	schema := param.Schema.Schema()
-	if schema == nil {
-		return
+	keyName, ok := param.Resolver.Name(key)
+	if !ok {
+		return "", false
+	}
+	valueName, ok := param.Resolver.Name(value)
+	if !ok {
+		return "", false
 	}
 
-	schema.Type = []string{"object"}
-
-	value := param
-	value.NameParam.Schema = param.NameParam.Schema.(*node.Map).Element()
-
-	schema.AdditionalProperties = &base.DynamicValue[*base.SchemaProxy, bool]{
-		A: base.CreateSchemaProxy(&base.Schema{
-			// TODO FIX ITEM TYPE
-			Type: []string{param.Resolver.Name(value.NameParam)},
-		}),
-		//B: base.CreateSchemaProxy(&base.Bindable{
-		//	// TODO FIX ITEM TYPE
-		//	Type: []string{"string"},
-		//}),
-	}
+	return fmt.Sprintf("mapOf.%s.%s", keyName, valueName), true
 }
 
-func (this *Map) Schema(param NameParam) *base.SchemaProxy {
+//func (this *Map) ApplySchema(param ApplySchemaParam) {
+//
+//	schema := param.Schema.Schema()
+//	if schema == nil {
+//		return
+//	}
+//
+//	schema.Type = []string{"object"}
+//
+//	value := param
+//	value.NameParam.Schema = param.NameParam.Schema.(*node.Map).Element()
+//
+//	schema.AdditionalProperties = &base.DynamicValue[*base.SchemaProxy, bool]{
+//		A: base.CreateSchemaProxy(&base.Schema{
+//			// TODO FIX ITEM TYPE
+//			Type: []string{param.Resolver.Name(value.NameParam)},
+//		}),
+//		//B: base.CreateSchemaProxy(&base.Bindable{
+//		//	// TODO FIX ITEM TYPE
+//		//	Type: []string{"string"},
+//		//}),
+//	}
+//}
+
+func (this *Map) Schema(param NameParam) (*base.SchemaProxy, bool) {
+
+	name, ok := this.Name(param)
+	if !ok {
+		return nil, false
+	}
 
 	result := base.CreateSchemaProxy(&base.Schema{})
 	schema := result.Schema()
@@ -81,12 +97,12 @@ func (this *Map) Schema(param NameParam) *base.SchemaProxy {
 	schema.Type = []string{"object"}
 
 	value := param
-	value.Schema = param.Schema.(*node.Map).Element()
+	value.Schema = param.Schema.(node.MapNode).Element()
 
 	schema.AdditionalProperties = &base.DynamicValue[*base.SchemaProxy, bool]{
 		A: base.CreateSchemaProxy(&base.Schema{
 			// TODO FIX ITEM TYPE
-			Type: []string{param.Resolver.Name(param)},
+			Type: []string{name},
 		}),
 		//B: base.CreateSchemaProxy(&base.Bindable{
 		//	// TODO FIX ITEM TYPE
@@ -94,5 +110,5 @@ func (this *Map) Schema(param NameParam) *base.SchemaProxy {
 		//}),
 	}
 
-	return result
+	return result, true
 }

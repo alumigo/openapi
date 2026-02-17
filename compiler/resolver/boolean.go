@@ -24,25 +24,30 @@ func NewBoolean() *Boolean {
 	}
 }
 
-func (this *Boolean) Name(_ NameParam) string {
+func (this *Boolean) Name(param NameParam) (string, bool) {
 
-	return "boolean"
+	return "boolean", this.Supports(param)
 }
 
-func (this *Boolean) ApplySchema(param ApplySchemaParam) {
+//func (this *Boolean) ApplySchema(param ApplySchemaParam) {
+//
+//	schema := param.Schema.Schema()
+//	if schema == nil {
+//		return
+//	}
+//
+//	schema.Type = []string{this.Name(param.NameParam)}
+//}
 
-	schema := param.Schema.Schema()
-	if schema == nil {
-		return
+func (this *Boolean) Schema(param NameParam) (*base.SchemaProxy, bool) {
+
+	name, ok := this.Name(param)
+	if !ok {
+		return nil, false
 	}
-
-	schema.Type = []string{this.Name(param.NameParam)}
-}
-
-func (this *Boolean) Schema(param NameParam) *base.SchemaProxy {
 
 	result := base.CreateSchemaProxy(&base.Schema{})
 
-	result.Schema().Type = []string{this.Name(param)}
-	return result
+	result.Schema().Type = []string{name}
+	return result, true
 }

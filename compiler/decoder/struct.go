@@ -19,9 +19,9 @@ import (
 //}
 
 type Struct struct {
-	DecoderT  decoder.Decoder
-	Roots     []string
-	Parameter resolver.Parameter
+	DecoderT decoder.Decoder
+	Roots    []string
+	//Parameter resolver.Parameter
 	//ReflectionDecoder[Target]
 	//Resolvers []openapi_reflection_resolver.Resolver
 }
@@ -29,14 +29,14 @@ type Struct struct {
 func NewStruct(
 	Decoder decoder.Decoder,
 	Roots []string,
-	Parameter resolver.Parameter,
+	// Parameter resolver.Parameter,
 	// Resolvers []openapi_reflection_resolver.Resolver,
 ) *Struct {
 
 	return &Struct{
-		DecoderT:  Decoder,
-		Roots:     Roots,
-		Parameter: Parameter,
+		DecoderT: Decoder,
+		Roots:    Roots,
+		//Parameter: Parameter,
 		//Resolvers:         Resolvers,
 		//OpenApiDecoder:    schema.NewReflection(DecoderT.Bindable(), DecoderT.Source()),
 		//OpenApiDecoder: openapi_schema.NewReflection(DecoderT.Bindable(), component.BodyT),
@@ -70,7 +70,7 @@ func (this *Struct) toOpenApiParam(Type component.Component, document *v3.Docume
 		return
 	}
 
-	openApiSchema := resolver.NewSchema( /*shema.Schema(), res, this.Roots, */ this.Parameter /*, document*/)
+	//openApiSchema := resolver.NewSchema( /*shema.Schema(), res, this.Roots, */ /*this.Parameter*/ /*, document*/ )
 
 	om := orderedmap.New[string, *base.SchemaProxy]()
 
@@ -83,12 +83,20 @@ func (this *Struct) toOpenApiParam(Type component.Component, document *v3.Docume
 
 	if ok {
 
-		openApiSchema.Properties(om, res, resolver.NameParam{
+		param := resolver.NameParam{
 			Schema:   shema.Schema(),
 			Document: document,
 			Root:     this.Roots,
 			Resolver: res,
-		}, Str /*field.ToNode()*/)
+		}
+
+		resolver.Properties(Str, param, om)
+		//openApiSchema.Properties(om, res, resolver.NameParam{
+		//	Schema:   shema.Schema(),
+		//	Document: document,
+		//	Root:     this.Roots,
+		//	Resolver: res,
+		//}, Str /*field.ToNode()*/)
 
 		for k, value := range om.FromNewest() {
 
@@ -124,8 +132,8 @@ func (this *Struct) toOpenApiBody(document *v3.Document, operation *v3.Operation
 		return
 	}
 
-	openApiSchema := resolver.NewSchema( /*shema.Schema(), res, this.Roots, */ this.Parameter /*, document*/)
-	_ = openApiSchema
+	//openApiSchema := resolver.NewSchema( /*shema.Schema(), res, this.Roots, */ /*this.Parameter*/ /*, document*/ )
+	//_ = openApiSchema
 	contentTypes := this.DecoderT.ContentTypes()
 
 	for _, decoderContentType := range contentTypes {
@@ -142,12 +150,16 @@ func (this *Struct) toOpenApiBody(document *v3.Document, operation *v3.Operation
 		SC := shema.Schema().ConcreteNode()
 		_ = SC
 
-		mediaType.Schema = openApiSchema.Schema(resolver.NameParam{
+		result, ok := res.Schema(resolver.NameParam{
 			Schema:   SC,
 			Document: document,
 			Root:     this.Roots,
 			Resolver: res,
 		})
+
+		if ok {
+			mediaType.Schema = result
+		}
 
 		//componentSchema, ok := document.Components.Schemas.Get(name)
 		//if !ok {

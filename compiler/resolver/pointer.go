@@ -24,7 +24,12 @@ func NewPointer() *Pointer {
 	}
 }
 
-func (this *Pointer) Name(param NameParam) string {
+func (this *Pointer) Name(param NameParam) (string, bool) {
+
+	ok := this.Supports(param)
+	if !ok {
+		return "", false
+	}
 
 	element := param.Schema.(node.ElementNode).Element()
 	clone := param
@@ -34,18 +39,23 @@ func (this *Pointer) Name(param NameParam) string {
 
 }
 
-func (this *Pointer) ApplySchema(param ApplySchemaParam) {
+//func (this *Pointer) ApplySchema(param ApplySchemaParam) {
+//
+//	//element := param.NameParam.Schema.(node.ElementNode).Element()
+//	//paramClone := param.NameParam
+//	//paramClone.Schema = element
+//	//
+//	//return param.Resolver.Name(clone)
+//	//
+//	//schema.Type = []string{this.Name(param.NameParam)}
+//}
 
-	//element := param.NameParam.Schema.(node.ElementNode).Element()
-	//paramClone := param.NameParam
-	//paramClone.Schema = element
-	//
-	//return param.Resolver.Name(clone)
-	//
-	//schema.Type = []string{this.Name(param.NameParam)}
-}
+func (this *Pointer) Schema(param NameParam) (*base.SchemaProxy, bool) {
 
-func (this *Pointer) Schema(param NameParam) *base.SchemaProxy {
+	ok := this.Supports(param)
+	if !ok {
+		return nil, false
+	}
 
 	element := param.Schema.(node.ElementNode).Element()
 	clone := param

@@ -24,42 +24,55 @@ func NewSlice2() *Slice2 {
 	}
 }
 
-func (this *Slice2) Name(param NameParam) string {
+func (this *Slice2) Name(param NameParam) (string, bool) {
 
-	value := param
-	value.Schema = param.Schema.(*node.Slice).Element()
+	if !this.Supports(param) {
+		return "", false
+	}
+	//value := param
+	//value.Schema = param.Schema.(*node.Slice).Element()
 
-	return "array"
+	return "array", true
 	//return fmt.Sprintf("arrayOf.%s",
 	//	param.Resolver.Name(value),
 	//)
 }
 
-func (this *Slice2) ApplySchema(param ApplySchemaParam) {
+//func (this *Slice2) ApplySchema(param ApplySchemaParam) {
+//
+//	schema := param.Schema.Schema()
+//	if schema == nil {
+//		return
+//	}
+//
+//	schema.Type = []string{this.Name(param.NameParam)}
+//}
 
-	schema := param.Schema.Schema()
-	if schema == nil {
-		return
+func (this *Slice2) Schema(param NameParam) (*base.SchemaProxy, bool) {
+
+	name, ok := this.Name(param)
+	if !ok {
+		return nil, false
 	}
-
-	schema.Type = []string{this.Name(param.NameParam)}
-}
-
-func (this *Slice2) Schema(param NameParam) *base.SchemaProxy {
 
 	result := base.CreateSchemaProxy(&base.Schema{})
 	Ss := result.Schema()
 
-	Ss.Type = []string{this.Name(param)}
+	Ss.Type = []string{name}
 
 	param2 := param
-	param2.Schema = param2.Schema.(*node.Slice).Element()
-	s := NewSchema(Parameter{})
-	S := s.Schema(param2)
+	param2.Schema = param2.Schema.(node.ElementNode).Element()
+
+	// TODO MOVE TO RESOLVER
+	//s := NewSchema()
+	S, ok := param.Resolver.Schema(param2)
+	if !ok {
+		return nil, false
+	}
 
 	Ss.Items = &base.DynamicValue[*base.SchemaProxy, bool]{
 		A: S,
 	}
 
-	return result
+	return result, true
 }

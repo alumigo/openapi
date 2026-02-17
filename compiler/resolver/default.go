@@ -20,6 +20,7 @@ package resolver
 func Default2(fileFormat string) Resolver {
 
 	return Resolvers2{
+		NewTime(),
 		NewPointer(),
 		NewArray(),
 		NewBoolean(),
@@ -29,8 +30,8 @@ func Default2(fileFormat string) Resolver {
 		NewString2(),
 		NewMap(),
 		NewSlice2(),
-		NewTime2(),
-		NewStruct2(),
+		//NewStruct(),
 		NewFile(fileFormat),
+		NewSchema(),
 	}
 }

@@ -45,7 +45,7 @@ func (this *Struct) ToOpenApi(param Parameter) {
 			return
 		}
 
-		sc := resolver.NewSchema(resolver.Parameter{})
+		//sc := resolver.NewSchema( /*resolver.Parameter{}*/ )
 
 		if param.Response.Content == nil {
 			param.Response.Content = orderedmap.New[string, *v3.MediaType]()
@@ -58,12 +58,17 @@ func (this *Struct) ToOpenApi(param Parameter) {
 			param.Response.Content.Set(mime, mediaType)
 		}
 
-		mediaType.Schema = sc.Schema(resolver.NameParam{
+		schema, ok := param.Resolver.Schema(resolver.NameParam{
 			Schema:   Schema.Schema(), /*.ConcreteNode()*/
 			Document: param.Document,
 			Root:     param.Roots,
 			Resolver: param.Resolver,
 		})
+		if !ok {
+			continue
+		}
+
+		mediaType.Schema = schema
 
 	}
 

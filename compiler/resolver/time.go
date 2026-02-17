@@ -28,36 +28,46 @@ var timeReflect = reflect.TypeOf(time.Time{})
 //
 //}
 
-type Time2 struct {
+type Time struct {
 }
 
-func NewTime2() *Time2 {
+func NewTime() *Time {
 
-	return &Time2{}
+	return &Time{}
 }
 
-func (this *Time2) Supports(rt NameParam) (ok bool) {
+func (this *Time) Supports(rt NameParam) (ok bool) {
 
 	return rt.Schema.Type() == timeReflect
 }
 
-func (this *Time2) Name(param NameParam) string {
+func (this *Time) Name(param NameParam) (string, bool) {
 
-	return param.Schema.Type().Kind().String()
-}
+	if !this.Supports(param) {
 
-func (this *Time2) ApplySchema(param ApplySchemaParam) {
-
-	schema := param.Schema.Schema()
-	if schema == nil {
-		return
+		return "", false
 	}
 
-	schema.Type = []string{"number"}
-	schema.Format = floatFormat[param.NameParam.Schema.Type().Kind()]
+	return param.Schema.Type().Kind().String(), true
 }
 
-func (this *Time2) Schema(param NameParam) *base.SchemaProxy {
+//func (this *Time) ApplySchema(param ApplySchemaParam) {
+//
+//	schema := param.Schema.Schema()
+//	if schema == nil {
+//		return
+//	}
+//
+//	schema.Type = []string{"number"}
+//	schema.Format = floatFormat[param.NameParam.Schema.Type().Kind()]
+//}
+
+func (this *Time) Schema(param NameParam) (*base.SchemaProxy, bool) {
+
+	if !this.Supports(param) {
+
+		return nil, false
+	}
 
 	result := base.CreateSchemaProxy(&base.Schema{})
 	schema := result.Schema()
@@ -65,5 +75,5 @@ func (this *Time2) Schema(param NameParam) *base.SchemaProxy {
 	schema.Type = []string{"string"}
 	schema.Format = "date-time"
 
-	return result
+	return result, true
 }

@@ -23,27 +23,32 @@ func NewInterface() *Interface {
 	}
 }
 
-func (this *Interface) Name(param NameParam) string {
+func (this *Interface) Name(param NameParam) (string, bool) {
 
-	return "object"
+	return "object", this.Supports(param)
 }
 
-func (this *Interface) ApplySchema(param ApplySchemaParam) {
+//func (this *Interface) ApplySchema(param ApplySchemaParam) {
+//
+//	schema := param.Schema.Schema()
+//	if schema == nil {
+//		return
+//	}
+//
+//	schema.Type = []string{this.Name(param.NameParam)}
+//}
 
-	schema := param.Schema.Schema()
-	if schema == nil {
-		return
+func (this *Interface) Schema(param NameParam) (*base.SchemaProxy, bool) {
+
+	name, ok := this.Name(param)
+	if !ok {
+		return nil, false
 	}
-
-	schema.Type = []string{this.Name(param.NameParam)}
-}
-
-func (this *Interface) Schema(param NameParam) *base.SchemaProxy {
 
 	result := base.CreateSchemaProxy(&base.Schema{})
 	schema := result.Schema()
 
-	schema.Type = []string{this.Name(param)}
+	schema.Type = []string{name}
 
-	return result
+	return result, true
 }

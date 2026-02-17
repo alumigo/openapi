@@ -30,31 +30,45 @@ func NewArray() *Array {
 	}
 }
 
-func (this *Array) Name(param NameParam) string {
+func (this *Array) Name(param NameParam) (string, bool) {
 
-	value := param
-	value.Schema = param.Schema.(*node.Array).Element()
-
-	return fmt.Sprintf("arrayOf.%s.%d",
-		param.Resolver.Name(value),
-		param.Schema.(*node.Array).Type().Len(),
-	)
-}
-
-func (this *Array) ApplySchema(param ApplySchemaParam) {
-
-	schema := param.Schema.Schema()
-	if schema == nil {
-		return
+	ok := this.Supports(param)
+	if !ok {
+		return "", false
 	}
 
-	schema.Type = []string{this.Name(param.NameParam)}
+	value := param
+	value.Schema = param.Schema.(node.ElementNode).Element()
+
+	valueName, ok := param.Resolver.Name(value)
+	if !ok {
+		return "", false
+	}
+
+	length := param.Schema.(node.ElementNode).Type().Len()
+
+	return fmt.Sprintf("arrayOf.%s.%d", valueName, length), true
 }
 
-func (this *Array) Schema(param NameParam) *base.SchemaProxy {
+//func (this *Array) ApplySchema(param ApplySchemaParam) {
+//
+//	schema := param.Schema.Schema()
+//	if schema == nil {
+//		return
+//	}
+//
+//	schema.Type = []string{this.Name(param.NameParam)}
+//}
+
+func (this *Array) Schema(param NameParam) (*base.SchemaProxy, bool) {
+
+	name, ok := this.Name(param)
+	if !ok {
+		return nil, false
+	}
 
 	result := base.CreateSchemaProxy(&base.Schema{})
 
-	result.Schema().Type = []string{this.Name(param)}
-	return result
+	result.Schema().Type = []string{name}
+	return result, true
 }

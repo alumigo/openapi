@@ -21,30 +21,30 @@ import (
 
 type Resolvers2 []Resolver
 
-func (receiver Resolvers2) Supports(rt NameParam) bool {
+//func (receiver Resolvers2) Supports(rt NameParam) bool {
+//
+//	for _, fn := range receiver {
+//
+//		if fn.Supports(rt) {
+//
+//			return true
+//		}
+//	}
+//
+//	return false
+//}
+
+func (receiver Resolvers2) Name(param NameParam) (name string, ok bool) {
 
 	for _, fn := range receiver {
 
-		if fn.Supports(rt) {
-
-			return true
+		name, ok = fn.Name(param)
+		if ok {
+			return
 		}
 	}
 
-	return false
-}
-
-func (receiver Resolvers2) Name(param NameParam) string {
-
-	for _, fn := range receiver {
-
-		if fn.Supports(param) {
-
-			return fn.Name(param)
-		}
-	}
-
-	return ""
+	return "", false
 }
 
 //func (receiver Resolvers2) ApplySchema(param ApplySchemaParam) {
@@ -59,17 +59,17 @@ func (receiver Resolvers2) Name(param NameParam) string {
 //
 //}
 
-func (receiver Resolvers2) Schema(param NameParam) *base.SchemaProxy {
+func (receiver Resolvers2) Schema(param NameParam) (name *base.SchemaProxy, ok bool) {
 
 	for _, fn := range receiver {
 
-		if fn.Supports(param) {
-
-			return fn.Schema(param)
+		name, ok = fn.Schema(param)
+		if ok {
+			return
 		}
 	}
 
-	return nil
+	return nil, false
 }
 
 //func (receiver Resolvers2) Resolve(t reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {

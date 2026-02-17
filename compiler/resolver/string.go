@@ -23,26 +23,31 @@ func NewString2() *String2 {
 	}
 }
 
-func (this *String2) Name(param NameParam) string {
+func (this *String2) Name(param NameParam) (string, bool) {
 
-	return "string"
+	return "string", this.Supports(param)
 }
 
-func (this *String2) ApplySchema(param ApplySchemaParam) {
+//func (this *String2) ApplySchema(param ApplySchemaParam) {
+//
+//	schema := param.Schema.Schema()
+//	if schema == nil {
+//		return
+//	}
+//
+//	schema.Type = []string{this.Name(param.NameParam)}
+//}
 
-	schema := param.Schema.Schema()
-	if schema == nil {
-		return
+func (this *String2) Schema(param NameParam) (*base.SchemaProxy, bool) {
+
+	name, ok := this.Name(param)
+	if !ok {
+		return nil, false
 	}
-
-	schema.Type = []string{this.Name(param.NameParam)}
-}
-
-func (this *String2) Schema(param NameParam) *base.SchemaProxy {
 
 	result := base.CreateSchemaProxy(&base.Schema{})
 	schema := result.Schema()
-	schema.Type = []string{this.Name(param)}
+	schema.Type = []string{name}
 
-	return result
+	return result, true
 }

@@ -39,35 +39,41 @@ func NewFloat() *Float {
 	return &Float{}
 }
 
-func (this *Float) Supports(rt NameParam) (ok bool) {
+//func (this *Float) Supports(rt NameParam) (ok bool) {
+//
+//	_, ok = floatFormat[rt.Schema.Type().Kind()]
+//	return
+//}
 
-	_, ok = floatFormat[rt.Schema.Type().Kind()]
-	return
+func (this *Float) Name(param NameParam) (string, bool) {
+
+	name, ok := floatFormat[param.Schema.Type().Kind()]
+	return name, ok
 }
 
-func (this *Float) Name(param NameParam) string {
+//func (this *Float) ApplySchema(param ApplySchemaParam) {
+//
+//	schema := param.Schema.Schema()
+//	if schema == nil {
+//		return
+//	}
+//
+//	schema.Type = []string{"number"}
+//	schema.Format = floatFormat[param.NameParam.Schema.Type().Kind()]
+//}
 
-	return param.Schema.Type().Kind().String()
-}
+func (this *Float) Schema(param NameParam) (*base.SchemaProxy, bool) {
 
-func (this *Float) ApplySchema(param ApplySchemaParam) {
-
-	schema := param.Schema.Schema()
-	if schema == nil {
-		return
+	name, ok := this.Name(param)
+	if !ok {
+		return nil, false
 	}
-
-	schema.Type = []string{"number"}
-	schema.Format = floatFormat[param.NameParam.Schema.Type().Kind()]
-}
-
-func (this *Float) Schema(param NameParam) *base.SchemaProxy {
 
 	result := base.CreateSchemaProxy(&base.Schema{})
 	schema := result.Schema()
 
 	schema.Type = []string{"number"}
-	schema.Format = floatFormat[param.Schema.Type().Kind()]
+	schema.Format = name
 
-	return result
+	return result, true
 }

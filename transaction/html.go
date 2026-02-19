@@ -6,6 +6,7 @@ import (
 	"html/template"
 	"net/http"
 
+	"github.com/IBM/fp-go/function"
 	"github.com/aeralia/factory/factory"
 	"github.com/aeralia/http_server/encoder"
 	"github.com/aeralia/http_server/request"
@@ -40,7 +41,7 @@ func HtmlOpt(opt HtmlOptions) (transaction.Transaction, error) {
 	}
 
 	return /*transaction.NewToAny[struct{}, []byte](*/ transaction.NewTransaction[struct{}, []byte](
-		request.NewRequest(http.MethodGet, opt.PathApi, factory.NewEmpty(), nil),
+		request.NewRequest(http.MethodGet, opt.PathApi, function.Constant[struct{}](struct{}{}), nil),
 		response.NewStdParam(200,
 			factory.NewStatic(buffer.Bytes()),
 			encoder.EncodersT[[]byte]{

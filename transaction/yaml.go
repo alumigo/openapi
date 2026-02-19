@@ -3,6 +3,7 @@ package transaction
 import (
 	"net/http"
 
+	function2 "github.com/IBM/fp-go/function"
 	"github.com/aeralia/factory/factory"
 	"github.com/aeralia/function/function"
 	"github.com/aeralia/http_server/encoder"
@@ -19,7 +20,7 @@ func Yaml(path string, https *openapi.Openapi) transaction.Transaction {
 		request.NewRequest[struct{}](
 			http.MethodGet,
 			path,
-			factory.NewEmpty(),
+			function2.Constant[struct{}](struct{}{}),
 			nil,
 		),
 		response.NewStdParam[[]byte](

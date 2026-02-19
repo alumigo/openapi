@@ -4,7 +4,6 @@ import (
 	"net/http"
 
 	function2 "github.com/IBM/fp-go/function"
-	"github.com/aeralia/factory/factory"
 	"github.com/aeralia/function/function"
 	"github.com/aeralia/http_server/encoder"
 	"github.com/aeralia/http_server/request"
@@ -25,7 +24,7 @@ func Yaml(path string, https *openapi.Openapi) transaction.Transaction {
 		),
 		response.NewStdParam[[]byte](
 			200,
-			factory.NewStatic[[]byte](function.OrPanic(https.Render())),
+			function2.Constant[[]byte](function.OrPanic(https.Render())),
 			encoder.EncodersT[[]byte]{
 				encoder.NewString[[]byte]([]contenttype.MediaType{
 					contenttype.NewMediaType("application/yaml; charset=utf-8"),

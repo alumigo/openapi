@@ -11,6 +11,7 @@ import (
 	"github.com/aeralia/http_server/request"
 	"github.com/aeralia/http_server/response"
 	"github.com/aeralia/http_server/transaction"
+	"github.com/aeralia/http_server/transaction/handler"
 	"github.com/elnormous/contenttype"
 )
 
@@ -39,17 +40,14 @@ func HtmlOpt(opt HtmlOptions) (transaction.Transaction, error) {
 		return nil, err
 	}
 
-	return /*transaction.NewToAny[struct{}, []byte](*/ transaction.NewTransaction[struct{}, []byte](
-		request.NewRequest(http.MethodGet, opt.PathApi, function.Constant[struct{}](struct{}{}), nil),
+	return transaction.NewTransaction[struct{}, []byte](
+		request.NewRequest(http.MethodGet, opt.PathApi, function.Constant[struct{}](struct{}{})),
 		response.NewStdParam(200,
 			function.Constant(buffer.Bytes()),
-			encoder.EncodersT[[]byte]{
-				encoder.NewString[[]byte]([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),
-			}, /*,
-			nil*/),
-		nil,
-		//handler.Passthru,
-	), /*)*/ nil
+			encoder.NewString[[]byte]([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),
+		),
+		handler.Noop[struct{}, []byte],
+	), nil
 }
 
 func Html(title string, pathApi string, path string, template string) (transaction.Transaction, error) {

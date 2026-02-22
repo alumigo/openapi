@@ -56,7 +56,7 @@ func (this *Struct) Schema(param NameParam) (*base.SchemaProxy, bool) {
 		return nil, false
 	}
 
-	s := NewSchema( /*Parameter{}*/)
+	s := NewSchema( /*Parameter{}*/ )
 	return s.Schema(param)
 
 	//result := base.CreateSchemaProxy(&base.Schema{})

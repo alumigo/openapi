@@ -9,37 +9,26 @@ import (
 	"github.com/aeralia/http_server/request"
 	"github.com/aeralia/http_server/response"
 	"github.com/aeralia/http_server/transaction"
+	"github.com/aeralia/http_server/transaction/handler"
 	"github.com/aeralia/openapi/compiler/openapi"
 	"github.com/elnormous/contenttype"
 )
 
 func Json(path string, https *openapi.Openapi) transaction.Transaction /*T[any, any]*/ {
 
-	return /*transaction.NewToAny[struct{}, []byte](*/ transaction.NewTransaction[struct{}, []byte](
+	return transaction.NewTransaction[struct{}, []byte](
 		request.NewRequest[struct{}](
 			http.MethodGet,
 			path,
 			function2.Constant[struct{}](struct{}{}),
-			nil,
 		),
 		response.NewStdParam[[]byte](
 			200,
 			function2.Constant[[]byte](function.OrPanic(https.RenderJSON("\t"))),
-			encoder.EncodersT[[]byte]{
-				encoder.NewString[[]byte]([]contenttype.MediaType{
-					contenttype.NewMediaType("application/json; charset=utf-8"),
-				}),
-			},
-			//[]error{
-			//	&url.ErrorT{},
-			//},
+			encoder.NewString[[]byte]([]contenttype.MediaType{
+				contenttype.NewMediaType("application/json; charset=utf-8"),
+			}),
 		),
-		nil,
-		//handler.Passthru,
-		//handler.Handlers([]handler.HandlerT[struct{}, []byte]{
-		//	func(ctx context.Context, req struct{}, res []byte) ([]byte, error) {
-		//		return https.RenderJSON("\t")
-		//	},
-		//}),
-	) /*)*/
+		handler.Noop[struct{}, []byte],
+	)
 }

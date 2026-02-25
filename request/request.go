@@ -1,6 +1,6 @@
 package request
 
-type Request interface {
+type OpenapiRequest interface {
 	Tags() []string
 	Summary() string
 	Description() string

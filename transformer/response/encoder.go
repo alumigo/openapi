@@ -1,0 +1,36 @@
+package response
+
+import (
+	"strconv"
+
+	"github.com/aeralia/openapi/transformer/encoder"
+	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
+)
+
+func Encoder(param Parameter) error {
+
+	status := strconv.Itoa(param.Response.Status())
+	res, ok := param.Operation.Responses.Codes.Get(status)
+	if !ok {
+		res = &v3.Response{}
+		param.Operation.Responses.Codes.Set(status, res)
+	}
+
+	for _, value := range param.Response.Encoders() {
+
+		err := param.TransformerEncoder(encoder.EncoderParam{
+			Encoder:           value,
+			Roots:             param.Roots,
+			Document:          param.Document,
+			Operation:         param.Operation,
+			TransformerSchema: param.TransformerType,
+			Response:          res,
+		})
+		if err != nil {
+			return err
+		}
+
+	}
+
+	return nil
+}

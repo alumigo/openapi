@@ -10,11 +10,10 @@ import (
 	"github.com/aeralia/http_server/response"
 	"github.com/aeralia/http_server/transaction"
 	"github.com/aeralia/http_server/transaction/handler"
-	"github.com/aeralia/openapi/compiler/openapi"
 	"github.com/elnormous/contenttype"
 )
 
-func Yaml(path string, https *openapi.Openapi) transaction.Transaction {
+func Yaml(path string, https *Openapi) transaction.Transaction {
 
 	return /*transaction.NewToAny[struct{}, []byte](*/ transaction.NewTransaction[struct{}, []byte](
 		request.NewRequest[struct{}](

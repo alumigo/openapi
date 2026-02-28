@@ -13,5 +13,5 @@ type DecoderParam struct {
 	Roots           []string
 	Document        *v3.Document
 	Operation       *v3.Operation
-	TransformerType schema.Resolver
+	TransformerType []schema.Schema
 }

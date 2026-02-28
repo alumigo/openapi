@@ -2,25 +2,28 @@ package schema
 
 import (
 	"reflect"
+	"slices"
 
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
 //
-//func Boolean(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
+//func Boolean(p reflect.Type, sp *base.SchemaProxyRef) (*base.SchemaProxyRef, bool) {
 //
-//	return Kind(p, sp, "boolean", reflect.Bool)
+//	return ComposeTypeKind(p, sp, "boolean", reflect.Bool)
 //
 //}
 
 type Boolean struct {
-	Kind
+	ComposeTypeKind
 }
 
 func NewBoolean() *Boolean {
 
 	return &Boolean{
-		Kind: NewKind(reflect.Bool),
+		ComposeTypeKind: ComposeTypeKind{
+			kind: reflect.Bool,
+		},
 	}
 }
 
@@ -31,7 +34,7 @@ func (this *Boolean) Name(param NameParam) (string, bool) {
 
 //func (this *Boolean) ApplySchema(param ApplySchemaParam) {
 //
-//	schema := param.Schema.Schema()
+//	schema := param.Struct.Struct()
 //	if schema == nil {
 //		return
 //	}
@@ -39,15 +42,19 @@ func (this *Boolean) Name(param NameParam) (string, bool) {
 //	schema.Type = []string{this.Name(param.NameParam)}
 //}
 
-func (this *Boolean) Schema(param NameParam) (*base.SchemaProxy, bool) {
+func (this *Boolean) Schema(param NameParam, result *base.SchemaProxy) (*base.SchemaProxy, bool) {
 
-	name, ok := this.Name(param)
+	ok := this.Supports(param)
 	if !ok {
 		return nil, false
 	}
 
-	result := base.CreateSchemaProxy(&base.Schema{})
+	result = UtilNotNilSchema(result)
+	schema := result.Schema()
 
-	result.Schema().Type = []string{name}
+	Type := "boolean"
+	if !slices.Contains(schema.Type, Type) {
+		schema.Type = append(schema.Type, Type)
+	}
 	return result, true
 }

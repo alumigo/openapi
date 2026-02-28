@@ -3,6 +3,7 @@ package schema
 import (
 	"mime/multipart"
 	"reflect"
+	"slices"
 
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
@@ -26,7 +27,7 @@ var fileTypes = map[reflect.Type]struct{}{
 //
 //func File(format string) Resolver3 {
 //
-//	return func(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
+//	return func(p reflect.Type, sp *base.SchemaProxyRef) (*base.SchemaProxyRef, bool) {
 //
 //		_, ok := fileTypes[p]
 //		if !ok {
@@ -83,7 +84,7 @@ func (this *File) Name(param NameParam) (string, bool) {
 
 //func (this *File) ApplySchema(rt ApplySchemaParam) {
 //
-//	schema := rt.Schema.Schema()
+//	schema := rt.Struct.Struct()
 //	if schema == nil {
 //		return
 //	}
@@ -102,7 +103,10 @@ func (this *File) Schema(param NameParam) (*base.SchemaProxy, bool) {
 	result := base.CreateSchemaProxy(&base.Schema{})
 	schema := result.Schema()
 
-	schema.Type = []string{"string"}
+	Type := "string"
+	if !slices.Contains(schema.Type, Type) {
+		schema.Type = append(schema.Type, Type)
+	}
 	schema.Format = this.Format
 	return result, true
 }

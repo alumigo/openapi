@@ -44,7 +44,7 @@ package response
 ////	return receiver.description
 ////}
 //
-//func (this *Std[TransformerSchema]) ToOpenApi(document *v3.Document, opt *v3.Operation, resolver resolver.Resolver) {
+//func (this *Std[TransformerSchema]) ToOpenApi(document *v3.Document, opt *v3.Operation, resolver resolver.Schema) {
 //
 //	status := strconv.Itoa(this.Status())
 //	res, ok := opt.Responses.Codes.Get(status)
@@ -67,7 +67,7 @@ package response
 //			Document: document,
 //			Response: res,
 //			TransformerEncoder:  value,
-//			Resolver: resolver,
+//			Schema: resolver,
 //			Roots:    this.Roots,
 //		})
 //	}

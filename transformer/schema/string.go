@@ -2,36 +2,44 @@ package schema
 
 import (
 	"reflect"
+	"slices"
 
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
 type String struct {
-	Kind
+	ComposeTypeKind
 }
 
 func NewString() *String {
 
-	return &String{
-		Kind: NewKind(reflect.String),
+	result := &String{}
+	result.ComposeTypeKind = ComposeTypeKind{
+		kind: reflect.String,
+		//schema: result,
 	}
+	return result
 }
 
-func (this *String) Name(param NameParam) (string, bool) {
+//func (this *String) Name(param NameParam) (string, bool) {
+//
+//	return "string", this.Supports(param)
+//}
 
-	return "string", this.Supports(param)
-}
+func (this *String) Schema(param NameParam, result *base.SchemaProxy) (*base.SchemaProxy, bool) {
 
-func (this *String) Schema(param NameParam) (*base.SchemaProxy, bool) {
-
-	name, ok := this.Name(param)
+	ok := this.Supports(param)
 	if !ok {
 		return nil, false
 	}
 
-	result := base.CreateSchemaProxy(&base.Schema{})
+	result = UtilNotNilSchema(result)
 	schema := result.Schema()
-	schema.Type = []string{name}
+
+	Type := "string"
+	if !slices.Contains(schema.Type, Type) {
+		schema.Type = append(schema.Type, Type)
+	}
 
 	return result, true
 }

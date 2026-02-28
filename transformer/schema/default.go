@@ -17,9 +17,10 @@ package schema
 //	}
 //}
 
-func Default2(fileFormat string) Resolver {
+func Default2(fileFormat string) []Schema {
 
-	return Resolvers{
+	return []Schema{
+		NewStructDescription(),
 		NewTime(),
 		NewPointer(),
 		NewArray(),
@@ -31,7 +32,8 @@ func Default2(fileFormat string) Resolver {
 		NewMap(),
 		NewSlice(),
 		//NewStruct(),
-		NewFile(fileFormat),
-		NewSchema(),
+		//NewFile(fileFormat),
+		NewStruct(),
+		NewStructDescription(),
 	}
 }

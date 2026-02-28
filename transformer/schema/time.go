@@ -2,6 +2,7 @@ package schema
 
 import (
 	"reflect"
+	"slices"
 	"time"
 
 	"github.com/pb33f/libopenapi/datamodel/high/base"
@@ -9,7 +10,7 @@ import (
 
 var timeReflect = reflect.TypeOf(time.Time{})
 
-//func Time(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
+//func Time(p reflect.Type, sp *base.SchemaProxyRef) (*base.SchemaProxyRef, bool) {
 //
 //	if p != timeReflect {
 //		return nil, false
@@ -36,44 +37,36 @@ func NewTime() *Time {
 	return &Time{}
 }
 
-func (this *Time) Supports(rt NameParam) (ok bool) {
+func (this *Time) Supports(rt NameParam) bool {
 
 	return rt.Schema.Type() == timeReflect
 }
 
-func (this *Time) Name(param NameParam) (string, bool) {
-
-	if !this.Supports(param) {
-
-		return "", false
-	}
-
-	return param.Schema.Type().Kind().String(), true
-}
-
-//func (this *Time) ApplySchema(param ApplySchemaParam) {
+//func (this *Time) Name(param NameParam) (string, bool) {
 //
-//	schema := param.Schema.Schema()
-//	if schema == nil {
-//		return
+//	if !this.Supports(param) {
+//
+//		return "", false
 //	}
 //
-//	schema.Type = []string{"number"}
-//	schema.Format = floatFormat[param.NameParam.Schema.Type().Kind()]
+//	return param.Schema.Type().Kind().String(), true
 //}
 
-func (this *Time) Schema(param NameParam) (*base.SchemaProxy, bool) {
+func (this *Time) Schema(param NameParam, result *base.SchemaProxy) (*base.SchemaProxy, bool) {
 
 	if !this.Supports(param) {
 
 		return nil, false
 	}
 
-	result := base.CreateSchemaProxy(&base.Schema{})
+	result = UtilNotNilSchema(result)
 	schema := result.Schema()
 
-	schema.Type = []string{"string"}
-	schema.Format = "date-time"
+	Type := "string"
+	if !slices.Contains(schema.Type, Type) {
+		schema.Type = append(schema.Type, Type)
+		schema.Format = "date-time"
+	}
 
 	return result, true
 }

@@ -17,10 +17,10 @@ import (
 
 type Openapi struct {
 	*v3.Document
-	schema.Resolver
-	ErrorHandler        []transaction_error.Error
-	Roots               []string
-	SchemaParameter     schema.Parameter
+	Schema       []schema.Schema
+	ErrorHandler []transaction_error.Error
+	Roots        []string
+	//SchemaParameter     schema.Parameter
 	TransformerRequest  request.Request
 	TransformerResponse response.Response
 	TransformerDecoder  decoder.DecoderTransformer
@@ -29,10 +29,10 @@ type Openapi struct {
 
 func NewTransaction(
 	info *base.Info,
-	res schema.Resolver,
+	res []schema.Schema,
 	errorHandler []transaction_error.Error,
 	roots []string,
-	schemaParameter schema.Parameter,
+	//schemaParameter schema.Parameter,
 	RequestTransformer request.Request,
 	ResponseTransformer response.Response,
 	DecoderTransformer decoder.DecoderTransformer,
@@ -40,10 +40,10 @@ func NewTransaction(
 ) *Openapi {
 
 	result := &Openapi{
-		SchemaParameter:     schemaParameter,
+		//SchemaParameter:     schemaParameter,
 		ErrorHandler:        errorHandler,
 		Roots:               roots,
-		Resolver:            res,
+		Schema:              res,
 		TransformerRequest:  RequestTransformer,
 		TransformerResponse: ResponseTransformer,
 		TransformerDecoder:  DecoderTransformer,
@@ -80,7 +80,7 @@ func (this *Openapi) AddTransaction(trx transaction.Transaction) error {
 		Request:            trx.Request(),
 		Roots:              this.Roots,
 		Document:           this.Document,
-		TransformerType:    this.Resolver,
+		TransformerType:    this.Schema,
 		TransformerDecoder: this.TransformerDecoder,
 	})
 	if err != nil {
@@ -88,7 +88,7 @@ func (this *Openapi) AddTransaction(trx transaction.Transaction) error {
 		return errors.New("invalid transaction")
 	}
 	//req := request.NewCompiler(trx.Request(), this.Roots, this.SchemaParameter)
-	//operation := req.ToOpenApi(this.Document, this.Resolver)
+	//operation := req.ToOpenApi(this.Document, this.Schema)
 
 	err = this.TransformerResponse(response.Parameter{
 		Request:            trx.Request(),
@@ -96,7 +96,7 @@ func (this *Openapi) AddTransaction(trx transaction.Transaction) error {
 		Roots:              this.Roots,
 		Operation:          operation,
 		Document:           this.Document,
-		TransformerType:    this.Resolver,
+		TransformerType:    this.Schema,
 		TransformerEncoder: this.TransformerEncoder,
 		TransformerDecoder: this.TransformerDecoder,
 	})
@@ -121,7 +121,7 @@ func (this *Openapi) AddTransaction(trx transaction.Transaction) error {
 	//			resultErr := handler.Handle(rq, rs, expectedErr)
 	//			if resultErr == nil {
 	//				eRes := response.NewStd[any](handler.Response(), this.Roots, this.SchemaParameter)
-	//				eRes.ToOpenApi(this.Document, operation, this.Resolver)
+	//				eRes.ToOpenApi(this.Document, operation, this.Schema)
 	//			}
 	//		}
 	//	}

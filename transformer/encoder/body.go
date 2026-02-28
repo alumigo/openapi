@@ -26,7 +26,7 @@ package encoder
 //	Document *v3.Document
 //	Response *v3.Response
 //	TransformerEncoder  encoder.TransformerEncoder
-//	Resolver resolver.Resolver
+//	Schema resolver.Schema
 //	Roots    []string
 //}
 //
@@ -59,11 +59,11 @@ package encoder
 //			param.Response.Content.Set(mime, mediaType)
 //		}
 //
-//		schema, ok := param.Resolver.Schema(resolver.NameParam{
+//		schema, ok := param.Schema.Schema(resolver.NameParam{
 //			Schema:   Schema.Schema(), /*.ConcreteNode()*/
 //			Document: param.Document,
 //			Root:     param.Roots,
-//			Resolver: param.Resolver,
+//			Schema: param.Schema,
 //		})
 //		if !ok {
 //			continue

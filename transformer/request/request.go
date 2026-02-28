@@ -14,6 +14,6 @@ type Parameter struct {
 	Operation          *v3.Operation
 	Roots              []string
 	Document           *v3.Document
-	TransformerType    schema.Resolver
+	TransformerType    []schema.Schema
 	TransformerDecoder decoder.DecoderTransformer
 }

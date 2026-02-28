@@ -6,6 +6,7 @@ import (
 
 type OpenapiDescription interface {
 	addressable.Addressable
+	Description() string
 }
 
 type OpenapiDescriptionStd[T any] struct {
@@ -21,4 +22,8 @@ func NewOpenapiDescription[T any](field *T, description string) *OpenapiDescript
 	}
 
 	return result
+}
+
+func (o *OpenapiDescriptionStd[T]) Description() string {
+	return o.description
 }

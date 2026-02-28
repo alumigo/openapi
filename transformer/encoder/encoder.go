@@ -13,6 +13,6 @@ type EncoderParam struct {
 	Roots             []string
 	Document          *v3.Document
 	Operation         *v3.Operation
-	TransformerSchema schema.Resolver
+	TransformerSchema []schema.Schema
 	Response          *v3.Response
 }

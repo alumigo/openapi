@@ -7,6 +7,7 @@ import (
 	"github.com/aeralia/openapi/transformer/schema"
 	"github.com/aeralia/reflection/node"
 	"github.com/aeralia/wrapper/wrapper"
+	"github.com/pb33f/libopenapi/datamodel/high/base"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
 )
@@ -27,30 +28,29 @@ func NewEncoderFn(param EncoderParam) error {
 			return nil
 		}
 
-		//sc := resolver.NewSchema( /*resolver.Parameter{}*/ )
-
 		if param.Response.Content == nil {
 			param.Response.Content = orderedmap.New[string, *v3.MediaType]()
 		}
 
+		var mediaType *v3.MediaType
 		mime := contentType.MIME()
-		mediaType, ok := param.Response.Content.Get(mime)
+		mediaType, ok = param.Response.Content.Get(mime)
 		if !ok {
 			mediaType = &v3.MediaType{}
 			param.Response.Content.Set(mime, mediaType)
 		}
 
-		s, ok := param.TransformerSchema.Schema(schema.NameParam{
-			Schema:   Schema.Schema(), /*.ConcreteNode()*/
+		var result *base.SchemaProxy
+		Param := schema.NameParam{
+			Schema:   Schema.Schema(),
 			Document: param.Document,
 			Root:     param.Roots,
 			Resolver: param.TransformerSchema,
-		})
-		if !ok {
-			continue
 		}
-
-		mediaType.Schema = s
+		result, ok = schema.SchemasAll(Param, param.TransformerSchema, mediaType.Schema)
+		if ok {
+			mediaType.Schema = result
+		}
 
 	}
 

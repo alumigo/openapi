@@ -33,7 +33,7 @@ package request
 //	return receiver.Request
 //}
 //
-//func (receiver *Compiler) ToOpenApi(document *v3.Document, res resolver.Resolver) *v3.Operation {
+//func (receiver *Compiler) ToOpenApi(document *v3.Document, res resolver.Schema) *v3.Operation {
 //
 //	path := receiver.Path()
 //

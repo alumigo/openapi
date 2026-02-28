@@ -3,7 +3,6 @@ package decoder
 import (
 	"fmt"
 
-	"github.com/pb33f/libopenapi/datamodel/high/base"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
 
@@ -21,7 +20,7 @@ func StructFn(param DecoderParam) error {
 		return ToOpenApiBody(param)
 	case component.Query:
 	case component.Header:
-		return ToOpenApiParam(param)
+		//return ToOpenApiParam(param)
 	}
 	return nil
 }
@@ -34,7 +33,7 @@ func ToOpenApiParam( /*Type component.Component,*/ param DecoderParam) error {
 		return nil
 	}
 
-	om := orderedmap.New[string, *base.SchemaProxy]()
+	//om := orderedmap.New[string, *base.SchemaProxyRef]()
 
 	SC := shema.Schema().ConcreteNode()
 
@@ -49,15 +48,13 @@ func ToOpenApiParam( /*Type component.Component,*/ param DecoderParam) error {
 			Resolver: param.TransformerType,
 		}
 
-		schema.Properties(Str, pp, om)
-
-		for k, value := range om.FromNewest() {
+		for _, value := range schema.PropertiesMap(Str, pp) {
 
 			p := &v3.Parameter{
-				Name: k,
+				Name: value.Key,
 				In:   param.Decoder.Source().String(),
-				//Description: "the priority of the status",
-				Schema: value,
+				//StructDescription: "the priority of the status",
+				Schema: value.Value,
 				//Extensions:  extMap,
 			}
 
@@ -83,7 +80,7 @@ func ToOpenApiBody(param DecoderParam) error {
 		return nil
 	}
 
-	//openApiSchema := resolver.NewSchema( /*shema.Schema(), res, this.Roots, */ /*this.Parameter*/ /*, document*/ )
+	//openApiSchema := resolver.NewStruct( /*shema.Struct(), res, this.Roots, */ /*this.Parameter*/ /*, document*/ )
 	//_ = openApiSchema
 	contentTypes := param.Decoder.ContentTypes()
 
@@ -101,17 +98,16 @@ func ToOpenApiBody(param DecoderParam) error {
 		SC := shema.Schema().ConcreteNode()
 		_ = SC
 
-		result, ok := param.TransformerType.Schema(schema.NameParam{
+		result, ok := schema.SchemasAll(schema.NameParam{
 			Schema:   SC,
 			Document: param.Document,
 			Root:     param.Roots,
 			Resolver: param.TransformerType,
-		})
+		}, param.TransformerType, mediaType.Schema)
 
 		if ok {
 			mediaType.Schema = result
 		}
-
 	}
 
 	return nil

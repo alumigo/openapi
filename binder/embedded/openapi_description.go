@@ -22,16 +22,28 @@ func OpenapiDescriptionFactory(a any) ([]addressable.OpenapiDescription, bool) {
 	return nil, false
 }
 
-func OpenapiDescriptionResolver(n node.Node) error {
+func OpenapiDescriptionResolver(n node.Node, handler func(binder.Field, addressable.OpenapiDescription) error) error {
 
 	return embedded.ResolverStructField(OpenapiDescriptionFactory, func(field node.Node, t addressable.OpenapiDescription) error {
 
-		return option.NodeOf(func(n binder.Bind) error {
-
-			//n.AddConversions(t.OpenapiDescriptions())
-			return nil
-
+		return option.NodeOf[binder.Field](func(field binder.Field) error {
+			return handler(field, t)
 		})(field)
+
+		//return option.NodeOf[binder.Field](func(n binder.Field) error {
+		//
+		//	for _, name := range n.Names() {
+		//
+		//		value, ok := dest.Get(name)
+		//		if !ok {
+		//			return nil
+		//		}
+		//		value.Schema().Description = t.Description()
+		//	}
+		//
+		//	return nil
+		//
+		//})(field)
 
 	})(n)
 

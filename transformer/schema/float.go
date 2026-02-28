@@ -2,18 +2,19 @@ package schema
 
 import (
 	"reflect"
+	"slices"
 
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
 var floatFormat = map[reflect.Kind]string{
-	reflect.Float32: "number",
+	reflect.Float32: "float",
 	reflect.Float64: "double",
 }
 
-//func Float(p reflect.Type, sp *base.SchemaProxy) (*base.SchemaProxy, bool) {
+//func Float(p reflect.Type, sp *base.SchemaProxyRef) (*base.SchemaProxyRef, bool) {
 //
-//	format, ok := floatFormat[p.Kind()]
+//	format, ok := floatFormat[p.ComposeTypeKind()]
 //	if !ok {
 //		return nil, false
 //	}
@@ -39,11 +40,16 @@ func NewFloat() *Float {
 	return &Float{}
 }
 
-//func (this *Float) Supports(rt NameParam) (ok bool) {
+// func (this *Float) Supports(rt NameParam) (ok bool) {
 //
-//	_, ok = floatFormat[rt.Schema.Type().Kind()]
-//	return
-//}
+//		_, ok = floatFormat[rt.Struct.Type().ComposeTypeKind()]
+//		return
+//	}
+func (this *Float) Supports(rt NameParam) bool {
+
+	_, ok := floatFormat[rt.Schema.Type().Kind()]
+	return ok
+}
 
 func (this *Float) Name(param NameParam) (string, bool) {
 
@@ -53,27 +59,30 @@ func (this *Float) Name(param NameParam) (string, bool) {
 
 //func (this *Float) ApplySchema(param ApplySchemaParam) {
 //
-//	schema := param.Schema.Schema()
+//	schema := param.Struct.Struct()
 //	if schema == nil {
 //		return
 //	}
 //
 //	schema.Type = []string{"number"}
-//	schema.Format = floatFormat[param.NameParam.Schema.Type().Kind()]
+//	schema.Format = floatFormat[param.NameParam.Struct.Type().ComposeTypeKind()]
 //}
 
-func (this *Float) Schema(param NameParam) (*base.SchemaProxy, bool) {
+func (this *Float) Schema(param NameParam, result *base.SchemaProxy) (*base.SchemaProxy, bool) {
 
-	name, ok := this.Name(param)
+	format, ok := floatFormat[param.Schema.Type().Kind()]
 	if !ok {
 		return nil, false
 	}
 
-	result := base.CreateSchemaProxy(&base.Schema{})
+	result = UtilNotNilSchema(result)
 	schema := result.Schema()
 
-	schema.Type = []string{"number"}
-	schema.Format = name
+	Type := "number"
+	if !slices.Contains(schema.Type, Type) {
+		schema.Type = append(schema.Type, Type)
+	}
+	schema.Format = format
 
 	return result, true
 }

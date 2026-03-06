@@ -1,7 +1,7 @@
 package schema
 
 import (
-	"github.com/aeralia/reflection/node"
+	"github.com/aeralia/value/node"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )

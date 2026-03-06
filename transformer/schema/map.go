@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"slices"
 
-	"github.com/aeralia/reflection/node"
+	"github.com/aeralia/value/node"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 

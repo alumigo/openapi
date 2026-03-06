@@ -8,7 +8,7 @@ import (
 
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/openapi/transformer/schema"
-	"github.com/aeralia/reflection/node"
+	"github.com/aeralia/value/node"
 	"github.com/aeralia/wrapper/wrapper"
 )
 

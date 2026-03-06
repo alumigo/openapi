@@ -3,9 +3,9 @@ package embedded
 import (
 	"github.com/aeralia/http_binder/binder"
 	"github.com/aeralia/openapi/binder/addressable"
-	"github.com/aeralia/reflection/node"
-	"github.com/aeralia/reflection/node/embedded"
-	"github.com/aeralia/reflection/node/option"
+	"github.com/aeralia/value/node"
+	"github.com/aeralia/value/node/embedded"
+	"github.com/aeralia/value/node/option"
 )
 
 type EmbeddedOpenapiDescription interface {

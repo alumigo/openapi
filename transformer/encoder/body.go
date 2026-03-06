@@ -7,7 +7,7 @@ package encoder
 //	"github.com/aeralia/http_server/component"
 //	"github.com/aeralia/http_server/encoder"
 //	"github.com/aeralia/openapi/resolver"
-//	"github.com/aeralia/reflection/node"
+//	"github.com/aeralia/value/node"
 //
 //	"github.com/aeralia/wrapper/wrapper"
 //	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"

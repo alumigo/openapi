@@ -5,7 +5,7 @@ import (
 
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/openapi/transformer/schema"
-	"github.com/aeralia/reflection/node"
+	"github.com/aeralia/value/node"
 	"github.com/aeralia/wrapper/wrapper"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"

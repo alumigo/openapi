@@ -10,8 +10,8 @@ import (
 	"github.com/aeralia/http_binder/binder"
 	"github.com/aeralia/http_binder/binder/addressable"
 	"github.com/aeralia/http_binder/binder/option"
-	"github.com/aeralia/reflection/node"
 	"github.com/aeralia/value/container"
+	"github.com/aeralia/value/node"
 	"github.com/stretchr/testify/assert"
 )
 

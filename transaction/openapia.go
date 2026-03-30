@@ -18,7 +18,7 @@ import (
 type Openapi struct {
 	*v3.Document
 	Schema       []schema.Schema
-	ErrorHandler []transaction_error.Error
+	ErrorHandler []transaction_error.TransactionError
 	Roots        []string
 	//SchemaParameter     schema.Parameter
 	TransformerRequest  request.Request
@@ -30,7 +30,7 @@ type Openapi struct {
 func NewTransaction(
 	info *base.Info,
 	res []schema.Schema,
-	errorHandler []transaction_error.Error,
+	errorHandler []transaction_error.TransactionError,
 	roots []string,
 	//schemaParameter schema.Parameter,
 	RequestTransformer request.Request,

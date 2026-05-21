@@ -16,7 +16,7 @@ import (
 func Json(path string, https *Openapi) transaction.Transaction {
 
 	return transaction.NewTransaction[struct{}, []byte](
-		request.NewRequest[struct{}](
+		request.NewStd[struct{}](
 			http.MethodGet,
 			path,
 			function2.Constant[struct{}](struct{}{}),

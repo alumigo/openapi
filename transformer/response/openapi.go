@@ -3,8 +3,8 @@ package response
 import (
 	"strconv"
 
-	"github.com/aeralia/openapi/response"
-	"github.com/aeralia/wrapper/wrapper"
+	"github.com/alumigo/openapi/response"
+	"github.com/alumigo/wrapper/wrapper"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )
 

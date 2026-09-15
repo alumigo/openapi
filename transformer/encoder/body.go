@@ -4,12 +4,12 @@ package encoder
 //import (
 //	"fmt"
 //
-//	"github.com/aeralia/http_server/component"
-//	"github.com/aeralia/http_server/encoder"
-//	"github.com/aeralia/openapi/resolver"
-//	"github.com/aeralia/value/node"
+//	"github.com/alumigo/http_server/component"
+//	"github.com/alumigo/http_server/encoder"
+//	"github.com/alumigo/openapi/resolver"
+//	"github.com/alumigo/schema"
 //
-//	"github.com/aeralia/wrapper/wrapper"
+//	"github.com/alumigo/wrapper/wrapper"
 //	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 //	"github.com/pb33f/libopenapi/orderedmap"
 //)

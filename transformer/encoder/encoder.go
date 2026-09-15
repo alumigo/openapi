@@ -1,8 +1,8 @@
 package encoder
 
 import (
-	"github.com/aeralia/http_server/encoder"
-	"github.com/aeralia/openapi/transformer/schema"
+	"github.com/alumigo/http_server/encoder"
+	"github.com/alumigo/openapi/transformer/schema"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )
 

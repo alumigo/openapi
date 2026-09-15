@@ -2,10 +2,10 @@ package request
 
 //
 //import (
-//	"github.com/aeralia/http_server/request"
-//	"github.com/aeralia/openapi/decoder"
-//	"github.com/aeralia/openapi/resolver"
-//	"github.com/aeralia/wrapper/wrapper"
+//	"github.com/alumigo/http_server/request"
+//	"github.com/alumigo/openapi/decoder"
+//	"github.com/alumigo/openapi/resolver"
+//	"github.com/alumigo/wrapper/wrapper"
 //	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 //	"github.com/pb33f/libopenapi/orderedmap"
 //)

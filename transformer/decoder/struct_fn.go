@@ -6,10 +6,10 @@ import (
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
 
-	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/openapi/transformer/schema"
-	"github.com/aeralia/value/node"
-	"github.com/aeralia/wrapper/wrapper"
+	"github.com/alumigo/http_server/component"
+	"github.com/alumigo/openapi/transformer/schema"
+	baseSchema "github.com/alumigo/schema"
+	"github.com/alumigo/wrapper/wrapper"
 )
 
 func StructFn(param DecoderParam) error {
@@ -27,7 +27,7 @@ func StructFn(param DecoderParam) error {
 
 func ToOpenApiParam( /*Type component.Component,*/ param DecoderParam) error {
 
-	shema, ok := wrapper.Unwraps[node.SchemaContainer](param.Decoder)
+	shema, ok := wrapper.Unwraps[baseSchema.SchemaContainer](param.Decoder)
 	if !ok {
 		fmt.Println("TODO IMPLEMENT")
 		return nil
@@ -37,7 +37,7 @@ func ToOpenApiParam( /*Type component.Component,*/ param DecoderParam) error {
 
 	SC := shema.Schema().ConcreteNode()
 
-	Str, ok := SC.(node.StructNode)
+	Str, ok := SC.(baseSchema.StructNode)
 
 	if ok {
 
@@ -73,7 +73,7 @@ func ToOpenApiBody(param DecoderParam) error {
 		param.Operation.RequestBody.Content = content
 	}
 
-	shema, ok := wrapper.Unwraps[node.SchemaContainer](param.Decoder)
+	shema, ok := wrapper.Unwraps[baseSchema.SchemaContainer](param.Decoder)
 	//shema, ok := this.DecoderT.(schema2.SchemaContainer)
 	if !ok {
 		fmt.Println("TODO IMPLEMENT")

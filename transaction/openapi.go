@@ -1,7 +1,7 @@
 package transaction
 
 //
-//import transaction2 "github.com/aeralia/http_server/transaction"
+//import transaction2 "github.com/alumigo/http_server/transaction"
 //
 //type Openapi[Req any, TransformerSchema any] struct {
 //	tags        []string

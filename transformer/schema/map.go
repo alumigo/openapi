@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"slices"
 
-	"github.com/aeralia/value/node"
+	"github.com/alumigo/schema"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
@@ -88,7 +88,7 @@ func NewMap() *Map {
 
 func (this *Map) ElementSchema(param NameParam) (*base.SchemaProxy, bool) {
 
-	Node, ok := param.Schema.(node.MapNode)
+	Node, ok := param.Schema.(schema.MapNode)
 	if !ok {
 		return nil, false
 	}

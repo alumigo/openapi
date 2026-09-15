@@ -7,11 +7,11 @@ import (
 	"net/http"
 
 	"github.com/IBM/fp-go/function"
-	"github.com/aeralia/http_server/encoder"
-	"github.com/aeralia/http_server/request"
-	"github.com/aeralia/http_server/response"
-	"github.com/aeralia/http_server/transaction"
-	"github.com/aeralia/http_server/transaction/handler"
+	"github.com/alumigo/http_server/encoder"
+	"github.com/alumigo/http_server/request"
+	"github.com/alumigo/http_server/response"
+	"github.com/alumigo/http_server/transaction"
+	"github.com/alumigo/http_server/transaction/handler"
 	"github.com/elnormous/contenttype"
 )
 

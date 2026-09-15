@@ -1,7 +1,7 @@
 package addressable
 
 import (
-	"github.com/aeralia/value/node/addressable"
+	"github.com/alumigo/schema/addressable"
 )
 
 type OpenapiDescription interface {

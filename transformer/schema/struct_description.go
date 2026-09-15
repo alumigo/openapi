@@ -3,9 +3,9 @@ package schema
 import (
 	"reflect"
 
-	"github.com/aeralia/http_binder/binder"
-	"github.com/aeralia/openapi/binder/addressable"
-	"github.com/aeralia/openapi/binder/embedded"
+	"github.com/alumigo/http_binder/binder"
+	"github.com/alumigo/openapi/binder/addressable"
+	"github.com/alumigo/openapi/binder/embedded"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 

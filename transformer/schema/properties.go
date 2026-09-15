@@ -1,14 +1,14 @@
 package schema
 
 import (
-	"github.com/aeralia/value/node"
+	"github.com/alumigo/schema"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	"github.com/pb33f/libopenapi/orderedmap"
 	"github.com/samber/lo"
 )
 
 func Properties(
-	Struct node.StructNode,
+	Struct schema.StructNode,
 	param NameParam,
 	destination *orderedmap.Map[string, *base.SchemaProxy],
 ) {
@@ -36,7 +36,7 @@ func Properties(
 }
 
 func PropertiesMap(
-	Struct node.StructNode,
+	Struct schema.StructNode,
 	param NameParam,
 ) (result []lo.Entry[string, *base.SchemaProxy]) {
 

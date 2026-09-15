@@ -1,9 +1,9 @@
 package request
 
 import (
-	"github.com/aeralia/http_server/request"
-	"github.com/aeralia/openapi/transformer/decoder"
-	"github.com/aeralia/openapi/transformer/schema"
+	"github.com/alumigo/http_server/request"
+	"github.com/alumigo/openapi/transformer/decoder"
+	"github.com/alumigo/openapi/transformer/schema"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )
 

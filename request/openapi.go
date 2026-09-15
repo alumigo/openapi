@@ -1,6 +1,6 @@
 package request
 
-import "github.com/aeralia/http_server/request"
+import "github.com/alumigo/http_server/request"
 
 type OpenapiField struct {
 	Tags        []string

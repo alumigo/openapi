@@ -1,6 +1,6 @@
 package response
 
-import "github.com/aeralia/http_server/response"
+import "github.com/alumigo/http_server/response"
 
 type OpenapiField struct {
 	Description string
@@ -35,7 +35,7 @@ func (this *Openapi[Req]) Description() string {
 
 //
 //import (
-//	"github.com/aeralia/http_server/response"
+//	"github.com/alumigo/http_server/response"
 //	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 //	"github.com/pb33f/libopenapi/orderedmap"
 //)

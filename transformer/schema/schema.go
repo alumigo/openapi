@@ -1,7 +1,7 @@
 package schema
 
 import (
-	"github.com/aeralia/value/node"
+	"github.com/alumigo/schema"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )
@@ -16,7 +16,7 @@ type NameParam struct {
 	Resolver []Schema
 	Root     []string
 
-	Schema   node.Node
+	Schema   schema.Node
 	Document *v3.Document
 }
 

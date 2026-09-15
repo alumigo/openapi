@@ -1,8 +1,8 @@
 package decoder
 
 import (
-	"github.com/aeralia/http_server/decoder"
-	"github.com/aeralia/openapi/transformer/schema"
+	"github.com/alumigo/http_server/decoder"
+	"github.com/alumigo/openapi/transformer/schema"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )
 

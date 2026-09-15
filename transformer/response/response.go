@@ -1,11 +1,11 @@
 package response
 
 import (
-	"github.com/aeralia/http_server/request"
-	"github.com/aeralia/http_server/response"
-	"github.com/aeralia/openapi/transformer/decoder"
-	"github.com/aeralia/openapi/transformer/encoder"
-	"github.com/aeralia/openapi/transformer/schema"
+	"github.com/alumigo/http_server/request"
+	"github.com/alumigo/http_server/response"
+	"github.com/alumigo/openapi/transformer/decoder"
+	"github.com/alumigo/openapi/transformer/encoder"
+	"github.com/alumigo/openapi/transformer/schema"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )
 

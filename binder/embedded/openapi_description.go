@@ -1,11 +1,11 @@
 package embedded
 
 import (
-	"github.com/aeralia/http_binder/binder"
-	"github.com/aeralia/openapi/binder/addressable"
-	"github.com/aeralia/value/node"
-	"github.com/aeralia/value/node/embedded"
-	"github.com/aeralia/value/node/option"
+	"github.com/alumigo/http_binder/binder"
+	"github.com/alumigo/openapi/binder/addressable"
+	"github.com/alumigo/schema"
+	"github.com/alumigo/schema/embedded"
+	"github.com/alumigo/schema/option"
 )
 
 type EmbeddedOpenapiDescription interface {
@@ -22,9 +22,9 @@ func OpenapiDescriptionFactory(a any) ([]addressable.OpenapiDescription, bool) {
 	return nil, false
 }
 
-func OpenapiDescriptionResolver(n node.Node, handler func(binder.Field, addressable.OpenapiDescription) error) error {
+func OpenapiDescriptionResolver(n schema.Node, handler func(binder.Field, addressable.OpenapiDescription) error) error {
 
-	return embedded.ResolverStructField(OpenapiDescriptionFactory, func(field node.Node, t addressable.OpenapiDescription) error {
+	return embedded.ResolverStructField(OpenapiDescriptionFactory, func(field schema.Node, t addressable.OpenapiDescription) error {
 
 		return option.NodeOf[binder.Field](func(field binder.Field) error {
 			return handler(field, t)

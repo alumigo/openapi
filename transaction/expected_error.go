@@ -1,6 +1,6 @@
 package transaction
 
-import transaction2 "github.com/aeralia/http_server/transaction"
+import transaction2 "github.com/alumigo/http_server/transaction"
 
 type StdExpectedErrors[Req any, Res any] struct {
 	transaction2.TransactionT[Req, Res]

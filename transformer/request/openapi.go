@@ -1,8 +1,8 @@
 package request
 
 import (
-	"github.com/aeralia/openapi/request"
-	"github.com/aeralia/wrapper/wrapper"
+	"github.com/alumigo/openapi/request"
+	"github.com/alumigo/wrapper/wrapper"
 )
 
 func Openapi(param Parameter) error {

@@ -3,10 +3,10 @@ package encoder
 import (
 	"fmt"
 
-	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/openapi/transformer/schema"
-	"github.com/aeralia/value/node"
-	"github.com/aeralia/wrapper/wrapper"
+	"github.com/alumigo/http_server/component"
+	"github.com/alumigo/openapi/transformer/schema"
+	baseSchema "github.com/alumigo/schema"
+	"github.com/alumigo/wrapper/wrapper"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
@@ -22,7 +22,7 @@ func NewEncoderFn(param EncoderParam) error {
 
 	for _, contentType := range contentTypes {
 
-		Schema, ok := wrapper.Unwraps[node.SchemaContainer](param.Encoder)
+		Schema, ok := wrapper.Unwraps[baseSchema.SchemaContainer](param.Encoder)
 		if !ok {
 			fmt.Println("TODO IMPLEMENT")
 			return nil

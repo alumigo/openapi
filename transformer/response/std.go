@@ -4,10 +4,10 @@ package response
 //import (
 //	"strconv"
 //
-//	"github.com/aeralia/http_server/response"
-//	"github.com/aeralia/openapi/encoder"
-//	"github.com/aeralia/openapi/resolver"
-//	"github.com/aeralia/wrapper/wrapper"
+//	"github.com/alumigo/http_server/response"
+//	"github.com/alumigo/openapi/encoder"
+//	"github.com/alumigo/openapi/resolver"
+//	"github.com/alumigo/wrapper/wrapper"
 //	"github.com/pb33f/libopenapi/datamodel/high/v3"
 //)
 //

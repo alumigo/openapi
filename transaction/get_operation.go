@@ -3,7 +3,7 @@ package transaction
 import (
 	"strings"
 
-	"github.com/aeralia/http_server/request"
+	"github.com/alumigo/http_server/request"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
 )

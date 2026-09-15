@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"slices"
 
-	"github.com/aeralia/value/node"
+	"github.com/alumigo/schema"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
@@ -41,7 +41,7 @@ func (this *Slice) Schema(param NameParam, result *base.SchemaProxy) (*base.Sche
 	Ss := result.Schema()
 	Ss.Type = append(Ss.Type, "array")
 
-	sliceNode, ok := param.Schema.(node.ElementNode)
+	sliceNode, ok := param.Schema.(schema.ElementNode)
 	if !ok {
 		return nil, false
 	}
@@ -66,16 +66,16 @@ func (this *Slice) Schema(param NameParam, result *base.SchemaProxy) (*base.Sche
 func (this *Slice) DirectSchema(param NameParam, result *base.SchemaProxy) (*base.SchemaProxy, bool) {
 
 	result = UtilNotNilSchema(result)
-	schema := result.Schema()
+	schemaResult := result.Schema()
 
-	sliceNode, ok := param.Schema.(node.ElementNode)
+	sliceNode, ok := param.Schema.(schema.ElementNode)
 	if !ok {
 		return nil, false
 	}
 
 	Type := "array"
-	if !slices.Contains(schema.Type, Type) {
-		schema.Type = append(schema.Type, Type)
+	if !slices.Contains(schemaResult.Type, Type) {
+		schemaResult.Type = append(schemaResult.Type, Type)
 	}
 	param2 := param
 	param2.Schema = sliceNode.Element()
@@ -85,7 +85,7 @@ func (this *Slice) DirectSchema(param NameParam, result *base.SchemaProxy) (*bas
 		return nil, false
 	}
 
-	schema.Items = &base.DynamicValue[*base.SchemaProxy, bool]{
+	schemaResult.Items = &base.DynamicValue[*base.SchemaProxy, bool]{
 		A: S,
 	}
 

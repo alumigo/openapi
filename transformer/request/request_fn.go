@@ -1,7 +1,7 @@
 package request
 
 import (
-	"github.com/aeralia/openapi/transformer/decoder"
+	"github.com/alumigo/openapi/transformer/decoder"
 )
 
 func RequestFn(param Parameter) error {

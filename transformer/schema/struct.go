@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/aeralia/value/node"
+	"github.com/alumigo/schema"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	"github.com/pb33f/libopenapi/orderedmap"
 	"github.com/samber/lo"
@@ -122,7 +122,7 @@ func (thiss Struct) Schema(param NameParam, p *base.SchemaProxy) (*base.SchemaPr
 	}
 	//return thiss.SchemaProxyRef(param)
 	//param.Document.Components.Schemas.Set(name, schemaProxy)
-	Str := param.Schema.(node.StructNode)
+	Str := param.Schema.(schema.StructNode)
 	//if ok {
 	//_ = Str
 	//for _, exported := range Str.FieldsAndAssignedKey(false) {
@@ -171,7 +171,7 @@ func (this Struct) Properties(
 	om *orderedmap.Map[string, *base.SchemaProxy],
 	res Schema,
 	param NameParam,
-	Str node.StructNode,
+	Str schema.StructNode,
 ) {
 
 	for _, schema := range Str.Fields(true) {

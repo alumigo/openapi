@@ -3,7 +3,7 @@ package response
 import (
 	"strconv"
 
-	"github.com/aeralia/openapi/transformer/encoder"
+	"github.com/alumigo/openapi/transformer/encoder"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )
 

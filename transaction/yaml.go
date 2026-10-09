@@ -4,7 +4,7 @@ import (
 	"net/http"
 
 	function2 "github.com/IBM/fp-go/function"
-	"github.com/alumigo/function/function"
+	"github.com/alumigo/function"
 	"github.com/alumigo/http_server/encoder"
 	"github.com/alumigo/http_server/request"
 	"github.com/alumigo/http_server/response"
@@ -23,7 +23,7 @@ func Yaml(path string, https *Openapi) transaction.Transaction {
 		),
 		response.NewStdParam[[]byte](
 			200,
-			function2.Constant[[]byte](function.OrPanic(https.Render())),
+			function2.Constant[[]byte](function.ReturnOrPanic(https.Render())),
 			//encoder.EncodersT[[]byte]{
 			encoder.NewString[[]byte]([]contenttype.MediaType{
 				contenttype.NewMediaType("application/yaml; charset=utf-8"),

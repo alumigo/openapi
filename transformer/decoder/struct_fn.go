@@ -9,7 +9,7 @@ import (
 	"github.com/alumigo/http_server/component"
 	"github.com/alumigo/openapi/transformer/schema"
 	baseSchema "github.com/alumigo/schema"
-	"github.com/alumigo/wrapper/wrapper"
+	"github.com/alumigo/wrapper"
 )
 
 func StructFn(param DecoderParam) error {

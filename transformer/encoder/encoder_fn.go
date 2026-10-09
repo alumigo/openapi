@@ -6,7 +6,7 @@ import (
 	"github.com/alumigo/http_server/component"
 	"github.com/alumigo/openapi/transformer/schema"
 	baseSchema "github.com/alumigo/schema"
-	"github.com/alumigo/wrapper/wrapper"
+	"github.com/alumigo/wrapper"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"

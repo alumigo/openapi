@@ -4,7 +4,7 @@ import (
 	"strconv"
 
 	"github.com/alumigo/openapi/response"
-	"github.com/alumigo/wrapper/wrapper"
+	"github.com/alumigo/wrapper"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )
 

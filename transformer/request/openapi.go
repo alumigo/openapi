@@ -2,7 +2,7 @@ package request
 
 import (
 	"github.com/alumigo/openapi/request"
-	"github.com/alumigo/wrapper/wrapper"
+	"github.com/alumigo/wrapper"
 )
 
 func Openapi(param Parameter) error {

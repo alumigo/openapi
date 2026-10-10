@@ -6,17 +6,6 @@ import (
 
 func RequestFn(param Parameter) error {
 
-	//operation, err := GetOperation(param)
-	//if err != nil {
-	//	return nil, err
-	//}
-	//
-	//description, ok := wrapper.Unwraps[OpenapiRequest](param.Request)
-	//if ok {
-	//	operation.Tags = description.Tags()
-	//	operation.Summary = description.Summary()
-	//	operation.Description = description.Description()
-	//}
 	for _, d := range param.Request.Decoders() {
 
 		err := param.TransformerDecoder(decoder.DecoderParam{

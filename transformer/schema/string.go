@@ -16,15 +16,9 @@ func NewString() *String {
 	result := &String{}
 	result.ComposeTypeKind = ComposeTypeKind{
 		kind: reflect.String,
-		//schema: result,
 	}
 	return result
 }
-
-//func (this *String) Name(param NameParam) (string, bool) {
-//
-//	return "string", this.Supports(param)
-//}
 
 func (this *String) Schema(param NameParam, result *base.SchemaProxy) (*base.SchemaProxy, bool) {
 

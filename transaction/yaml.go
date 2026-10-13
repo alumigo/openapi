@@ -15,13 +15,13 @@ import (
 
 func Yaml(path string, https *Openapi) transaction.Transaction {
 
-	return /*transaction.NewToAny[struct{}, []byte](*/ transaction.NewTransaction[struct{}, []byte](
-		request.NewStd[struct{}](
+	return /*transaction.NewToAny[struct{}, []byte](*/ transaction.NewStandard[struct{}, []byte](
+		request.NewStandard[struct{}](
 			http.MethodGet,
 			path,
 			function2.Constant[struct{}](struct{}{}),
 		),
-		response.NewStdParam[[]byte](
+		response.NewDefaultParam[[]byte](
 			200,
 			function2.Constant[[]byte](function.ReturnOrPanic(https.Render())),
 			//encoder.EncodersT[[]byte]{

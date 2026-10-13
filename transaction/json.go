@@ -15,13 +15,13 @@ import (
 
 func Json(path string, https *Openapi) transaction.Transaction {
 
-	return transaction.NewTransaction[struct{}, []byte](
-		request.NewStd[struct{}](
+	return transaction.NewStandard[struct{}, []byte](
+		request.NewStandard[struct{}](
 			http.MethodGet,
 			path,
 			function2.Constant[struct{}](struct{}{}),
 		),
-		response.NewStdParam[[]byte](
+		response.NewDefaultParam[[]byte](
 			200,
 			function2.Constant[[]byte](function.ReturnOrPanic(https.RenderJSON("\t"))),
 			encoder.NewString[[]byte]([]contenttype.MediaType{

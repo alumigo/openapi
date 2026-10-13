@@ -40,9 +40,9 @@ func HtmlOpt(opt HtmlOptions) (transaction.Transaction, error) {
 		return nil, err
 	}
 
-	return transaction.NewTransaction[struct{}, []byte](
-		request.NewStd(http.MethodGet, opt.PathApi, function.Constant[struct{}](struct{}{})),
-		response.NewStdParam(200,
+	return transaction.NewStandard[struct{}, []byte](
+		request.NewStandard(http.MethodGet, opt.PathApi, function.Constant[struct{}](struct{}{})),
+		response.NewDefaultParam(200,
 			function.Constant(buffer.Bytes()),
 			encoder.NewString[[]byte]([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),
 		),

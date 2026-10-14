@@ -7,6 +7,7 @@ import (
 	"net/http"
 
 	"github.com/IBM/fp-go/function"
+	"github.com/alumigo/http_server/decoder"
 	"github.com/alumigo/http_server/encoder"
 	"github.com/alumigo/http_server/request"
 	"github.com/alumigo/http_server/response"
@@ -41,7 +42,7 @@ func HtmlOpt(opt HtmlOptions) (transaction.Transaction, error) {
 	}
 
 	return transaction.NewStandard[struct{}, []byte](
-		request.NewStandard(http.MethodGet, opt.PathApi, function.Constant[struct{}](struct{}{})),
+		request.NewStandard(http.MethodGet, opt.PathApi, function.Constant[struct{}](struct{}{}), decoder.NewNoop[struct{}]()),
 		response.NewDefaultParam(200,
 			function.Constant(buffer.Bytes()),
 			encoder.NewString[[]byte]([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),

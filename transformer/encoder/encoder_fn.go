@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/alumigo/http_server/component"
+	"github.com/alumigo/http_server/encoder"
 	"github.com/alumigo/openapi/transformer/schema"
 	baseSchema "github.com/alumigo/schema"
 	"github.com/alumigo/wrapper"
@@ -12,9 +13,12 @@ import (
 	"github.com/pb33f/libopenapi/orderedmap"
 )
 
-func NewEncoderFn(param EncoderParam) error {
+func NewEncoderFn(value EncoderParam) error {
 
-	if param.Encoder.Component() != component.Body {
+	enc, ok := encoder.FilterComponent(value.Encoder, component.Body)
+	param := value
+	param.Encoder = enc
+	if !ok {
 		return nil
 	}
 

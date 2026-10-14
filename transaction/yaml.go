@@ -5,6 +5,7 @@ import (
 
 	function2 "github.com/IBM/fp-go/function"
 	"github.com/alumigo/function"
+	"github.com/alumigo/http_server/decoder"
 	"github.com/alumigo/http_server/encoder"
 	"github.com/alumigo/http_server/request"
 	"github.com/alumigo/http_server/response"
@@ -20,6 +21,7 @@ func Yaml(path string, https *Openapi) transaction.Transaction {
 			http.MethodGet,
 			path,
 			function2.Constant[struct{}](struct{}{}),
+			decoder.NewNoop[struct{}](),
 		),
 		response.NewDefaultParam[[]byte](
 			200,

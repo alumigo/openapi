@@ -16,7 +16,7 @@ func Encoder(param Parameter) error {
 		param.Operation.Responses.Codes.Set(status, res)
 	}
 
-	for _, value := range param.Response.Encoders() {
+	for value := range param.Response.Encoders().Iterate {
 
 		err := param.TransformerEncoder(encoder.EncoderParam{
 			Encoder:           value,

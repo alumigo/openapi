@@ -14,56 +14,60 @@ import (
 
 func StructFn(param DecoderParam) error {
 
-	source := param.Decoder.Source()
-	switch source {
-	case component.Body:
-		return ToOpenApiBody(param)
-	case component.Query:
-	case component.Header:
-		//return ToOpenApiParam(param)
+	sources := param.Decoder.Components()
+
+	for _, source := range sources {
+
+		switch source {
+		case component.Body:
+			return ToOpenApiBody(param)
+		case component.Query:
+		case component.Header:
+			//return ToOpenApiParam(param)
+		}
 	}
 	return nil
 }
 
-func ToOpenApiParam( /*Type component.Component,*/ param DecoderParam) error {
-
-	shema, ok := wrapper.Unwraps[baseSchema.SchemaContainer](param.Decoder)
-	if !ok {
-		fmt.Println("TODO IMPLEMENT")
-		return nil
-	}
-
-	//om := orderedmap.New[string, *base.SchemaProxyRef]()
-
-	SC := shema.Schema().ConcreteNode()
-
-	Str, ok := SC.(baseSchema.StructNode)
-
-	if ok {
-
-		pp := schema.NameParam{
-			Schema:   shema.Schema(),
-			Document: param.Document,
-			Root:     param.Roots,
-			Resolver: param.TransformerType,
-		}
-
-		for _, value := range schema.PropertiesMap(Str, pp) {
-
-			p := &v3.Parameter{
-				Name: value.Key,
-				In:   param.Decoder.Source().String(),
-				//StructDescription: "the priority of the status",
-				Schema: value.Value,
-				//Extensions:  extMap,
-			}
-
-			param.Operation.Parameters = append(param.Operation.Parameters, p)
-		}
-	}
-	return nil
-
-}
+//func ToOpenApiParam( /*Type component.Component,*/ param DecoderParam) error {
+//
+//	shema, ok := wrapper.Unwraps[baseSchema.SchemaContainer](param.Decoder)
+//	if !ok {
+//		fmt.Println("TODO IMPLEMENT")
+//		return nil
+//	}
+//
+//	//om := orderedmap.New[string, *base.SchemaProxyRef]()
+//
+//	SC := shema.Schema().ConcreteNode()
+//
+//	Str, ok := SC.(baseSchema.StructNode)
+//
+//	if ok {
+//
+//		pp := schema.NameParam{
+//			Schema:   shema.Schema(),
+//			Document: param.Document,
+//			Root:     param.Roots,
+//			Resolver: param.TransformerType,
+//		}
+//
+//		for _, value := range schema.PropertiesMap(Str, pp) {
+//
+//			p := &v3.Parameter{
+//				Name: value.Key,
+//				In:   param.Decoder.Source().String(),
+//				//StructDescription: "the priority of the status",
+//				Schema: value.Value,
+//				//Extensions:  extMap,
+//			}
+//
+//			param.Operation.Parameters = append(param.Operation.Parameters, p)
+//		}
+//	}
+//	return nil
+//
+//}
 
 func ToOpenApiBody(param DecoderParam) error {
 

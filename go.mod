@@ -11,12 +11,13 @@ replace (
 	github.com/alumigo/function => ../function
 	github.com/alumigo/http_binder => ../http_binder
 	github.com/alumigo/http_server => ../http_server
-	github.com/alumigo/i18n => ../i18n
 	github.com/alumigo/number => ../number
 	github.com/alumigo/openapi => ../openapi
 	github.com/alumigo/schema => ../schema
 	github.com/alumigo/sonic => ../sonic
 	github.com/alumigo/strings => ../strings
+	github.com/alumigo/template => ../template
+	github.com/alumigo/translator => ../translator
 	github.com/alumigo/types => ../types
 	github.com/alumigo/validator => ../validator
 	github.com/alumigo/wrapper => ../wrapper
@@ -53,7 +54,7 @@ require (
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
 	github.com/fatih/structtag v1.2.0 // indirect
 	github.com/goccy/go-json v0.11.2 // indirect
-	github.com/gookit/goutil v0.8.1 // indirect
+	github.com/gookit/goutil v0.8.3 // indirect
 	github.com/klauspost/cpuid/v2 v2.4.0 // indirect
 	github.com/pb33f/go-yaml v0.1.1 // indirect
 	github.com/pb33f/jsonpath v0.8.4 // indirect

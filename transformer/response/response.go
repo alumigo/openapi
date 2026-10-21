@@ -12,8 +12,8 @@ import (
 type Response func(Parameter) error
 
 type Parameter struct {
-	Request            request.Request
-	Response           response.Response
+	Request            request.RequestAny
+	Response           response.ResponseAny
 	Roots              []string
 	Operation          *v3.Operation
 	Document           *v3.Document

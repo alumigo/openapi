@@ -6,7 +6,7 @@ import (
 
 func RequestFn(param Parameter) error {
 
-	for d := range param.Request.Decoder().Iterate {
+	for d := range param.Request.DecoderAny().IterateAny {
 
 		err := param.TransformerDecoder(decoder.DecoderParam{
 			Decoder:         d,

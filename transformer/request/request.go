@@ -10,7 +10,7 @@ import (
 type Request func(Parameter) error
 
 type Parameter struct {
-	Request            request.Request
+	Request            request.RequestAny
 	Operation          *v3.Operation
 	Roots              []string
 	Document           *v3.Document

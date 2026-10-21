@@ -29,7 +29,7 @@ type HtmlOptions struct {
 	Template string
 }
 
-func HtmlOpt(opt HtmlOptions) (transaction.Transaction, error) {
+func HtmlOpt(opt HtmlOptions) (transaction.TransactionAny, error) {
 
 	parsed, err := template.New("template").Parse(opt.Template)
 	if err != nil {
@@ -51,7 +51,7 @@ func HtmlOpt(opt HtmlOptions) (transaction.Transaction, error) {
 	), nil
 }
 
-func Html(title string, pathApi string, path string, template string) (transaction.Transaction, error) {
+func Html(title string, pathApi string, path string, template string) (transaction.TransactionAny, error) {
 
 	return HtmlOpt(HtmlOptions{
 		Title:    title,

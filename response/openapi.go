@@ -7,25 +7,25 @@ type OpenapiField struct {
 }
 type Openapi[Req any] struct {
 	Field OpenapiField
-	response.ResponseT[Req]
+	response.Response[Req]
 }
 
 func NewOpenapi[Req any](
 	description string,
-	response response.ResponseT[Req],
+	response response.Response[Req],
 ) *Openapi[Req] {
 
 	return &Openapi[Req]{
 		Field: OpenapiField{
 			Description: description,
 		},
-		ResponseT: response,
+		Response: response,
 	}
 }
 
 func (this *Openapi[Req]) Unwrap() any {
 
-	return this.ResponseT
+	return this.Response
 }
 
 func (this *Openapi[Req]) Description() string {

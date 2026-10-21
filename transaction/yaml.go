@@ -14,7 +14,7 @@ import (
 	"github.com/elnormous/contenttype"
 )
 
-func Yaml(path string, https *Openapi) transaction.Transaction {
+func Yaml(path string, https *Openapi) transaction.TransactionAny {
 
 	return /*transaction.NewToAny[struct{}, []byte](*/ transaction.NewStandard[struct{}, []byte](
 		request.NewStandard[struct{}](

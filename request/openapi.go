@@ -9,14 +9,14 @@ type OpenapiField struct {
 }
 type Openapi[Req any] struct {
 	Field OpenapiField
-	request.RequestT[Req]
+	request.Request[Req]
 }
 
 func NewOpenapi[Req any](
 	tags []string,
 	summary string,
 	description string,
-	request request.RequestT[Req],
+	request request.Request[Req],
 ) *Openapi[Req] {
 
 	return &Openapi[Req]{
@@ -25,13 +25,13 @@ func NewOpenapi[Req any](
 			Summary:     summary,
 			Description: description,
 		},
-		RequestT: request,
+		Request: request,
 	}
 }
 
 func (this *Openapi[Req]) Unwrap() any {
 
-	return this.RequestT
+	return this.Request
 }
 
 func (this *Openapi[Req]) Tags() []string {

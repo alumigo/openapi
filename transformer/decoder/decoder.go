@@ -9,7 +9,7 @@ import (
 type DecoderTransformer func(DecoderParam) error
 
 type DecoderParam struct {
-	Decoder         decoder.Decoder
+	Decoder         decoder.DecoderAny
 	Roots           []string
 	Document        *v3.Document
 	Operation       *v3.Operation

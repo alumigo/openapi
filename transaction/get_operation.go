@@ -10,7 +10,7 @@ import (
 
 func GetOperation(
 	document *v3.Document,
-	request request.Request,
+	request request.RequestAny,
 ) (*v3.Operation, error) {
 
 	path := request.Path()

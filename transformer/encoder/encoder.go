@@ -9,7 +9,7 @@ import (
 type EncoderTransformer func(EncoderParam) error
 
 type EncoderParam struct {
-	Encoder           encoder.Encoder
+	Encoder           encoder.EncoderAny
 	Roots             []string
 	Document          *v3.Document
 	Operation         *v3.Operation

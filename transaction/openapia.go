@@ -68,16 +68,16 @@ func (this *Openapi) Openapi() *v3.Document {
 	return this.Document
 }
 
-func (this *Openapi) AddTransaction(trx transaction.Transaction) error {
+func (this *Openapi) AddTransaction(trx transaction.TransactionAny) error {
 
-	operation, err := GetOperation(this.Document, trx.Request())
+	operation, err := GetOperation(this.Document, trx.RequestAny())
 	if err != nil {
 		return err
 	}
 
 	err = this.TransformerRequest(request.Parameter{
 		Operation:          operation,
-		Request:            trx.Request(),
+		Request:            trx.RequestAny(),
 		Roots:              this.Roots,
 		Document:           this.Document,
 		TransformerType:    this.Schema,
@@ -91,8 +91,8 @@ func (this *Openapi) AddTransaction(trx transaction.Transaction) error {
 	//operation := req.ToOpenApi(this.Document, this.Schema)
 
 	err = this.TransformerResponse(response.Parameter{
-		Request:            trx.Request(),
-		Response:           trx.Response(),
+		Request:            trx.RequestAny(),
+		Response:           trx.ResponseAny(),
 		Roots:              this.Roots,
 		Operation:          operation,
 		Document:           this.Document,

@@ -8,7 +8,7 @@ import (
 )
 
 func Properties(
-	Struct schema.StructNode,
+	Struct schema.StructSchema,
 	param NameParam,
 	destination *orderedmap.Map[string, *base.SchemaProxy],
 ) {
@@ -36,7 +36,7 @@ func Properties(
 }
 
 func PropertiesMap(
-	Struct schema.StructNode,
+	Struct schema.StructSchema,
 	param NameParam,
 ) (result []lo.Entry[string, *base.SchemaProxy]) {
 

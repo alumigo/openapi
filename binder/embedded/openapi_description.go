@@ -21,9 +21,9 @@ func OpenapiDescriptionFactory(a any) ([]addressable.OpenapiDescription, bool) {
 	return nil, false
 }
 
-func OpenapiDescriptionResolver(n schema.Node, handler func(binder.Field, addressable.OpenapiDescription) error) error {
+func OpenapiDescriptionResolver(n schema.Schema, handler func(binder.Field, addressable.OpenapiDescription) error) error {
 
-	return schema.EmbeddedStructFieldTypeExtractor(OpenapiDescriptionFactory, func(field schema.Node, t addressable.OpenapiDescription) error {
+	return schema.EmbeddedStructFieldTypeExtractor(OpenapiDescriptionFactory, func(field schema.Schema, t addressable.OpenapiDescription) error {
 
 		return option.NodeOf[binder.Field](func(field binder.Field) error {
 			return handler(field, t)

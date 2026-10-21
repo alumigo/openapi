@@ -88,7 +88,7 @@ func NewMap() *Map {
 
 func (this *Map) ElementSchema(param NameParam) (*base.SchemaProxy, bool) {
 
-	Node, ok := param.Schema.(schema.MapNode)
+	Node, ok := param.Schema.(schema.MapSchema)
 	if !ok {
 		return nil, false
 	}

@@ -41,7 +41,7 @@ func (this *Slice) Schema(param NameParam, result *base.SchemaProxy) (*base.Sche
 	Ss := result.Schema()
 	Ss.Type = append(Ss.Type, "array")
 
-	sliceNode, ok := param.Schema.(schema.ElementNode)
+	sliceNode, ok := param.Schema.(schema.ElementSchema)
 	if !ok {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (this *Slice) DirectSchema(param NameParam, result *base.SchemaProxy) (*bas
 	result = UtilNotNilSchema(result)
 	schemaResult := result.Schema()
 
-	sliceNode, ok := param.Schema.(schema.ElementNode)
+	sliceNode, ok := param.Schema.(schema.ElementSchema)
 	if !ok {
 		return nil, false
 	}

@@ -122,7 +122,7 @@ func (thiss Struct) Schema(param NameParam, p *base.SchemaProxy) (*base.SchemaPr
 	}
 	//return thiss.SchemaProxyRef(param)
 	//param.Document.Components.Schemas.Set(name, schemaProxy)
-	Str := param.Schema.(schema.StructNode)
+	Str := param.Schema.(schema.StructSchema)
 	//if ok {
 	//_ = Str
 	//for _, exported := range Str.FieldsAndAssignedKey(false) {
@@ -171,7 +171,7 @@ func (this Struct) Properties(
 	om *orderedmap.Map[string, *base.SchemaProxy],
 	res Schema,
 	param NameParam,
-	Str schema.StructNode,
+	Str schema.StructSchema,
 ) {
 
 	for _, schema := range Str.Fields(true) {

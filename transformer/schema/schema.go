@@ -16,7 +16,7 @@ type NameParam struct {
 	Resolver []Schema
 	Root     []string
 
-	Schema   schema.Node
+	Schema   schema.Schema
 	Document *v3.Document
 }
 

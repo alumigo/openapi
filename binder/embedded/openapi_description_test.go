@@ -43,7 +43,7 @@ func TestConversion(t *testing.T) {
 		assert.NoError(t, err)
 		assert.Equal(t, ok, true)
 
-		err = bind.OptionRecursive(func(bind schema.Node) error {
+		err = bind.OptionRecursive(func(bind schema.Schema) error {
 
 			b, ok := bind.(binder.Bind)
 			if ok {
@@ -121,7 +121,7 @@ func TestConversion(t *testing.T) {
 
 			target := &TestConversionStruct{}
 
-			ok, err := bind.Set(target, source)
+			ok, err := bind.SetAny(target, source)
 
 			assert.Equal(t, testCase.isSet, ok)
 

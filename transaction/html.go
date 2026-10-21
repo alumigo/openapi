@@ -43,7 +43,7 @@ func HtmlOpt(opt HtmlOptions) (transaction.Transaction, error) {
 
 	return transaction.NewStandard[struct{}, []byte](
 		request.NewStandard(http.MethodGet, opt.PathApi, function.Constant[struct{}](struct{}{}), decoder.NewNoop[struct{}]()),
-		response.NewDefaultParam(200,
+		response.NewStandard(200,
 			function.Constant(buffer.Bytes()),
 			encoder.NewString[[]byte]([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),
 		),

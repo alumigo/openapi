@@ -23,7 +23,7 @@ func Yaml(path string, https *Openapi) transaction.Transaction {
 			function2.Constant[struct{}](struct{}{}),
 			decoder.NewNoop[struct{}](),
 		),
-		response.NewDefaultParam[[]byte](
+		response.NewStandard[[]byte](
 			200,
 			function2.Constant[[]byte](function.ReturnOrPanic(https.Render())),
 			//encoder.EncodersT[[]byte]{

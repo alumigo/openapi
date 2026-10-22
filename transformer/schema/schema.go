@@ -7,7 +7,6 @@ import (
 )
 
 type Schema interface {
-	//Name(NameParam) (string, bool)
 	Schema(NameParam, *base.SchemaProxy) (*base.SchemaProxy, bool)
 	Supports(rt NameParam) bool
 }
@@ -19,8 +18,3 @@ type NameParam struct {
 	Schema   schema.Schema
 	Document *v3.Document
 }
-
-//type ApplySchemaParam struct {
-//	NameParam
-//	Schema *base.SchemaProxyRef
-//}

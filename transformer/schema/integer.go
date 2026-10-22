@@ -28,28 +28,7 @@ type IntegerFormat struct {
 	Maximum *float64
 }
 
-//func Integer(r reflect.Type, sp *base.SchemaProxyRef) (*base.SchemaProxyRef, bool) {
-//
-//	format, ok := integerFormat[r.ComposeTypeKind()]
-//	if !ok {
-//		return nil, false
-//	}
-//
-//	schema := sp.Bindable()
-//	if schema == nil {
-//
-//		return nil, false
-//	}
-//
-//	schema.Type = []string{"integer"}
-//	schema.Format = format
-//
-//	return sp, true
-//
-//}
-
 type Integer struct {
-	//ComposeNonNilSchema
 }
 
 func NewInteger() *Integer {
@@ -62,23 +41,6 @@ func (this *Integer) Supports(rt NameParam) bool {
 	_, ok := integerFormats[rt.Schema.Type().Kind()]
 	return ok
 }
-
-//func (this *Integer) Name(param NameParam) (string, bool) {
-//
-//	name, ok := integerFormats[param.Schema.Type().Kind()]
-//	return name, ok
-//}
-
-//func (this *Integer) ApplySchema(param ApplySchemaParam) {
-//
-//	schema := param.Struct.Struct()
-//	if schema == nil {
-//		return
-//	}
-//
-//	schema.Type = []string{"integer"}
-//	schema.Format = integerFormat[param.NameParam.Struct.Type().ComposeTypeKind()]
-//}
 
 func (this *Integer) Schema(param NameParam, result *base.SchemaProxy) (*base.SchemaProxy, bool) {
 

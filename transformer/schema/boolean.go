@@ -7,13 +7,6 @@ import (
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
-//
-//func Boolean(p reflect.Type, sp *base.SchemaProxyRef) (*base.SchemaProxyRef, bool) {
-//
-//	return ComposeTypeKind(p, sp, "boolean", reflect.Bool)
-//
-//}
-
 type Boolean struct {
 	ComposeTypeKind
 }
@@ -31,16 +24,6 @@ func (this *Boolean) Name(param NameParam) (string, bool) {
 
 	return "boolean", this.Supports(param)
 }
-
-//func (this *Boolean) ApplySchema(param ApplySchemaParam) {
-//
-//	schema := param.Struct.Struct()
-//	if schema == nil {
-//		return
-//	}
-//
-//	schema.Type = []string{this.Name(param.NameParam)}
-//}
 
 func (this *Boolean) Schema(param NameParam, result *base.SchemaProxy) (*base.SchemaProxy, bool) {
 

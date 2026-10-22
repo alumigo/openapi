@@ -10,25 +10,6 @@ import (
 
 var timeReflect = reflect.TypeOf(time.Time{})
 
-//func Time(p reflect.Type, sp *base.SchemaProxyRef) (*base.SchemaProxyRef, bool) {
-//
-//	if p != timeReflect {
-//		return nil, false
-//	}
-//
-//	schema := sp.Bindable()
-//	if schema == nil {
-//
-//		return nil, false
-//	}
-//
-//	schema.Type = []string{"string"}
-//	schema.Format = "date-time"
-//
-//	return sp, true
-//
-//}
-
 type Time struct {
 }
 
@@ -41,16 +22,6 @@ func (this *Time) Supports(rt NameParam) bool {
 
 	return rt.Schema.Type() == timeReflect
 }
-
-//func (this *Time) Name(param NameParam) (string, bool) {
-//
-//	if !this.Supports(param) {
-//
-//		return "", false
-//	}
-//
-//	return param.Schema.Type().Kind().String(), true
-//}
 
 func (this *Time) Schema(param NameParam, result *base.SchemaProxy) (*base.SchemaProxy, bool) {
 

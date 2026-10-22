@@ -32,28 +32,3 @@ func OpenapiDescriptionResolver(n schema.Schema, handler func(binder.Field, addr
 	})(n)
 
 }
-
-//type OpenapiDescription[T any] struct {
-//	addressable.Addressable
-//	openapiDescription.OpenapiDescriptionsT[T]
-//}
-//
-//func NewOpenapiDescription[T any](field *T, openapiDescriptions ...openapiDescription.OpenapiDescriptionT[T]) *OpenapiDescription[T] {
-//
-//	result := &OpenapiDescription[T]{
-//		Addressable:  addressable.NewPointer(field),
-//		OpenapiDescriptionsT: openapiDescriptions,
-//	}
-//
-//	return result
-//}
-//
-//func (this *OpenapiDescription[T]) Apply(n node.Node) error {
-//
-//	bind, ok := n.(binder.Bind)
-//	if ok {
-//		bind.AddOpenapiDescriptions(this.OpenapiDescriptions())
-//	}
-//
-//	return nil
-//}

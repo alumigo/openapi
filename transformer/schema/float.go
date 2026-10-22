@@ -12,26 +12,6 @@ var floatFormat = map[reflect.Kind]string{
 	reflect.Float64: "double",
 }
 
-//func Float(p reflect.Type, sp *base.SchemaProxyRef) (*base.SchemaProxyRef, bool) {
-//
-//	format, ok := floatFormat[p.ComposeTypeKind()]
-//	if !ok {
-//		return nil, false
-//	}
-//
-//	schema := sp.Bindable()
-//	if schema == nil {
-//
-//		return nil, false
-//	}
-//
-//	schema.Type = []string{"number"}
-//	schema.Format = format
-//
-//	return sp, true
-//
-//}
-
 type Float struct {
 }
 
@@ -40,11 +20,6 @@ func NewFloat() *Float {
 	return &Float{}
 }
 
-// func (this *Float) Supports(rt NameParam) (ok bool) {
-//
-//		_, ok = floatFormat[rt.Struct.Type().ComposeTypeKind()]
-//		return
-//	}
 func (this *Float) Supports(rt NameParam) bool {
 
 	_, ok := floatFormat[rt.Schema.Type().Kind()]
@@ -56,17 +31,6 @@ func (this *Float) Name(param NameParam) (string, bool) {
 	name, ok := floatFormat[param.Schema.Type().Kind()]
 	return name, ok
 }
-
-//func (this *Float) ApplySchema(param ApplySchemaParam) {
-//
-//	schema := param.Struct.Struct()
-//	if schema == nil {
-//		return
-//	}
-//
-//	schema.Type = []string{"number"}
-//	schema.Format = floatFormat[param.NameParam.Struct.Type().ComposeTypeKind()]
-//}
 
 func (this *Float) Schema(param NameParam, result *base.SchemaProxy) (*base.SchemaProxy, bool) {
 

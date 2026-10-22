@@ -15,49 +15,51 @@ import (
 
 func NewEncoderFn(value EncoderParam) error {
 
-	enc, ok := encoder.FilterComponent(value.Encoder, component.Body)
-	param := value
-	param.Encoder = enc
+	encoders, ok := encoder.FilterComponent(value.Encoder, component.Body)
 	if !ok {
 		return nil
 	}
 
-	contentTypes := param.Encoder.ContentTypes()
+	for enc := range encoders.IterateAny {
 
-	for _, contentType := range contentTypes {
+		contentTypes := enc.ContentTypes()
 
-		Schema, ok := wrapper.Unwraps[baseSchema.SchemaContainer](param.Encoder)
-		if !ok {
-			fmt.Println("TODO IMPLEMENT")
-			return nil
+		for _, contentType := range contentTypes {
+
+			var Schema baseSchema.SchemaContainer
+
+			Schema, ok = wrapper.Unwraps[baseSchema.SchemaContainer](enc)
+			if !ok {
+				fmt.Println("TODO IMPLEMENT")
+				return nil
+			}
+
+			if value.Response.Content == nil {
+				value.Response.Content = orderedmap.New[string, *v3.MediaType]()
+			}
+
+			var mediaType *v3.MediaType
+			mime := contentType.MIME()
+			mediaType, ok = value.Response.Content.Get(mime)
+			if !ok {
+				mediaType = &v3.MediaType{}
+				value.Response.Content.Set(mime, mediaType)
+			}
+
+			var result *base.SchemaProxy
+			Param := schema.NameParam{
+				Schema:   Schema.Schema(),
+				Document: value.Document,
+				Root:     value.Roots,
+				Resolver: value.TransformerSchema,
+			}
+			result, ok = schema.SchemasAll(Param, value.TransformerSchema, mediaType.Schema)
+			if ok {
+				mediaType.Schema = result
+			}
+
 		}
-
-		if param.Response.Content == nil {
-			param.Response.Content = orderedmap.New[string, *v3.MediaType]()
-		}
-
-		var mediaType *v3.MediaType
-		mime := contentType.MIME()
-		mediaType, ok = param.Response.Content.Get(mime)
-		if !ok {
-			mediaType = &v3.MediaType{}
-			param.Response.Content.Set(mime, mediaType)
-		}
-
-		var result *base.SchemaProxy
-		Param := schema.NameParam{
-			Schema:   Schema.Schema(),
-			Document: param.Document,
-			Root:     param.Roots,
-			Resolver: param.TransformerSchema,
-		}
-		result, ok = schema.SchemasAll(Param, param.TransformerSchema, mediaType.Schema)
-		if ok {
-			mediaType.Schema = result
-		}
-
 	}
-
 	return nil
 
 }

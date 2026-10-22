@@ -14,40 +14,6 @@ var fileTypes = map[reflect.Type]struct{}{
 	reflect.TypeOf((*multipart.File)(nil)).Elem(): {},
 }
 
-//
-//// FileBinary https://swagger.io/docs/specification/v3_0/data-models/data-types/#files
-//func FileBinary() Resolver3 {
-//	return File("binary")
-//}
-//
-//// FileByte https://swagger.io/docs/specification/v3_0/data-models/data-types/#files
-//func FileByte() Resolver3 {
-//	return File("byte")
-//}
-//
-//func File(format string) Resolver3 {
-//
-//	return func(p reflect.Type, sp *base.SchemaProxyRef) (*base.SchemaProxyRef, bool) {
-//
-//		_, ok := fileTypes[p]
-//		if !ok {
-//			return nil, false
-//		}
-//
-//		schema := sp.Bindable()
-//		if schema == nil {
-//
-//			return nil, false
-//		}
-//
-//		schema.Type = []string{"string"}
-//		schema.Format = format
-//
-//		return sp, true
-//	}
-//
-//}
-
 type File struct {
 	Format string
 }
@@ -81,17 +47,6 @@ func (this *File) Name(param NameParam) (string, bool) {
 	_, ok := fileTypes[param.Schema.Type()]
 	return "file", ok
 }
-
-//func (this *File) ApplySchema(rt ApplySchemaParam) {
-//
-//	schema := rt.Struct.Struct()
-//	if schema == nil {
-//		return
-//	}
-//
-//	schema.Type = []string{"string"}
-//	schema.Format = this.Format
-//}
 
 func (this *File) Schema(param NameParam) (*base.SchemaProxy, bool) {
 

@@ -13,7 +13,7 @@ import (
 	"github.com/pb33f/libopenapi/orderedmap"
 )
 
-func NewEncoderFn(value TransformerParameter) error {
+func EncoderFn(value TransformerParameter) error {
 
 	encoders, ok := encoder.FilterComponent(value.Encoder, component.Body)
 	if !ok {

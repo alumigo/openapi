@@ -2,27 +2,27 @@ package transaction
 
 import transaction2 "github.com/alumigo/http_server/transaction"
 
-type StdExpectedErrors[Req any, Res any] struct {
+type StandardExpectedErrors[Req any, Res any] struct {
 	transaction2.Transaction[Req, Res]
 	Error []error
 }
 
-func NewStdExpectedErrors[Req any, Res any](
+func NewStandardExpectedErrors[Req any, Res any](
 	transaction transaction2.Transaction[Req, Res],
 	errors []error,
-) *StdExpectedErrors[Req, Res] {
-	return &StdExpectedErrors[Req, Res]{
+) *StandardExpectedErrors[Req, Res] {
+	return &StandardExpectedErrors[Req, Res]{
 		Transaction: transaction,
 		Error:       errors,
 	}
 }
 
-func (this *StdExpectedErrors[Req, Res]) Unwrap() any {
+func (this *StandardExpectedErrors[Req, Res]) Unwrap() any {
 
 	return this.Transaction
 }
 
-func (this *StdExpectedErrors[Req, Res]) Errors() []error {
+func (this *StandardExpectedErrors[Req, Res]) Errors() []error {
 
 	return this.Error
 }

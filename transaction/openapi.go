@@ -24,7 +24,7 @@ type Openapi struct {
 	TransformerEncoder  encoder2.Transformer
 }
 
-func NewTransaction(
+func NewOpenapi(
 	info *base.Info,
 	res []schema.Schema,
 	errorHandler []transaction_error.TransactionErrorAny,

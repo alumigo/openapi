@@ -46,7 +46,7 @@ func (this *Integer) Schema(param NameParam, result *base.SchemaProxy) (*base.Sc
 
 	format, ok := integerFormats[param.Schema.Type().Kind()]
 	if !ok {
-		return result, false
+		return nil, false
 	}
 
 	result = UtilNotNilSchema(result)

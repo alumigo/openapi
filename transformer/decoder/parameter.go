@@ -27,11 +27,10 @@ func Parameter(in string, param TransformerParameter) error {
 			Suffix:   in,
 			Resolver: param.TransformerType,
 		}, param.TransformerType, nil)
-
 		if !ok2 {
 			continue
 		}
-		schemaProxy, ok3 := param.Document.Components.Schemas.Get(strings.TrimLeft(result.GetReference(), "#/components/schemas/"))
+		schemaProxy, ok3 := param.Document.Components.Schemas.Get(strings.TrimPrefix(result.GetReference(), "#/components/schemas/"))
 		if !ok3 {
 			continue
 		}

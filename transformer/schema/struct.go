@@ -99,7 +99,7 @@ func (this *Struct) Schema(param NameParam, p *base.SchemaProxy) (*base.SchemaPr
 
 	schemaProxy, props, ok := this.SchemaProxyProperties(param)
 	if !ok {
-		return nil, true
+		return nil, false
 	}
 	Str := param.Schema.(schema.StructSchema)
 	isSet := false

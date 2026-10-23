@@ -9,7 +9,6 @@ import (
 type Remote struct {
 	Title    string
 	Path     string
-	PathApi  string
 	Template RemoteTemplate
 }
 

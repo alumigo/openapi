@@ -4,7 +4,7 @@ import (
 	"github.com/alumigo/http_server/component"
 )
 
-func StructFn(param TransformerParameter) error {
+func StructFn(param TransformerParameter) (err error) {
 
 	for decoder := range param.Decoder.IterateAny {
 
@@ -16,13 +16,17 @@ func StructFn(param TransformerParameter) error {
 
 			switch source {
 			case component.Body:
-				return SchemaBody(param)
+				err = SchemaBody(param)
 			case component.Query:
-				return Parameter("query", param)
+				err = Parameter("query", param)
 			case component.Header:
-				return Parameter("header", param)
+				err = Parameter("header", param)
 			case component.Path:
-				return Parameter("path", param)
+				err = Parameter("path", param)
+			}
+
+			if err != nil {
+				return err
 			}
 		}
 	}

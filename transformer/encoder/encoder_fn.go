@@ -15,7 +15,7 @@ import (
 
 func EncoderFn(value TransformerParameter) error {
 
-	encoders, ok := encoder.FilterComponent(value.Encoder, component.Body)
+	encoders, ok := encoder.FilterComponentAny(value.Encoder, component.Body)
 	if !ok {
 		return nil
 	}

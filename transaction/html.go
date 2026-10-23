@@ -1,9 +1,7 @@
 package transaction
 
 import (
-	"bytes"
 	_ "embed"
-	"html/template"
 	"net/http"
 
 	"github.com/IBM/fp-go/function"
@@ -13,30 +11,23 @@ import (
 	"github.com/alumigo/http_server/response"
 	"github.com/alumigo/http_server/transaction"
 	"github.com/alumigo/http_server/transaction/handler"
+	template2 "github.com/alumigo/openapi/transaction/template"
 	"github.com/elnormous/contenttype"
 )
 
-//go:embed template/stoplight.tpl
-var HtmlTemplateStoplight string
+func Html(title string, pathApi string, path string, template template2.RemoteTemplate) (transaction.TransactionAny, error) {
 
-//go:embed template/redoc.tpl
-var HtmlTemplateRedoc string
-
-type HtmlOptions struct {
-	Title    string
-	Path     string
-	PathApi  string
-	Template string
+	return HtmlOption(&template2.Remote{
+		Title:    title,
+		Path:     path,
+		PathApi:  pathApi,
+		Template: template,
+	})
 }
 
-func HtmlOpt(opt HtmlOptions) (transaction.TransactionAny, error) {
+func HtmlOption(opt *template2.Remote) (transaction.TransactionAny, error) {
 
-	parsed, err := template.New("template").Parse(opt.Template)
-	if err != nil {
-		return nil, err
-	}
-	buffer := &bytes.Buffer{}
-	err = parsed.Execute(buffer, opt)
+	parsed, err := opt.Render()
 	if err != nil {
 		return nil, err
 	}
@@ -44,19 +35,9 @@ func HtmlOpt(opt HtmlOptions) (transaction.TransactionAny, error) {
 	return transaction.NewStandard[struct{}, []byte](
 		request.NewStandard(http.MethodGet, opt.PathApi, function.Constant[struct{}](struct{}{}), decoder.NewNoop[struct{}]()),
 		response.NewStandard(200,
-			function.Constant(buffer.Bytes()),
+			function.Constant(parsed.Bytes()),
 			encoder.NewString[[]byte]([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),
 		),
 		handler.Noop[struct{}, []byte],
 	), nil
-}
-
-func Html(title string, pathApi string, path string, template string) (transaction.TransactionAny, error) {
-
-	return HtmlOpt(HtmlOptions{
-		Title:    title,
-		Path:     path,
-		PathApi:  pathApi,
-		Template: template,
-	})
 }

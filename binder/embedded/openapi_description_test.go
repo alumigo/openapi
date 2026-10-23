@@ -22,7 +22,7 @@ func (this *TestConversionStruct) EmbeddedConversion() []addressable.Conversion 
 
 	return []addressable.Conversion{
 		addressable.NewConversion(&this.Slice,
-			conversion.NewSliceFromString[[]string](","),
+			conversion.NewWrapAnySource[string, []string](conversion.NewSliceFromString[[]string](",")),
 		),
 	}
 }
@@ -94,12 +94,12 @@ func TestConversion(t *testing.T) {
 			error: errors.Map{
 
 				"slice": errors.Map{
-					0: errors.NewTypeFromValue("", float64(1), nil),
-					1: errors.NewTypeFromValue("", float64(1), nil),
-					2: errors.NewTypeFromValue("", float64(1), nil),
-					3: errors.NewTypeFromValue("", float64(1), nil),
-					4: errors.NewTypeFromValue("", float64(1), nil),
-					5: errors.NewTypeFromValue("", float64(1), nil),
+					0: errors.NewTypeFromValue("", float64(1)),
+					1: errors.NewTypeFromValue("", float64(1)),
+					2: errors.NewTypeFromValue("", float64(1)),
+					3: errors.NewTypeFromValue("", float64(1)),
+					4: errors.NewTypeFromValue("", float64(1)),
+					5: errors.NewTypeFromValue("", float64(1)),
 				},
 			},
 		},

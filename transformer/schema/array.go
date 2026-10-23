@@ -32,8 +32,8 @@ func (this *Array) Schema(param NameParam, result *base.SchemaProxy) (*base.Sche
 		return nil, false
 	}
 
-	Ss := result.Schema()
-	Ss.MaxItems = lo.ToPtr(int64(param.Schema.Type().Len()))
+	baseSchema := result.Schema()
+	baseSchema.MaxItems = lo.ToPtr(int64(param.Schema.Type().Len()))
 
 	return result, true
 }

@@ -34,7 +34,7 @@ func (this *Struct) Name(param NameParam) (string, bool) {
 		name = strings.TrimPrefix(name, value)
 	}
 
-	return lo.PascalCase(name), true
+	return lo.PascalCase(name) + lo.PascalCase(param.Suffix), true
 
 }
 
@@ -58,17 +58,16 @@ func (this *Struct) SchemaProxy(param NameParam) (*base.SchemaProxy, bool) {
 	schemaProxy, ok := param.Document.Components.Schemas.Get(name)
 	if !ok {
 		schemaProxy = base.CreateSchemaProxy(&base.Schema{})
-		param.Document.Components.Schemas.Set(name, schemaProxy)
 	}
 
 	return schemaProxy, true
 
 }
-func (this *Struct) SchemaProxyProperties(param NameParam) (*orderedmap.Map[string, *base.SchemaProxy], bool) {
+func (this *Struct) SchemaProxyProperties(param NameParam) (*base.SchemaProxy, *orderedmap.Map[string, *base.SchemaProxy], bool) {
 
 	schemaProxy, ok := this.SchemaProxy(param)
 	if !ok {
-		return nil, false
+		return nil, nil, false
 	}
 
 	props := schemaProxy.Schema().Properties
@@ -77,7 +76,7 @@ func (this *Struct) SchemaProxyProperties(param NameParam) (*orderedmap.Map[stri
 		schemaProxy.Schema().Properties = props
 	}
 
-	return props, true
+	return schemaProxy, props, true
 }
 
 func (this *Struct) Schema(param NameParam, p *base.SchemaProxy) (*base.SchemaProxy, bool) {
@@ -98,11 +97,12 @@ func (this *Struct) Schema(param NameParam, p *base.SchemaProxy) (*base.SchemaPr
 		return p, false
 	}
 
-	props, ok := this.SchemaProxyProperties(param)
+	schemaProxy, props, ok := this.SchemaProxyProperties(param)
 	if !ok {
 		return nil, true
 	}
 	Str := param.Schema.(schema.StructSchema)
+	isSet := false
 
 	for _, field := range Str.Fields(true) {
 
@@ -110,6 +110,7 @@ func (this *Struct) Schema(param NameParam, p *base.SchemaProxy) (*base.SchemaPr
 			Schema:   field.Element(),
 			Resolver: param.Resolver,
 			Root:     param.Root,
+			Suffix:   param.Suffix,
 			Document: param.Document,
 		}
 
@@ -120,39 +121,18 @@ func (this *Struct) Schema(param NameParam, p *base.SchemaProxy) (*base.SchemaPr
 			if !ok {
 				continue
 			}
-
+			isSet = true
 			props.Set(key, value)
 		}
 	}
 
-	return p, true
-
-}
-
-func (this *Struct) Properties(
-	om *orderedmap.Map[string, *base.SchemaProxy],
-	res Schema,
-	param NameParam,
-	Str schema.StructSchema,
-) {
-
-	for _, schema := range Str.Fields(true) {
-
-		SSchema, ok := res.Schema(NameParam{
-			Schema:   schema.Element(),
-			Resolver: param.Resolver,
-			Root:     param.Root,
-			Document: param.Document,
-		}, nil)
-		if !ok {
-			return
-		}
-		if SSchema != nil {
-			for _, key := range schema.Names() {
-				om.Set(key, SSchema)
-			}
+	if isSet {
+		name, ok3 := this.Name(param)
+		if ok3 {
+			param.Document.Components.Schemas.Set(name, schemaProxy)
+			return p, true
 		}
 	}
+	return nil, false
 
-	return
 }

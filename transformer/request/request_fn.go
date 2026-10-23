@@ -8,9 +8,9 @@ func RequestFn(param Parameter) error {
 
 	for d := range param.Request.DecoderAny().IterateAny {
 
-		err := param.TransformerDecoder(decoder.DecoderParam{
+		err := param.TransformerDecoder(decoder.TransformerParameter{
 			Decoder:         d,
-			Roots:           param.Roots,
+			NameRoots:       param.NameRoots,
 			Document:        param.Document,
 			Operation:       param.Operation,
 			TransformerType: param.TransformerType,

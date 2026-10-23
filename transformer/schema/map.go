@@ -46,14 +46,14 @@ func (this *Map) Schema(param NameParam, result *base.SchemaProxy) (*base.Schema
 	}
 
 	result = UtilNotNilSchema(result)
-	schema := result.Schema()
+	baseSchema := result.Schema()
 
 	Type := "object"
-	if !slices.Contains(schema.Type, Type) {
-		schema.Type = append(schema.Type, Type)
+	if !slices.Contains(baseSchema.Type, Type) {
+		baseSchema.Type = append(baseSchema.Type, Type)
 	}
 
-	schema.AdditionalProperties = &base.DynamicValue[*base.SchemaProxy, bool]{
+	baseSchema.AdditionalProperties = &base.DynamicValue[*base.SchemaProxy, bool]{
 		A: elementSchema,
 	}
 

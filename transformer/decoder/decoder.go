@@ -6,11 +6,12 @@ import (
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )
 
-type DecoderTransformer func(DecoderParam) error
+type Transformer func(TransformerParameter) error
 
-type DecoderParam struct {
-	Decoder         decoder.DecoderAny
-	Roots           []string
+type TransformerParameter struct {
+	Decoder   decoder.DecoderAny
+	NameRoots []string
+
 	Document        *v3.Document
 	Operation       *v3.Operation
 	TransformerType []schema.Schema

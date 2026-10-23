@@ -18,6 +18,6 @@ type Parameter struct {
 	Operation          *v3.Operation
 	Document           *v3.Document
 	TransformerType    []schema.Schema
-	TransformerDecoder decoder.DecoderTransformer
-	TransformerEncoder encoder.EncoderTransformer
+	TransformerDecoder decoder.Transformer
+	TransformerEncoder encoder.Transformer
 }

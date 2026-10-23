@@ -14,6 +14,7 @@ type Schema interface {
 type NameParam struct {
 	Resolver []Schema
 	Root     []string
+	Suffix   string
 
 	Schema   schema.Schema
 	Document *v3.Document

@@ -13,7 +13,7 @@ import (
 	"github.com/pb33f/libopenapi/orderedmap"
 )
 
-func NewEncoderFn(value EncoderParam) error {
+func NewEncoderFn(value TransformerParameter) error {
 
 	encoders, ok := encoder.FilterComponent(value.Encoder, component.Body)
 	if !ok {
@@ -51,6 +51,7 @@ func NewEncoderFn(value EncoderParam) error {
 				Schema:   Schema.Schema(),
 				Document: value.Document,
 				Root:     value.Roots,
+				Suffix:   "Body",
 				Resolver: value.TransformerSchema,
 			}
 			result, ok = schema.SchemasAll(Param, value.TransformerSchema, mediaType.Schema)

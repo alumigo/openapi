@@ -1,8 +1,6 @@
 package transaction
 
 import (
-	"errors"
-
 	"github.com/alumigo/http_server/transaction"
 	"github.com/alumigo/http_server/transaction_error"
 	"github.com/alumigo/openapi/transformer/decoder"
@@ -22,8 +20,8 @@ type Openapi struct {
 	Roots               []string
 	TransformerRequest  request.Request
 	TransformerResponse response.Response
-	TransformerDecoder  decoder.DecoderTransformer
-	TransformerEncoder  encoder2.EncoderTransformer
+	TransformerDecoder  decoder.Transformer
+	TransformerEncoder  encoder2.Transformer
 }
 
 func NewTransaction(
@@ -33,8 +31,8 @@ func NewTransaction(
 	roots []string,
 	RequestTransformer request.Request,
 	ResponseTransformer response.Response,
-	DecoderTransformer decoder.DecoderTransformer,
-	EncoderTransformer encoder2.EncoderTransformer,
+	DecoderTransformer decoder.Transformer,
+	EncoderTransformer encoder2.Transformer,
 ) *Openapi {
 
 	result := &Openapi{
@@ -75,14 +73,14 @@ func (this *Openapi) AddTransaction(trx transaction.TransactionAny) error {
 	err = this.TransformerRequest(request.Parameter{
 		Operation:          operation,
 		Request:            trx.RequestAny(),
-		Roots:              this.Roots,
+		NameRoots:          this.Roots,
 		Document:           this.Document,
 		TransformerType:    this.Schema,
 		TransformerDecoder: this.TransformerDecoder,
 	})
 	if err != nil {
-		// TODO ERROR
-		return errors.New("invalid transaction")
+
+		return err
 	}
 
 	err = this.TransformerResponse(response.Parameter{
@@ -96,8 +94,7 @@ func (this *Openapi) AddTransaction(trx transaction.TransactionAny) error {
 		TransformerDecoder: this.TransformerDecoder,
 	})
 	if err != nil {
-		// TODO ERROR
-		return errors.New("invalid transaction")
+		return err
 	}
 
 	return nil

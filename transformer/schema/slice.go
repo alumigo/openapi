@@ -50,7 +50,6 @@ func (this *Slice) Schema(param NameParam, result *base.SchemaProxy) (*base.Sche
 	elementParam.Schema = sliceNode.Element()
 
 	// TODO MOVE TO RESOLVER
-	//s := NewStruct()
 	S, ok := SchemasAll(elementParam, param.Resolver, nil)
 	if !ok {
 		return nil, false

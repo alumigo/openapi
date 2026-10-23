@@ -7,13 +7,13 @@ import (
 	"github.com/alumigo/schema/option"
 )
 
-type EmbeddedOpenapiDescription interface {
+type OpenapiDescription interface {
 	EmbeddedOpenapiDescription() []addressable.OpenapiDescription
 }
 
 func OpenapiDescriptionFactory(a any) ([]addressable.OpenapiDescription, bool) {
 
-	v, ok := a.(EmbeddedOpenapiDescription)
+	v, ok := a.(OpenapiDescription)
 	if ok {
 		return v.EmbeddedOpenapiDescription(), true
 	}

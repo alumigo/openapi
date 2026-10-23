@@ -6,9 +6,9 @@ import (
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )
 
-type EncoderTransformer func(EncoderParam) error
+type Transformer func(TransformerParameter) error
 
-type EncoderParam struct {
+type TransformerParameter struct {
 	Encoder           encoder.EncoderAny
 	Roots             []string
 	Document          *v3.Document

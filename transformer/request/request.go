@@ -10,10 +10,11 @@ import (
 type Request func(Parameter) error
 
 type Parameter struct {
-	Request            request.RequestAny
-	Operation          *v3.Operation
-	Roots              []string
+	Request   request.RequestAny
+	Operation *v3.Operation
+	NameRoots []string
+
 	Document           *v3.Document
 	TransformerType    []schema.Schema
-	TransformerDecoder decoder.DecoderTransformer
+	TransformerDecoder decoder.Transformer
 }

@@ -1,6 +1,7 @@
 package schema
 
 import (
+	"fmt"
 	"reflect"
 
 	"github.com/alumigo/http_binder/binder"
@@ -9,7 +10,7 @@ import (
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 )
 
-var descriptionType = reflect.TypeOf((*embedded.EmbeddedOpenapiDescription)(nil)).Elem()
+var descriptionType = reflect.TypeOf((*embedded.OpenapiDescription)(nil)).Elem()
 
 type StructDescription struct {
 }
@@ -26,27 +27,31 @@ func (this *StructDescription) Supports(rt NameParam) bool {
 
 func (this *StructDescription) Schema(param NameParam, result *base.SchemaProxy) (*base.SchemaProxy, bool) {
 
-	ok := this.Supports(param)
+	if !this.Supports(param) {
+		return nil, false
+	}
+
+	structInstance := NewStruct()
+
+	schemaProxy, dest, ok := structInstance.SchemaProxyProperties(param)
 	if !ok {
 		return nil, false
 	}
 
-	dest, ok := NewStruct().SchemaProxyProperties(param)
-	if !ok {
-		return nil, false
-	}
+	isSet := false
 
 	err := embedded.OpenapiDescriptionResolver(param.Schema, func(n binder.Field, t addressable.OpenapiDescription) error {
 
 		for _, name := range n.Names() {
 
-			value, ok := dest.Get(name)
-			if !ok {
+			value, ok2 := dest.Get(name)
+			if !ok2 {
 				return nil
 			}
 			schema := value.Schema()
 			if schema != nil {
 				schema.Description = t.Description()
+				isSet = true
 			}
 		}
 
@@ -54,8 +59,17 @@ func (this *StructDescription) Schema(param NameParam, result *base.SchemaProxy)
 
 	})
 	if err != nil {
-		// TODO FIX PANIC
-		panic(err)
+		fmt.Printf("%s", err)
+		return nil, false
 	}
-	return result, true
+
+	if isSet {
+
+		name, ok3 := structInstance.Name(param)
+		if ok3 {
+			param.Document.Components.Schemas.Set(name, schemaProxy)
+			return result, true
+		}
+	}
+	return nil, false
 }

@@ -18,7 +18,7 @@ func Encoder(param Parameter) error {
 
 	for value := range param.Response.EncoderAny().IterateAny {
 
-		err := param.TransformerEncoder(encoder.EncoderParam{
+		err := param.TransformerEncoder(encoder.TransformerParameter{
 			Encoder:           value,
 			Roots:             param.Roots,
 			Document:          param.Document,

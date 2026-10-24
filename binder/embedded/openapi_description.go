@@ -1,7 +1,7 @@
 package embedded
 
 import (
-	"github.com/alumigo/http_binder/binder"
+	"github.com/alumigo/binder"
 	"github.com/alumigo/openapi/binder/addressable"
 	"github.com/alumigo/schema"
 	"github.com/alumigo/schema/option"

@@ -5,10 +5,10 @@ import (
 	"reflect"
 	"testing"
 
+	"github.com/alumigo/binder"
+	"github.com/alumigo/binder/addressable"
 	"github.com/alumigo/conversion"
 	"github.com/alumigo/errors"
-	"github.com/alumigo/http_binder/binder"
-	"github.com/alumigo/http_binder/binder/addressable"
 	"github.com/alumigo/schema"
 	"github.com/alumigo/sonic/data"
 	"github.com/stretchr/testify/assert"
@@ -39,7 +39,7 @@ func TestConversion(t *testing.T) {
 		assert.Equal(t, ok, true)
 
 		var err error
-		bind, ok, err = binder.AutoWithOptionRecursive(Node, binder.OptionTagKey([]string{"json"}))
+		bind, ok, err = binder.AutoOptionRecursive(Node, binder.OptionTagKey([]string{"json"}))
 		assert.NoError(t, err)
 		assert.Equal(t, ok, true)
 

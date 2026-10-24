@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/alumigo/http_binder/binder"
+	"github.com/alumigo/binder"
 	"github.com/alumigo/openapi/binder/addressable"
 	"github.com/alumigo/openapi/binder/embedded"
 	"github.com/pb33f/libopenapi/datamodel/high/base"

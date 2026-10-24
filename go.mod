@@ -3,6 +3,7 @@ module github.com/alumigo/openapi
 go 1.27
 
 replace (
+	github.com/alumigo/binder => ../binder
 	github.com/alumigo/container => ../container
 	github.com/alumigo/content_type => ../content_type
 	github.com/alumigo/conversion => ../conversion
@@ -24,10 +25,10 @@ replace (
 
 require (
 	github.com/IBM/fp-go v1.1.84
+	github.com/alumigo/binder v0.0.0-00010101000000-000000000000
 	github.com/alumigo/conversion v1.0.0
 	github.com/alumigo/errors v0.0.0-00010101000000-000000000000
 	github.com/alumigo/function v1.0.0
-	github.com/alumigo/http_binder v1.0.0
 	github.com/alumigo/http_server v1.0.0
 	github.com/alumigo/schema v0.0.0-00010101000000-000000000000
 	github.com/alumigo/sonic v0.0.0-00010101000000-000000000000

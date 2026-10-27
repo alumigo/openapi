@@ -31,7 +31,6 @@ func SchemaBody(param TransformerParameter) error {
 		mediaType, ok2 := content.Get(mime)
 		if !ok2 {
 			mediaType = &v3.MediaType{}
-			content.Set(mime, mediaType)
 		}
 
 		result, ok3 := schema.SchemasAll(schema.NameParam{
@@ -44,6 +43,7 @@ func SchemaBody(param TransformerParameter) error {
 
 		if ok3 {
 			mediaType.Schema = result
+			content.Set(mime, mediaType)
 		}
 	}
 

@@ -20,13 +20,17 @@ func Parameter(in string, param TransformerParameter) error {
 
 		concreteSchema := shema.Schema().ConcreteNode()
 
+		name := schema.Name(param.NameRoots, in, concreteSchema)
+		//schemaProxyParam, _ := param.Document.Components.Schemas.Get(strings.TrimPrefix(result.GetReference(), "#/components/schemas/"))
+		schemaProxyParam, _ := param.Document.Components.Schemas.Get("#/components/schemas/" + name)
+
 		result, ok2 := schema.SchemasAll(schema.NameParam{
 			Schema:   concreteSchema,
 			Document: param.Document,
 			Root:     param.NameRoots,
 			Suffix:   in,
 			Resolver: param.TransformerType,
-		}, param.TransformerType, nil)
+		}, param.TransformerType, schemaProxyParam)
 		if !ok2 {
 			continue
 		}

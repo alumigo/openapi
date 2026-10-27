@@ -2,12 +2,10 @@ package schema
 
 import (
 	"reflect"
-	"strings"
 
 	"github.com/alumigo/schema"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 	"github.com/pb33f/libopenapi/orderedmap"
-	"github.com/samber/lo"
 )
 
 type Struct struct {
@@ -29,12 +27,7 @@ func (this *Struct) Name(param NameParam) (string, bool) {
 		return "", false
 	}
 
-	name := param.Schema.Type().PkgPath() + "/" + param.Schema.Type().Name()
-	for _, value := range param.Root {
-		name = strings.TrimPrefix(name, value)
-	}
-
-	return lo.PascalCase(name) + lo.PascalCase(param.Suffix), true
+	return Name(param.Root, param.Suffix, param.Schema), true
 
 }
 

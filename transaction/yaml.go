@@ -16,7 +16,7 @@ import (
 
 func Yaml(path string, https *Openapi) transaction.TransactionAny {
 
-	return transaction.NewStandard[struct{}, []byte](
+	return transaction.NewStandard(
 		request.NewStandard[struct{}](
 			http.MethodGet,
 			path,
@@ -30,6 +30,6 @@ func Yaml(path string, https *Openapi) transaction.TransactionAny {
 				contenttype.NewMediaType("application/yaml; charset=utf-8"),
 			}),
 		),
-		handler.Noop[struct{}, []byte],
+		handler.Noop[struct{}, []byte, any],
 	)
 }

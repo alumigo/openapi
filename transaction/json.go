@@ -30,6 +30,6 @@ func Json(path string, https *Openapi) transaction.TransactionAny {
 				contenttype.NewMediaType("application/json; charset=utf-8"),
 			}),
 		),
-		handler.Noop[struct{}, []byte],
+		handler.Noop[struct{}, []byte, any],
 	)
 }

@@ -1,16 +1,16 @@
-package transaction
+package openapi
 
 import (
 	"strings"
 
-	"github.com/alumigo/http_server/request"
+	"github.com/alumigo/http_server/transaction"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
 )
 
 func GetOperation(
 	document *v3.Document,
-	request request.RequestAny,
+	request transaction.TransactionAny,
 ) (*v3.Operation, error) {
 
 	path := request.Path()

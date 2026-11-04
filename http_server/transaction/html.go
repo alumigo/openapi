@@ -7,11 +7,9 @@ import (
 	"github.com/IBM/fp-go/function"
 	"github.com/alumigo/http_server/decoder"
 	"github.com/alumigo/http_server/encoder"
-	"github.com/alumigo/http_server/request"
-	"github.com/alumigo/http_server/response"
 	"github.com/alumigo/http_server/transaction"
 	"github.com/alumigo/http_server/transaction/handler"
-	template2 "github.com/alumigo/openapi/transaction/template"
+	template2 "github.com/alumigo/openapi/http_server/transaction/template"
 	"github.com/elnormous/contenttype"
 )
 
@@ -34,11 +32,16 @@ func Html(
 	}
 
 	return transaction.NewStandard[struct{}, []byte](
-		request.NewStandard(http.MethodGet, pathApi, function.Constant[struct{}](struct{}{}), decoder.NewNoop[struct{}]()),
-		response.NewStandard(200,
-			function.Constant(parsed.Bytes()),
-			encoder.NewString[[]byte]([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),
-		),
+		200,
+		http.MethodGet,
+		pathApi,
+		//request.NewStandard(http.MethodGet, pathApi,
+		function.Constant[struct{}](struct{}{}), decoder.NewNoop[struct{}](),
+		//),
+		//response.NewStandard(200,
+		function.Constant(parsed.Bytes()),
+		encoder.NewString[[]byte]([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),
+		//),
 		handler.Noop[struct{}, []byte, any],
 	), nil
 }

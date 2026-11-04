@@ -2,7 +2,7 @@ package encoder
 
 import (
 	"github.com/alumigo/http_server/encoder"
-	"github.com/alumigo/openapi/transformer/schema"
+	"github.com/alumigo/openapi/schema"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )
 

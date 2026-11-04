@@ -3,7 +3,7 @@ package decoder
 import (
 	"strings"
 
-	"github.com/alumigo/openapi/transformer/schema"
+	"github.com/alumigo/openapi/schema"
 	baseSchema "github.com/alumigo/schema"
 	"github.com/alumigo/wrapper"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"

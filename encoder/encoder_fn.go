@@ -5,7 +5,7 @@ import (
 
 	"github.com/alumigo/http_server/component"
 	"github.com/alumigo/http_server/encoder"
-	"github.com/alumigo/openapi/transformer/schema"
+	"github.com/alumigo/openapi/schema"
 	baseSchema "github.com/alumigo/schema"
 	"github.com/alumigo/wrapper"
 	"github.com/pb33f/libopenapi/datamodel/high/base"

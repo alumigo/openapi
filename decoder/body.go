@@ -4,7 +4,7 @@ import (
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 	"github.com/pb33f/libopenapi/orderedmap"
 
-	"github.com/alumigo/openapi/transformer/schema"
+	"github.com/alumigo/openapi/schema"
 	baseSchema "github.com/alumigo/schema"
 	"github.com/alumigo/wrapper"
 )

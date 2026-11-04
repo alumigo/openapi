@@ -1,50 +1,20 @@
 package request
 
-import "github.com/alumigo/http_server/request"
-
-type OpenapiField struct {
-	Tags        []string
-	Summary     string
-	Description string
-}
-type Openapi[Req any] struct {
-	Field OpenapiField
-	request.Request[Req]
-}
-
-func NewOpenapi[Req any](
-	tags []string,
-	summary string,
-	description string,
-	request request.Request[Req],
-) *Openapi[Req] {
-
-	return &Openapi[Req]{
-		Field: OpenapiField{
-			Tags:        tags,
-			Summary:     summary,
-			Description: description,
-		},
-		Request: request,
-	}
-}
-
-func (this *Openapi[Req]) Unwrap() any {
-
-	return this.Request
-}
-
-func (this *Openapi[Req]) Tags() []string {
-
-	return this.Field.Tags
-}
-
-func (this *Openapi[Req]) Summary() string {
-
-	return this.Field.Summary
-}
-
-func (this *Openapi[Req]) Description() string {
-
-	return this.Field.Description
-}
+//
+//import (
+//	"github.com/alumigo/openapi/request"
+//	"github.com/alumigo/wrapper"
+//)
+//
+//func Openapi(param Parameter) error {
+//
+//	description, ok := wrapper.Unwraps[request.OpenapiRequest](param.Request)
+//	if ok {
+//		operation := param.Operation
+//		operation.Tags = description.Tags()
+//		operation.Summary = description.Summary()
+//		operation.Description = description.Description()
+//	}
+//
+//	return nil
+//}

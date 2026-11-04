@@ -1,34 +1,26 @@
 package response
 
-import "github.com/alumigo/http_server/response"
-
-type OpenapiField struct {
-	Description string
-}
-type Openapi[Req any] struct {
-	Field OpenapiField
-	response.Response[Req]
-}
-
-func NewOpenapi[Req any](
-	description string,
-	response response.Response[Req],
-) *Openapi[Req] {
-
-	return &Openapi[Req]{
-		Field: OpenapiField{
-			Description: description,
-		},
-		Response: response,
-	}
-}
-
-func (this *Openapi[Req]) Unwrap() any {
-
-	return this.Response
-}
-
-func (this *Openapi[Req]) Description() string {
-
-	return this.Field.Description
-}
+//import (
+//	"strconv"
+//
+//	"github.com/alumigo/openapi/response"
+//	"github.com/alumigo/wrapper"
+//	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
+//)
+//
+//func Openapi(param Parameter) error {
+//
+//	status := strconv.Itoa(int(param.Status))
+//	res, ok := param.Operation.Responses.Codes.Get(status)
+//	if !ok {
+//		res = &v3.Response{}
+//		param.Operation.Responses.Codes.Set(status, res)
+//	}
+//
+//	openRes, ok := wrapper.Unwraps[response.Response](param.Response)
+//	if ok {
+//		res.Description = openRes.Description()
+//	}
+//
+//	return nil
+//}

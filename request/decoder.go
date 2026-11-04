@@ -1,8 +1,8 @@
-package decoder
+package request
 
 import (
 	"github.com/alumigo/http_server/decoder"
-	"github.com/alumigo/openapi/transformer/schema"
+	"github.com/alumigo/openapi/schema"
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )
 

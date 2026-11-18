@@ -4,7 +4,6 @@ import (
 	"github.com/alumigo/binder"
 	"github.com/alumigo/openapi/binder/addressable"
 	"github.com/alumigo/schema"
-	"github.com/alumigo/schema/option"
 )
 
 type OpenapiDescription interface {
@@ -25,7 +24,7 @@ func OpenapiDescriptionResolver(n schema.Schema, handler func(binder.Field, addr
 
 	return schema.EmbeddedStructFieldTypeExtractor(OpenapiDescriptionFactory, func(field schema.Schema, t addressable.OpenapiDescription) error {
 
-		return option.NodeOf[binder.Field](func(field binder.Field) error {
+		return schema.NodeOf[binder.Field](func(field binder.Field) error {
 			return handler(field, t)
 		})(field)
 

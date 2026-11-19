@@ -34,15 +34,14 @@ func Html(
 		200,
 		http.MethodGet,
 		pathApi,
-		//request.NewStandard(http.MethodGet, pathApi,
-		function.Constant[struct{}](struct{}{}), nil,
-		//),
-		//response.NewStandard(200,
+		function.Constant[struct{}](struct{}{}),
+		nil,
+
 		function.Constant(parsed.Bytes()),
 		[]encoder.Encoder[[]byte]{
 			encoder.NewString[[]byte]([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),
 		},
-		//),
+
 		handler.Noop[struct{}, []byte, any],
 	), nil
 }

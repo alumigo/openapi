@@ -6,6 +6,7 @@ import (
 
 	"github.com/alumigo/schema"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
+	"github.com/samber/lo"
 )
 
 type Slice struct {
@@ -74,7 +75,7 @@ func (this *Slice) DirectSchema(param NameParam, result *base.SchemaProxy) (*bas
 
 	Type := "array"
 	if !slices.Contains(schemaResult.Type, Type) {
-		schemaResult.Type = append(schemaResult.Type, Type)
+		schemaResult.Type = lo.Uniq(append(schemaResult.Type, Type))
 	}
 	param2 := param
 	param2.Schema = sliceNode.Element()

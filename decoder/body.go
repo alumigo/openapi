@@ -39,6 +39,7 @@ func SchemaBody(param TransformerParameter) error {
 			Root:     param.NameRoots,
 			Suffix:   "Body",
 			Resolver: param.TransformerType,
+			Mime:     mime,
 		}, param.TransformerType, mediaType.Schema)
 
 		if ok3 {

@@ -18,4 +18,5 @@ type NameParam struct {
 
 	Schema   schema.Schema
 	Document *v3.Document
+	Mime     string
 }

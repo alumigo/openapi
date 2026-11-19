@@ -6,13 +6,7 @@ import (
 
 func StructFn(param TransformerParameter) (err error) {
 
-	//for _, decoder := range param.Decoder {
-
 	source := param.Decoder.Component()
-
-	//for _, source := range sources {
-
-	//param.Decoder = param.Decoder
 
 	switch source {
 	case component.Body:
@@ -28,7 +22,6 @@ func StructFn(param TransformerParameter) (err error) {
 	if err != nil {
 		return err
 	}
-	//}
-	//}
+
 	return nil
 }

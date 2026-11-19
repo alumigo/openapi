@@ -3,9 +3,10 @@ package schema
 import (
 	"mime/multipart"
 	"reflect"
-	"slices"
+	"strings"
 
 	"github.com/pb33f/libopenapi/datamodel/high/base"
+	"github.com/samber/lo"
 )
 
 var fileTypes = map[reflect.Type]struct{}{
@@ -18,21 +19,9 @@ type File struct {
 	Format string
 }
 
-func NewFile(format string) *File {
+func NewFile() *File {
 
-	return &File{
-		Format: format,
-	}
-}
-
-func NewFileBinary() *File {
-
-	return NewFile("binary")
-}
-
-func NewFileByte() *File {
-
-	return NewFile("byte")
+	return &File{}
 }
 
 func (this *File) Supports(rt NameParam) (ok bool) {
@@ -48,20 +37,31 @@ func (this *File) Name(param NameParam) (string, bool) {
 	return "file", ok
 }
 
-func (this *File) Schema(param NameParam) (*base.SchemaProxy, bool) {
+func (this *File) Schema(param NameParam, result *base.SchemaProxy) (*base.SchemaProxy, bool) {
 
 	_, ok := this.Name(param)
 	if !ok {
 		return nil, false
 	}
 
-	result := base.CreateSchemaProxy(&base.Schema{})
+	result = UtilNotNilSchema(result)
 	schema := result.Schema()
 
-	Type := "string"
-	if !slices.Contains(schema.Type, Type) {
-		schema.Type = append(schema.Type, Type)
+	switch strings.ToLower(param.Mime) {
+	case "application/octet-stream":
+		schema.Type = lo.Uniq(append(schema.Type, "string"))
+		schema.Format = "binary"
+
+	case "multipart/form-data":
+		schema.Type = lo.Uniq(append(schema.Type, "string"))
+		schema.Format = "byte"
+
+	case "application/json":
+		schema.Type = lo.Uniq(append(schema.Type, "string"))
+		schema.Format = "byte"
+
 	}
+
 	schema.Format = this.Format
 	return result, true
 }

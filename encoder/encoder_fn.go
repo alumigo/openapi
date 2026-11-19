@@ -14,16 +14,9 @@ import (
 
 func EncoderFn(value TransformerParameter) error {
 
-	//encoders, ok := encoder.FilterComponentAny(value.Encoder, component.Body)
-	//if !ok {
-	//	return nil
-	//}
-
 	if value.Encoder.Component() != component.Body {
 		return nil
 	}
-
-	//for enc := range encoders.IterateAny {
 
 	var ok bool
 	contentTypes := value.Encoder.ContentTypes()
@@ -57,6 +50,7 @@ func EncoderFn(value TransformerParameter) error {
 			Root:     value.Roots,
 			Suffix:   "Body",
 			Resolver: value.TransformerSchema,
+			Mime:     mime,
 		}
 		result, ok = schema.SchemasAll(Param, value.TransformerSchema, mediaType.Schema)
 		if ok {
@@ -64,7 +58,6 @@ func EncoderFn(value TransformerParameter) error {
 		}
 
 	}
-	//}
 	return nil
 
 }

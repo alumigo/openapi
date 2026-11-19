@@ -1,6 +1,6 @@
 package schema
 
-func Default(fileFormat string) []Schema {
+func All() []Schema {
 
 	return []Schema{
 		NewStructDescription(),
@@ -14,8 +14,7 @@ func Default(fileFormat string) []Schema {
 		NewString(),
 		NewMap(),
 		NewSlice(),
-		// TODO RE ENABLE
-		//NewFile(fileFormat),
+		NewFile(),
 		NewStruct(),
 		NewStructDescription(),
 	}

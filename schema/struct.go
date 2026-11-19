@@ -105,6 +105,7 @@ func (this *Struct) Schema(param NameParam, p *base.SchemaProxy) (*base.SchemaPr
 			Root:     param.Root,
 			Suffix:   param.Suffix,
 			Document: param.Document,
+			Mime:     param.Mime,
 		}
 
 		for _, key := range field.Names() {

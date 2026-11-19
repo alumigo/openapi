@@ -11,8 +11,6 @@ import (
 
 func Parameter(in string, param TransformerParameter) error {
 
-	//for _, decoder := range param.Decoder {
-
 	shema, ok := wrapper.Unwraps[baseSchema.SchemaContainer](param.Decoder)
 	if !ok {
 		return nil
@@ -21,7 +19,6 @@ func Parameter(in string, param TransformerParameter) error {
 	concreteSchema := shema.Schema().ConcreteNode()
 
 	name := schema.Name(param.NameRoots, in, concreteSchema)
-	//schemaProxyParam, _ := param.Document.Components.Schemas.Get(strings.TrimPrefix(result.GetReference(), "#/components/schemas/"))
 	schemaProxyParam, _ := param.Document.Components.Schemas.Get("#/components/schemas/" + name)
 
 	result, ok2 := schema.SchemasAll(schema.NameParam{
@@ -30,6 +27,7 @@ func Parameter(in string, param TransformerParameter) error {
 		Root:     param.NameRoots,
 		Suffix:   in,
 		Resolver: param.TransformerType,
+		Mime:     "",
 	}, param.TransformerType, schemaProxyParam)
 	if !ok2 {
 		return nil
@@ -49,7 +47,6 @@ func Parameter(in string, param TransformerParameter) error {
 
 		param.Operation.Parameters = append(param.Operation.Parameters, priorityParam)
 	}
-	//}
 
 	return nil
 

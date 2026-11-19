@@ -18,21 +18,17 @@ func Yaml(path string, https *openapi.Openapi) transaction.TransactionAny {
 		200,
 		http.MethodGet,
 		path,
-		//request.NewStandard[struct{}](
-		//	http.MethodGet,
-		//	path,
+
 		function2.Constant[struct{}](struct{}{}),
 		nil,
-		//),
-		//response.NewStandard[[]byte](
-		//	200,
+
 		function2.Constant[[]byte](function.ReturnOrPanic(https.Render())),
 		[]encoder.Encoder[[]byte]{
 			encoder.NewString[[]byte]([]contenttype.MediaType{
 				contenttype.NewMediaType("application/yaml; charset=utf-8"),
 			}),
 		},
-		//),
+
 		handler.Noop[struct{}, []byte, any],
 	)
 }

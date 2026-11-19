@@ -16,11 +16,9 @@ import (
 
 type Openapi struct {
 	*v3.Document
-	Schema       []schema.Schema
-	ErrorHandler []transaction_error.TransactionErrorAny
-	Roots        []string
-	//TransformerRequest  request.Request
-	//TransformerResponse response.Response
+	Schema                 []schema.Schema
+	ErrorHandler           []transaction_error.TransactionErrorAny
+	Roots                  []string
 	TransformerTransaction transaction2.Transaction
 	TransformerDecoder     decoder.Transformer
 	TransformerEncoder     encoder2.Transformer
@@ -31,19 +29,15 @@ func NewOpenapi(
 	res []schema.Schema,
 	errorHandler []transaction_error.TransactionErrorAny,
 	roots []string,
-	//RequestTransformer request.Request,
-	//ResponseTransformer response.Response,
 	TransformerTransaction transaction2.Transaction,
 	DecoderTransformer decoder.Transformer,
 	EncoderTransformer encoder2.Transformer,
 ) *Openapi {
 
 	result := &Openapi{
-		ErrorHandler: errorHandler,
-		Roots:        roots,
-		Schema:       res,
-		//TransformerRequest:  RequestTransformer,
-		//TransformerResponse: ResponseTransformer,
+		ErrorHandler:           errorHandler,
+		Roots:                  roots,
+		Schema:                 res,
 		TransformerTransaction: TransformerTransaction,
 		TransformerDecoder:     DecoderTransformer,
 		TransformerEncoder:     EncoderTransformer,
@@ -109,25 +103,6 @@ func (this *Openapi) AddTransaction(trx transaction.TransactionAny) error {
 		}
 	}
 
-	//err = this.TransformerRequest(request.Parameter{
-	//	Operation: operation,
-	//	//Request:            trx.RequestAny(),
-	//	Decoder:            trx.DecoderAny(),
-	//	NameRoots:          this.Roots,
-	//	Document:           this.Document,
-	//	TransformerType:    this.Schema,
-	//	TransformerDecoder: this.TransformerDecoder,
-	//})
-	//if err != nil {
-	//
-	//	return err
-	//}
-
-	//res, ok := operation.Responses.Codes.Get(status)
-	//if !ok {
-	//	res = &v3.Response{}
-	//	operation.Responses.Codes.Set(status, res)
-	//}
 	for _, value := range trx.EncoderAny() {
 
 		err = this.TransformerEncoder(encoder2.TransformerParameter{
@@ -143,22 +118,6 @@ func (this *Openapi) AddTransaction(trx transaction.TransactionAny) error {
 		}
 
 	}
-
-	//err = this.TransformerResponse(response.Parameter{
-	//	//Request:            trx.RequestAny(),
-	//	//Response:           trx.ResponseAny(),
-	//	Status:             trx.Status(),
-	//	Encoder:            trx.EncoderAny(),
-	//	Roots:              this.Roots,
-	//	Operation:          operation,
-	//	Document:           this.Document,
-	//	TransformerType:    this.Schema,
-	//	TransformerEncoder: this.TransformerEncoder,
-	//	TransformerDecoder: this.TransformerDecoder,
-	//})
-	//if err != nil {
-	//	return err
-	//}
 
 	return nil
 }

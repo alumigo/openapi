@@ -6,29 +6,29 @@ import (
 
 func StructFn(param TransformerParameter) (err error) {
 
-	for decoder := range param.Decoder.IterateAny {
+	//for _, decoder := range param.Decoder {
 
-		sources := decoder.Components()
+	source := param.Decoder.Component()
 
-		for _, source := range sources {
+	//for _, source := range sources {
 
-			param.Decoder = decoder
+	//param.Decoder = param.Decoder
 
-			switch source {
-			case component.Body:
-				err = SchemaBody(param)
-			case component.Query:
-				err = Parameter("query", param)
-			case component.Header:
-				err = Parameter("header", param)
-			case component.Path:
-				err = Parameter("path", param)
-			}
-
-			if err != nil {
-				return err
-			}
-		}
+	switch source {
+	case component.Body:
+		err = SchemaBody(param)
+	case component.Query:
+		err = Parameter("query", param)
+	case component.Header:
+		err = Parameter("header", param)
+	case component.Path:
+		err = Parameter("path", param)
 	}
+
+	if err != nil {
+		return err
+	}
+	//}
+	//}
 	return nil
 }

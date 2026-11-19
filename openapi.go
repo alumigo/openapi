@@ -95,7 +95,7 @@ func (this *Openapi) AddTransaction(trx transaction.TransactionAny) error {
 		}
 	}
 
-	for d := range trx.DecoderAny().IterateAny {
+	for _, d := range trx.DecoderAny() {
 
 		err = this.TransformerDecoder(decoder.TransformerParameter{
 			Decoder:         d,
@@ -128,7 +128,7 @@ func (this *Openapi) AddTransaction(trx transaction.TransactionAny) error {
 	//	res = &v3.Response{}
 	//	operation.Responses.Codes.Set(status, res)
 	//}
-	for value := range trx.EncoderAny().IterateAny {
+	for _, value := range trx.EncoderAny() {
 
 		err = this.TransformerEncoder(encoder2.TransformerParameter{
 			Encoder:           value,

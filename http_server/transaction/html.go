@@ -5,7 +5,6 @@ import (
 	"net/http"
 
 	"github.com/IBM/fp-go/function"
-	"github.com/alumigo/http_server/decoder"
 	"github.com/alumigo/http_server/encoder"
 	"github.com/alumigo/http_server/transaction"
 	"github.com/alumigo/http_server/transaction/handler"
@@ -36,11 +35,13 @@ func Html(
 		http.MethodGet,
 		pathApi,
 		//request.NewStandard(http.MethodGet, pathApi,
-		function.Constant[struct{}](struct{}{}), decoder.NewNoop[struct{}](),
+		function.Constant[struct{}](struct{}{}), nil,
 		//),
 		//response.NewStandard(200,
 		function.Constant(parsed.Bytes()),
-		encoder.NewString[[]byte]([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),
+		[]encoder.Encoder[[]byte]{
+			encoder.NewString[[]byte]([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),
+		},
 		//),
 		handler.Noop[struct{}, []byte, any],
 	), nil

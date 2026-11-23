@@ -24,7 +24,7 @@ func Json(path string, https *openapi.Openapi) transaction.TransactionAny {
 
 		function2.Constant[[]byte](function.ReturnOrPanic(https.RenderJSON("\t"))),
 		[]encoder.Encoder[[]byte]{
-			encoder.NewString[[]byte]([]contenttype.MediaType{
+			encoder.NewBytes([]contenttype.MediaType{
 				contenttype.NewMediaType("application/json; charset=utf-8"),
 			}),
 		},

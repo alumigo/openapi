@@ -24,7 +24,7 @@ func Yaml(path string, https *openapi.Openapi) transaction.TransactionAny {
 
 		function2.Constant[[]byte](function.ReturnOrPanic(https.Render())),
 		[]encoder.Encoder[[]byte]{
-			encoder.NewString[[]byte]([]contenttype.MediaType{
+			encoder.NewBytes([]contenttype.MediaType{
 				contenttype.NewMediaType("application/yaml; charset=utf-8"),
 			}),
 		},

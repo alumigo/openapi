@@ -39,7 +39,7 @@ func Html(
 
 		function.Constant(parsed.Bytes()),
 		[]encoder.Encoder[[]byte]{
-			encoder.NewString[[]byte]([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),
+			encoder.NewBytes([]contenttype.MediaType{contenttype.NewMediaType("text/html; charset=utf-8")}),
 		},
 
 		handler.Noop[struct{}, []byte, any],

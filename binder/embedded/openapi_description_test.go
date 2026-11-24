@@ -10,7 +10,7 @@ import (
 	"github.com/alumigo/conversion"
 	"github.com/alumigo/errors"
 	"github.com/alumigo/schema"
-	"github.com/alumigo/sonic/data"
+
 	"github.com/stretchr/testify/assert"
 )
 

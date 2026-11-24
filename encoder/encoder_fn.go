@@ -1,8 +1,6 @@
 package encoder
 
 import (
-	"fmt"
-
 	"github.com/alumigo/http_server/component"
 	"github.com/alumigo/openapi/schema"
 	baseSchema "github.com/alumigo/schema"
@@ -27,7 +25,6 @@ func EncoderFn(value TransformerParameter) error {
 
 		Schema, ok = wrapper.Unwraps[baseSchema.SchemaContainer](value.Encoder)
 		if !ok {
-			fmt.Println("TODO IMPLEMENT")
 			return nil
 		}
 

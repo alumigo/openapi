@@ -18,13 +18,13 @@ type TestConversionStruct struct {
 	Slice []string `json:"slice"`
 }
 
-func (this *TestConversionStruct) EmbeddedConversion(any) []addressable.Conversion {
+func (this *TestConversionStruct) EmbeddedConversion(any) ([]addressable.Conversion, error) {
 
 	return []addressable.Conversion{
 		addressable.NewConversion(&this.Slice,
 			conversion.NewWrapAnySource[string, []string](conversion.NewSliceFromString[[]string](",")),
 		),
-	}
+	}, nil
 }
 
 func TestConversion(t *testing.T) {

@@ -7,17 +7,21 @@ import (
 )
 
 type OpenapiDescription interface {
-	EmbeddedOpenapiDescription() []addressable.OpenapiDescription
+	EmbeddedOpenapiDescription() ([]addressable.OpenapiDescription, error)
 }
 
-func OpenapiDescriptionFactory(a any) ([]addressable.OpenapiDescription, bool) {
+func OpenapiDescriptionFactory(a any) ([]addressable.OpenapiDescription, bool, error) {
 
 	v, ok := a.(OpenapiDescription)
 	if ok {
-		return v.EmbeddedOpenapiDescription(), true
+		result, err := v.EmbeddedOpenapiDescription()
+		if err != nil {
+			return nil, false, err
+		}
+		return result, true, nil
 	}
 
-	return nil, false
+	return nil, false, nil
 }
 
 func OpenapiDescriptionResolver(n schema.Schema, handler func(binder.Field, addressable.OpenapiDescription) error) error {

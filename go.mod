@@ -14,8 +14,6 @@ replace (
 	github.com/alumigo/number => ../number
 	github.com/alumigo/openapi => ../openapi
 	github.com/alumigo/schema => ../schema
-	github.com/alumigo/sonic => ../sonic
-	github.com/alumigo/strings => ../strings
 	github.com/alumigo/template => ../template
 	github.com/alumigo/translator => ../translator
 	github.com/alumigo/types => ../types
@@ -31,7 +29,6 @@ require (
 	github.com/alumigo/function v1.0.0
 	github.com/alumigo/http_server v1.0.0
 	github.com/alumigo/schema v0.0.0-00010101000000-000000000000
-	github.com/alumigo/sonic v0.0.0-00010101000000-000000000000
 	github.com/alumigo/wrapper v1.0.0
 	github.com/elnormous/contenttype v1.0.4
 	github.com/pb33f/libopenapi v0.41.5

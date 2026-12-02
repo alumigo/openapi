@@ -10,7 +10,7 @@ require (
 	github.com/alumigo/errors v0.0.2
 	github.com/alumigo/function v0.0.2
 	github.com/alumigo/http_server v0.0.2
-	github.com/alumigo/schema v0.0.2
+	github.com/alumigo/schema v0.0.3
 	github.com/alumigo/wrapper v0.0.2
 	github.com/elnormous/contenttype v1.0.4
 	github.com/pb33f/libopenapi v0.41.5
